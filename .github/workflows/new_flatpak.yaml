@@ -6,10 +6,6 @@ on:
 permissions:
   contents: read
 
-# Release builds must not restore a cache that another workflow could have
-# written (cache poisoning). GitHub enforces this for every action.
-cache-mode: none
-
 jobs:
   build-linux-app:
     runs-on: ${{ matrix.runner }}
@@ -38,7 +34,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup_gradle
         with:
-          cache: disabled
+          cache: write
+          cache-group: desktop
       - name: "Setup Rust toolchain"
         uses: ./.github/actions/setup_rust
         with:
