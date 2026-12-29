@@ -132,8 +132,6 @@ internal class NativeReaderPairing(
             if (parts.locked { database -> holdsDeviceOf(database, code.showerKey) }) {
                 return failedStep(NativePairingException.Reason.HELD)
             }
-            // The code determines the relay, even if this device saved a different one.
-            parts.pairingRefusal(purpose, code.relay, checkAccountLimit = true)?.let { return it }
             // Finish interrupted removals before the other device can enroll us. The code
             // has no account id, so the install transaction still checks this account.
             parts.cleanup.finish().bind()
@@ -190,9 +188,6 @@ internal class NativeReaderPairing(
                         when (val end = step.end) {
                             null -> {
                                 // Once the reader confirms, the other device can commit an addition.
-                                if (step.send.isNotEmpty()) {
-                                    parts.pairingRefusal(purpose, code.relay)?.let { return@converse it }
-                                }
                                 wire.send(step.send)
                                 null
                             }
@@ -284,7 +279,6 @@ internal class NativeReaderPairing(
             is PairingEnd.JoinedAsGuest -> null // Owned by the joining person until the room closes.
         }
         try {
-            parts.pairingRefusal(purpose, code.relay)?.let { return it }
             show(EnrollmentStep.Transferring)
             val token = withContext(Dispatchers.Default) {
                 parts.enrolment.token(joined, keys, person, password)

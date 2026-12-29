@@ -126,7 +126,6 @@ internal abstract class NativeShowingPairing(
         } ?: return failedStep(NativePairingException.Reason.GONE)
         val inputs = prepared.inputs
         refusal(inputs)?.let { return it }
-        parts.pairingRefusal(purpose, inputs.relayUrl)?.let { return it }
         val lifetime = if (purpose == PairingPurpose.Invite) {
             parts.timings.inviteLifetimeMs
         } else {
@@ -308,7 +307,6 @@ internal abstract class NativeSigningPairing(
             return converse(machine, EnrollmentRole.MEMBER, ::onPassword) { step ->
                 if (!guard.send(wire, step.send)) return@converse notSent()
                 if (step.ask == PairingAsk.AppPassword) {
-                    parts.pairingRefusal(purpose, inputs.relayUrl)?.let { return@converse it }
                     askPassword(scope)
                 }
                 when (val end = step.end) {
@@ -351,7 +349,6 @@ internal abstract class NativeSigningPairing(
         var returned = false
         try {
             return withContext(Dispatchers.Default) {
-                parts.pairingRefusal(purpose, token.relayUrl)?.let { return@withContext Signing.Stop(it) }
                 // Argon2id: never under the lock.
                 val opened = password.open(token, parts.wrapping, action)
                     ?: return@withContext when (password) {

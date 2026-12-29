@@ -329,12 +329,6 @@ internal class NativePairingParts(
         transaction: TransactionCallbacks,
     ): NativeAccountStore = NativeAccountStore(database, token, primitives, shared = snapshotsIn(transaction))
 
-    suspend fun pairingRefusal(
-        purpose: PairingPurpose,
-        relayUrl: String?,
-        checkAccountLimit: Boolean = false,
-    ): EnrollmentStep.Failed? = null
-
     /**
      * Opens a connection of the pairing's own, joins the room of the code with the secret
      * [codeSecret], and runs [block] in it: the room is left, and the connection closed, on

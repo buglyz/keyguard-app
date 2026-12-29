@@ -15,7 +15,6 @@ import com.artemchep.keyguard.common.model.AccountId
 import com.artemchep.keyguard.common.service.logging.LogRepositoryBridge
 import com.artemchep.keyguard.common.service.text.impl.Base64ServiceImpl
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
-import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.QueueSyncById
 import com.artemchep.keyguard.common.usecase.WindowCoroutineScope
 import com.artemchep.keyguard.core.store.bitwarden.BitwardenMeta
@@ -41,7 +40,6 @@ import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.KotlinxSerializationConverter
 import io.ktor.http.ContentType
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
@@ -382,9 +380,6 @@ private class AccountRecoveryFixture(
     }
     val save = PutAccountMutualTls(manager, UploadTestMarkBackupAsDirty, queue)
     val saveAccount = SaveBitwardenAccountImpl(
-        getAccounts = object : GetAccounts {
-            override fun invoke() = flowOf(emptyList<com.artemchep.keyguard.common.model.DAccount>())
-        },
         queueSyncById = queue,
         windowCoroutineScope = scope,
         logRepository = LogRepositoryBridge(emptyList()),

@@ -127,7 +127,6 @@ brand.mcp,MCP,,acronym,preserve,Agents and environments,"Model Context Protocol,
 brand.openpgp,OpenPGP,,proper noun,preserve,Keys and signatures,The key standard. Keep spelling and case.,gpg_tools_invalid_input gpg_key_version_v6_note
 brand.openssh,OpenSSH,,proper noun,preserve,Agents and environments,Name of the common SSH client software. Keep spelling and case.,ssh_agent_setup_windows_text agent_auto_setup_ssh_note
 brand.powershell,PowerShell,,proper noun,preserve,Agents and environments,Name of the Windows shell. Keep the internal capital S.,agent_auto_setup_error_no_powershell
-brand.premium,Keyguard Premium,Premium,proper noun,platform,Product and linked devices,The paid Keyguard tier. Always keep Keyguard intact. Use Premium unless the locale has an established tier name. Match the purchase screen and store listing.,settings_subscriptions_header_title feat_keyguard_premium_label premium_purchase_success_text
 brand.s3,S3,,proper noun,preserve,Storage and transfer,Amazon S3 and compatible object storage services. Keep the name.,database_location_s3 s3_settings_endpoint_note
 brand.snap,Snap,,proper noun,preserve,Browser extension,A Linux package format. Keep this name when referring to the Snap edition of a browser.,browser_extension_options_websocket_text browser_extension_connectors_flatpak_note
 brand.termux,Termux,,proper noun,preserve,Agents and environments,Name of the Android terminal app. Keep spelling and case.,ssh_agent_setup_android_termux_title ssh_agent_setup_android_termux_step_1_text
@@ -349,17 +348,11 @@ platform.ios,iOS,,proper noun,preserve,Settings and platforms,Apple mobile opera
 platform.linux,Linux,,proper noun,preserve,Settings and platforms,Operating system named in desktop and device permission messages.,yubikey_error_permission_linux
 platform.macos,macOS,,proper noun,preserve,Settings and platforms,Apple desktop operating system. Preserve the lowercase mac and uppercase OS.,pref_item_automatic_backups_unsupported_text
 platform.windows,Windows,,proper noun,preserve,Settings and platforms,Microsoft operating system. Preserve the product name in settings and integration labels.,ssh_agent_setup_windows_title
-premium.entitlement_token,Entitlement token,License,noun,localize,Product and linked devices,A code proving entitlement to Keyguard Premium. The documentation also calls it a license key. Use the UI label in instructions.,pref_item_license_key_linked_token_title pref_item_license_sync_title settingssearch_license_keywords pref_item_license_key_field_label
-premium.grace_period,Grace period,,noun,localize,Product and linked devices,A period when Premium stays available while the store resolves a billing issue.,pref_item_license_key_status_grace
-premium.lifetime,Lifetime,,noun,localize,Product and linked devices,A purchase that grants Keyguard Premium without an expiry date.,pref_item_premium_membership_footer
 privileged.app,Privileged app,,noun,localize,Autofill and passkeys,"An app, usually a browser, trusted to request passkeys on behalf of other websites.",privilegedapps_header_title privilegedapps_empty_label privilegedapps_delete_one_confirmation_title
 product.password_manager,Password manager,,noun,localize,Autofill and passkeys,An app that stores and fills passwords. Use the common local term.,credential_exchange_import_header_text credential_exchange_import_error_no_providers
 protocol.cli,CLI,,acronym,preserve,Agents and environments,Command-line interface. Keep the acronym.,protocol_cli
 protocol.gpg,GPG,,acronym,preserve,Keys and signatures,Short name for GNU Privacy Guard. Keep GPG in the key type and agent labels.,protocol_gpg cipher_type_gpg_key
 protocol.ssh,SSH,,acronym,preserve,Agents and environments,"Secure Shell. Keep SSH within localized names for the agent, keys and certificates.",protocol_ssh cipher_type_ssh_key
-purchase.free_trial,Free trial,,noun,platform,Product and linked devices,A limited period of Premium before the first charge. Follow the store wording.,premium_purchase_storekit_renewal_note
-purchase.one_time,One-time purchase,,noun,platform,Product and linked devices,A single payment that unlocks Premium without renewal. Use the store term.,premium_purchase_one_time_title listing_store_google_product_lifetime
-purchase.subscription,Subscription,,noun,platform,Product and linked devices,A recurring paid plan for Premium. Use the Apple or Google store term.,premium_purchase_manage_subscription_action listing_store_google_subscription_yearly
 report.alert,Alert,,noun,localize,Watchtower and reports,A new Watchtower finding that needs review.,watchtower_alerts_new_title watchtower_notification_new_alerts_title
 report.available_passkeys,Available passkeys,,noun,localize,Watchtower and reports,Logins for sites that support passkeys where the item has no saved passkey. The report highlights an opportunity to set one up.,watchtower_item_inactive_passkey_title watchtower_item_inactive_passkey_text
 report.breached_accounts,Breached accounts,,noun,localize,Watchtower and reports,Accounts at other services whose data appeared in a breach.,emailleak_breach_found_title emailleak_breach_accounts_count_plural
