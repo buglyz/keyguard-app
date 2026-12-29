@@ -62,11 +62,7 @@ internal fun createAddKeePassAccountFixture(
             true
         }
     }
-    val getAccounts = object : GetAccounts {
-        override fun invoke() = flowOf(accounts)
-    }
     val useCase = AddKeePassAccountImpl(
-        getAccounts = getAccounts,
         queueSyncById = queueSyncById,
         syncById = syncById,
         supervisor = watchdog,

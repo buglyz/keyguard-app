@@ -167,7 +167,6 @@ suspend fun RememberStateFlowScope.foldersScreenStateProducer(
         val tree: FolderBrowseTree,
         val current: NodeWithCiphers?,
         val content: FoldersState.Content,
-        val canWrite: Boolean,
     )
 
     val foldersComparator = Comparator { a: DFolder, b: DFolder ->
@@ -745,7 +744,6 @@ suspend fun RememberStateFlowScope.foldersScreenStateProducer(
                 ciphers = ciphers,
                 missing = treeWithCiphers.tree.missing,
             ),
-            canWrite = canWrite,
         )
     }
     return combine(
@@ -755,12 +753,10 @@ suspend fun RememberStateFlowScope.foldersScreenStateProducer(
         val currentFolder = screenContent.current
             ?.takeUnless { it.node.deleted }
             ?.takeUnless { selection != null }
-        val canRename = screenContent.canWrite &&
-                currentFolder?.node?.descendantFolders
-                    ?.all { it.service.canEdit() } == true
-        val canDelete = screenContent.canWrite &&
-                currentFolder?.node?.descendantFolders
-                    ?.all { it.service.canDelete() } == true
+        val canRename = currentFolder?.node?.descendantFolders
+            ?.all { it.service.canEdit() } == true
+        val canDelete = currentFolder?.node?.descendantFolders
+            ?.all { it.service.canDelete() } == true
         val onRenameClick = currentFolder
             ?.takeIf { canRename }
             ?.let { folder ->

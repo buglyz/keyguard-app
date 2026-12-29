@@ -366,13 +366,6 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
             accounts.isNotEmpty()
         }
         .distinctUntilChanged()
-    val canCreateFlow = combine(
-        hasAccountsAvailableFlow,
-        selectionHandle.idsFlow,
-    ) { hasAccounts, itemIds ->
-        hasAccounts && itemIds.isEmpty()
-    }
-        .distinctUntilChanged()
     // These deferred metadata/action sources
     // are also invoked once locally.
     val foldersFlow = getFolders()
@@ -948,6 +941,13 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
         .onStart {
             emit(AccountAvailability(null))
         }
+    val canCreateFlow = combine(
+        hasAccountsAvailableFlow,
+        selectionHandle.idsFlow,
+    ) { hasAccounts, itemIds ->
+        hasAccounts && itemIds.isEmpty()
+    }
+        .distinctUntilChanged()
     val finalActionsFlow = ciphersRawFlow
         .take(1)
         .flatMapLatest {

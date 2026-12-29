@@ -606,7 +606,6 @@ internal class VaultOperationsModule {
 
             scoped<AddKeePassAccount> {
                 AddKeePassAccountImpl(
-                    getAccounts = get(),
                     queueSyncById = get(),
                     supervisor = get(),
                     syncById = get(),
