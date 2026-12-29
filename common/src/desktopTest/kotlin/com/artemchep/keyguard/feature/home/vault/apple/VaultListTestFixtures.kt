@@ -83,7 +83,6 @@ internal class VaultListFixtureFlows(
     val collections = MutableStateFlow(fixtures.collections)
     val organizations = MutableStateFlow(fixtures.organizations)
 
-    val canWrite = MutableStateFlow(true)
     val concealFields = MutableStateFlow(false)
     val appIcons = MutableStateFlow(false)
     val websiteIcons = MutableStateFlow(false)

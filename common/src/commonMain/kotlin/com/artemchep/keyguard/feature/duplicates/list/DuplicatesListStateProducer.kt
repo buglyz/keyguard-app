@@ -25,7 +25,6 @@ import com.artemchep.keyguard.common.usecase.CipherDuplicatesCheck
 import com.artemchep.keyguard.common.usecase.CipherMerge
 import com.artemchep.keyguard.common.usecase.CipherToolbox
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetConcealFields
@@ -98,7 +97,6 @@ private data class ConfigMapper(
     val concealFields: Boolean,
     val appIcons: Boolean,
     val websiteIcons: Boolean,
-    val canWrite: Boolean,
 )
 
 private data class SelectionData(
@@ -122,7 +120,6 @@ fun produceDuplicatesListState(
         getCollections = get(),
         getCiphers = get(),
         getProfiles = get(),
-        getCanWrite = get(),
         cipherToolbox = get(),
         cipherDuplicatesCheck = get(),
         confirmationRouteFactory = get(),
@@ -142,7 +139,6 @@ fun produceDuplicatesListState(
     getCollections: GetCollections,
     getCiphers: GetCiphers,
     getProfiles: GetProfiles,
-    getCanWrite: GetCanWrite,
     cipherToolbox: CipherToolbox,
     cipherDuplicatesCheck: CipherDuplicatesCheck,
     confirmationRouteFactory: ConfirmationRouteFactory,
@@ -167,7 +163,6 @@ fun produceDuplicatesListState(
         getCollections = getCollections,
         getCiphers = getCiphers,
         getProfiles = getProfiles,
-        getCanWrite = getCanWrite,
         cipherToolbox = cipherToolbox,
         cipherDuplicatesCheck = cipherDuplicatesCheck,
         confirmationRouteFactory = confirmationRouteFactory,
@@ -186,7 +181,6 @@ suspend fun RememberStateFlowScope.duplicatesListStateProducer(
     getCollections: GetCollections,
     getCiphers: GetCiphers,
     getProfiles: GetProfiles,
-    getCanWrite: GetCanWrite,
     cipherToolbox: CipherToolbox,
     cipherDuplicatesCheck: CipherDuplicatesCheck,
     confirmationRouteFactory: ConfirmationRouteFactory,
@@ -242,13 +236,11 @@ suspend fun RememberStateFlowScope.duplicatesListStateProducer(
         getConcealFields(),
         getAppIcons(),
         getWebsiteIcons(),
-        getCanWrite(),
-    ) { concealFields, appIcons, websiteIcons, canWrite ->
+    ) { concealFields, appIcons, websiteIcons ->
         ConfigMapper(
             concealFields = concealFields,
             appIcons = appIcons,
             websiteIcons = websiteIcons,
-            canWrite = canWrite,
         )
     }.distinctUntilChanged()
 
@@ -386,7 +378,6 @@ suspend fun RememberStateFlowScope.duplicatesListStateProducer(
                         ciphers = groupedItems
                             .map { it.source },
                         cipherMerge = cipherToolbox.cipherMerge,
-                        canWrite = cfg.canWrite,
                     )
                     // The merge button closes the group.
                     val shapeMask = if (mergeButton != null) ShapeState.START else ShapeState.ALL
@@ -408,7 +399,6 @@ suspend fun RememberStateFlowScope.duplicatesListStateProducer(
         selectionHandle = selectionHandle,
         ciphersFlow = ciphersFlow,
         collectionsFlow = getCollections(),
-        canWriteFlow = getCanWrite(),
         confirmationRouteFactory = confirmationRouteFactory,
         toolbox = cipherToolbox,
         appIconsFlow = getAppIcons(),
@@ -445,9 +435,8 @@ private suspend fun RememberStateFlowScope.createMergeButtonOrNull(
     group: DSecretDuplicateGroup,
     ciphers: List<DSecret>,
     cipherMerge: CipherMerge,
-    canWrite: Boolean,
 ): VaultItem2.Button? {
-    if (!canWrite || ciphers.any { !it.type.hasGenericEditor() }) {
+    if (ciphers.any { !it.type.hasGenericEditor() }) {
         return null
     }
 
@@ -479,7 +468,6 @@ fun RememberStateFlowScope.createCipherSelectionFlow(
     selectionHandle: SelectionHandle,
     ciphersFlow: Flow<List<DSecret>>,
     collectionsFlow: Flow<List<DCollection>>,
-    canWriteFlow: Flow<Boolean>,
     confirmationRouteFactory: ConfirmationRouteFactory,
     //
     toolbox: CipherToolbox,
@@ -494,7 +482,6 @@ fun RememberStateFlowScope.createCipherSelectionFlow(
         selectionHandle = selectionHandle,
         ciphersFlow = ciphersFlow,
         collectionsFlow = collectionsFlow,
-        canWriteFlow = canWriteFlow,
         confirmationRouteFactory = confirmationRouteFactory,
         toolbox = toolbox,
         appIconsFlow = appIconsFlow,
@@ -507,7 +494,6 @@ private fun RememberStateFlowScope.createCipherSelectionFlow(
     selectionHandle: SelectionHandle,
     ciphersFlow: Flow<List<DSecret>>,
     collectionsFlow: Flow<List<DCollection>>,
-    canWriteFlow: Flow<Boolean>,
     confirmationRouteFactory: ConfirmationRouteFactory,
     toolbox: CipherToolbox,
     appIconsFlow: Flow<Boolean>,
@@ -516,10 +502,9 @@ private fun RememberStateFlowScope.createCipherSelectionFlow(
 ) = combine(
     ciphersFlow,
     collectionsFlow,
-    canWriteFlow,
     appIconsFlow,
     websiteIconsFlow,
-) { ciphers, collections, canWrite, appIcons, websiteIcons ->
+) { ciphers, collections, appIcons, websiteIcons ->
     val selectedCiphers = ciphers
         .filter { it.id in selectedCipherIds }
     val existingSelectedCipherIds = selectedCiphers
@@ -555,8 +540,8 @@ private fun RememberStateFlowScope.createCipherSelectionFlow(
     val hasCanNotWriteCiphers = selectedCollections.any { it.readOnly }
     val hasRepromptCiphers = selectedCiphers.any { it.reprompt }
 
-    val canEdit = canWrite && !hasCanNotEditCiphers && !hasCanNotWriteCiphers
-    val canDelete = canWrite && !hasCanNotDeleteCiphers && !hasCanNotWriteCiphers
+    val canEdit = !hasCanNotEditCiphers && !hasCanNotWriteCiphers
+    val canDelete = !hasCanNotDeleteCiphers && !hasCanNotWriteCiphers
 
     val verify = createElevatedAccessVerify(
         required = hasRepromptCiphers,
@@ -659,26 +644,22 @@ private fun RememberStateFlowScope.createCipherSelectionFlow(
 
     val supportsMerge = selectedCiphersAllSameType && selectedCiphers.size > 1 &&
         selectedCiphers.all { it.type.hasGenericEditor() }
-    if (canWrite && supportsMerge) {
+    if (supportsMerge) {
         actions += cipherMergeIntoAction(
             cipherMerge = toolbox.cipherMerge,
             ciphers = selectedCiphers,
         ).verify(verify)
     }
 
-    if (canWrite) {
-        actions += cipherSendAction(
-            confirmationRouteFactory = confirmationRouteFactory,
-            ciphers = selectedCiphers,
-        ).verify(verify)
-    }
+    actions += cipherSendAction(
+        confirmationRouteFactory = confirmationRouteFactory,
+        ciphers = selectedCiphers,
+    ).verify(verify)
 
-    if (canWrite) {
-        actions += cipherCopyToAction(
-            copyCipherById = toolbox.copyCipherById,
-            ciphers = selectedCiphers,
-        )
-    }
+    actions += cipherCopyToAction(
+        copyCipherById = toolbox.copyCipherById,
+        ciphers = selectedCiphers,
+    )
 
     if (canEdit && selectedCiphersByAccount.size == 1) {
         val selectedAccount = selectedCiphersByAccount.entries.first()

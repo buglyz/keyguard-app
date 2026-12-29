@@ -5,7 +5,6 @@ import com.artemchep.keyguard.common.io.bind
 import com.artemchep.keyguard.common.model.DAppLinkState
 import com.artemchep.keyguard.common.model.DAppLinkSyncCategory
 import com.artemchep.keyguard.common.model.P2pGroupId
-import com.artemchep.keyguard.common.model.Premium
 import com.artemchep.keyguard.feature.p2psync.model.DeviceCaps
 import com.artemchep.keyguard.feature.p2psync.model.DeviceFeature
 import com.artemchep.keyguard.feature.p2psync.model.EntryKind
@@ -250,34 +249,6 @@ class AppLinkSyncTest {
 
         assertEquals(DAppLinkState.NotLinked, b.service.observeState().first())
         assertEquals(listOf("Work"), b.forwarderList().map { it.name })
-        assertNull(b.service.membership())
-    }
-
-    @Test
-    fun `linking through the hosted relay needs a purchase`() = runTest {
-        listOf(Premium.NONE, Premium.INCLUDED).forEach { premium ->
-            AppLinkTestDevice("A", premium = premium).use { a ->
-                assertFailsWith<KeyguardPairingException> { a.link() }
-                assertFailsWith<KeyguardPairingException> { a.service.checkJoinable() }
-                assertNull(a.service.membership())
-            }
-        }
-    }
-
-    @Test
-    fun `existing links still sync and allow removal and unlinking after a purchase expires`() = runTest {
-        val (a, b) = linkedPair {}
-        a.premium.value = Premium.INCLUDED
-        b.premium.value = Premium.NONE
-        a.addForwarder("Work")
-        a.exchangeWith(b)
-        assertEquals(listOf("Work"), b.forwarderList().map { it.name })
-        assertFailsWith<KeyguardPairingException> { a.service.checkJoinable() }
-
-        a.revoke(b)
-        a.exchangeWith(b)
-        assertEquals(DAppLinkState.Removed, b.service.observeState().first())
-        b.service.dissolve()
         assertNull(b.service.membership())
     }
 

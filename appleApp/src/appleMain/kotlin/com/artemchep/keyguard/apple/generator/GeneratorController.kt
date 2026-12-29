@@ -86,7 +86,6 @@ internal class GeneratorController(
                         gpgPrivateKeyExport = get(),
                         numberFormatter = get(),
                         dateFormatter = get(),
-                        getCanWrite = get(),
                         tldService = get(),
                         clipboardService = get(),
                         emailRelays = get<EmailRelayRegistry>().values,

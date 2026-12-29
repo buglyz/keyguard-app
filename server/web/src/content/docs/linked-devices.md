@@ -6,7 +6,6 @@ type: feature
 toc: true
 order: 20
 platforms: [android, ios, linux, macos, windows]
-premium: true
 stage: beta
 related: [blocked-uris, email-relays, generator, security, url-overrides, watchtower]
 ---
@@ -19,7 +18,6 @@ own accounts. To sync a private or shared vault, see
 ### Before you begin
 
 - An up-to-date Keyguard on every device you want to link.
-- A [Premium](/docs/premium/) purchase or a self-hosted relay server.
 - Network access to Keyguard's relay, or to your own. See
   [Use your own relay](#use-your-own-relay).
 

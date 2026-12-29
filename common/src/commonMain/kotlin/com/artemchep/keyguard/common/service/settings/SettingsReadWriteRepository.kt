@@ -21,7 +21,6 @@ import com.artemchep.keyguard.common.model.PasskeyRelayServer
 import com.artemchep.keyguard.common.model.SshAgentFilter
 import com.artemchep.keyguard.common.service.agent.AgentApprovalCachePolicy
 import com.artemchep.keyguard.common.service.keyvalue.backup.KeyValueBackupState
-import com.artemchep.keyguard.common.service.licensekey.model.LicenseEntitlement
 import kotlin.time.Duration
 import kotlin.time.Instant
 
@@ -160,20 +159,8 @@ interface SettingsReadWriteRepository : SettingsReadRepository {
         writeAccess: Boolean,
     ): IO<Unit>
 
-    fun setDebugPremium(
-        premium: Boolean,
-    ): IO<Unit>
-
     fun setDebugScreenDelay(
         screenDelay: Boolean,
-    ): IO<Unit>
-
-    fun setCachePremium(
-        premium: Boolean,
-    ): IO<Unit>
-
-    fun setCacheLicenseExpiry(
-        expiry: LicenseEntitlement.Expiry?,
     ): IO<Unit>
 
     fun setCacheNavItemsConfig(

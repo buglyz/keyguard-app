@@ -81,7 +81,6 @@ class DuplicatesSession internal constructor(
                 getCollections = get(),
                 getCiphers = get(),
                 getProfiles = get(),
-                getCanWrite = get(),
                 cipherToolbox = get(),
                 cipherDuplicatesCheck = get(),
                 confirmationRouteFactory = get(),

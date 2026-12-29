@@ -7,7 +7,6 @@ import com.artemchep.keyguard.common.service.crypto.CryptoGenerator
 import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
 import com.artemchep.keyguard.common.service.keyvalue.VaultSettingsKeyValueStore
 import com.artemchep.keyguard.common.service.logging.LogRepository
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.util.CloseActions
 import com.artemchep.keyguard.feature.p2psync.crypto.P2pCrypto
 import com.artemchep.keyguard.feature.p2psync.enroll.EnrollmentTimings
@@ -62,7 +61,6 @@ internal class AppLinkComponents(
     cryptoGenerator: CryptoGenerator,
     val authorityKeys: KeyguardAuthorityKeys,
     settings: VaultSettingsKeyValueStore,
-    getPurchased: GetPurchased,
     roomConnector: KeyguardRoomConnector,
     compressor: Compressor,
     connectivityService: ConnectivityService,
@@ -134,7 +132,6 @@ internal class AppLinkComponents(
         switches = switches,
         deviceSettings = deviceSettings,
         objectDownloads = blobs.objectDownloads,
-        getPurchased = getPurchased,
         now = now,
     )
 

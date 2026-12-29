@@ -3,7 +3,6 @@ package com.artemchep.keyguard.feature.imports
 import com.artemchep.keyguard.common.exception.NativeFileTooLargeException
 import com.artemchep.keyguard.common.exception.NativeFileUnreadableException
 import com.artemchep.keyguard.common.exception.NativeSaveRefusedException
-import com.artemchep.keyguard.common.exception.PremiumException
 import com.artemchep.keyguard.common.model.AccountId
 import com.artemchep.keyguard.common.model.ToastMessage
 import com.artemchep.keyguard.common.service.imports.ImportError
@@ -18,7 +17,6 @@ import com.artemchep.keyguard.res.import_error_attachment_too_large
 import com.artemchep.keyguard.res.import_error_attachment_unreadable
 import com.artemchep.keyguard.res.import_error_destination
 import com.artemchep.keyguard.res.import_error_folders
-import com.artemchep.keyguard.res.import_error_premium
 import com.artemchep.keyguard.res.import_error_save_unconfirmed
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -41,7 +39,6 @@ class ImportFlowConcurrencyTest {
         assertEquals(Res.string.import_error_folders, failure.commitErrorRes(ImportCommitStage.Folders))
         assertEquals(Res.string.import_error_save_unconfirmed, failure.commitErrorRes(ImportCommitStage.Save))
         assertEquals(Res.string.import_error_save_unconfirmed, failure.commitErrorRes())
-        assertEquals(Res.string.import_error_premium, PremiumException().commitErrorRes(ImportCommitStage.Folders))
         assertEquals(
             Res.string.import_error_attachment_too_large,
             ImportTooLargeException().commitErrorRes(ImportCommitStage.Attachments),

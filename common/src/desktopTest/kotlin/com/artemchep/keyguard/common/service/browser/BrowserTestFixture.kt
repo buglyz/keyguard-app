@@ -69,7 +69,6 @@ import com.artemchep.keyguard.common.usecase.GetAutofillDefaultMatchDetection
 import com.artemchep.keyguard.common.usecase.GetBrowserExtensionEnabled
 import com.artemchep.keyguard.common.usecase.GetBrowserExtensionRemovedConnectors
 import com.artemchep.keyguard.common.usecase.GetBrowserExtensionWebSocket
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCipherLastUsed
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
@@ -249,7 +248,6 @@ internal class BrowserFixture(
     var totpAt: (Instant) -> Pair<String, Duration> = { "123456" to 20.seconds }
 
     /** Whether the user may write to the vault. */
-    val canWrite = MutableStateFlow(true)
 
     /** Whether the user turned on auto-copy of one-time passwords. */
     val copyTotp = MutableStateFlow(true)
@@ -440,9 +438,6 @@ internal class BrowserFixture(
                 if (addUrlBlockFails) throw IOException("The write failed")
                 urlBlocks.update { it + model.copy(id = "added-${it.size}") }
             }
-        },
-        getCanWrite = object : GetCanWrite {
-            override fun invoke(): Flow<Boolean> = canWrite
         },
         getCollections = object : GetCollections {
             override fun invoke(): Flow<List<DCollection>> {

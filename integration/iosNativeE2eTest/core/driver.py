@@ -104,10 +104,6 @@ def main():
     parser.add_argument("--endHold", type=float)
     parser.add_argument("--position", type=float)
     parser.add_argument("--orientation", choices=("portrait", "portraitUpsideDown", "landscapeLeft", "landscapeRight"))
-    parser.add_argument("--productId")
-    parser.add_argument("--transactionId", type=int)
-    for option in ("disableDialogs", "askToBuy", "failPurchase", "failRestore"):
-        parser.add_argument("--" + option, action=argparse.BooleanOptionalAction, default=None)
     args = parser.parse_args()
     if args.action == "serve":
         server = ThreadingHTTPServer(("127.0.0.1", PORTS["driver"]), Handler)

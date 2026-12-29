@@ -13,12 +13,9 @@ import com.artemchep.keyguard.common.model.AccountId
 import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
 import com.artemchep.keyguard.common.service.logging.LogRepository
 import com.artemchep.keyguard.common.service.text.Base64Service
-import com.artemchep.keyguard.common.usecase.GetAccounts
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
 import com.artemchep.keyguard.common.usecase.QueueSyncById
 import com.artemchep.keyguard.common.usecase.WindowCoroutineScope
-import com.artemchep.keyguard.common.usecase.premium
 import com.artemchep.keyguard.core.store.bitwarden.BitwardenMeta
 import com.artemchep.keyguard.core.store.bitwarden.BitwardenToken
 import com.artemchep.keyguard.provider.bitwarden.mapper.needsSignIn
@@ -28,15 +25,12 @@ import com.artemchep.keyguard.provider.bitwarden.model.PasswordResult
 
 fun interface SaveBitwardenAccount {
     /**
-     * Saves the token produced by [login]. The premium check
-     * runs before [login], so a refused user does not log in first.
+     * Saves the token produced by [login].
      */
     operator fun invoke(login: IO<BitwardenToken>, existingAccountId: String?): IO<AccountId>
 }
 
 class SaveBitwardenAccountImpl(
-    private val getPurchased: GetPurchased,
-    private val getAccounts: GetAccounts,
     private val queueSyncById: QueueSyncById,
     private val windowCoroutineScope: WindowCoroutineScope,
     private val logRepository: LogRepository,
@@ -92,12 +86,6 @@ class SaveBitwardenAccountImpl(
         }
         id
     }
-        .let { save ->
-            if (existingAccountId != null) save else save.premium(
-                getPurchased = getPurchased,
-                predicate = AddAccountUtils.getPremiumAddAccountPredicateIo(getAccounts),
-            )
-        }
         // Log the time spent adding an account.
         .measure { duration, _ ->
             val message = "Added an account in $duration."

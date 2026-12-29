@@ -50,9 +50,9 @@ integration/iosNativeE2eTest/e2e baseline
 integration/iosNativeE2eTest/e2e smoke
 ```
 
-`baseline` creates the local vault, adds the main account, turns on the
-Development premium switch and creates the baseline login. `smoke` checks it
-natively and on the server, then locks, unlocks and relaunches the app.
+`baseline` creates the local vault, adds the main account, and creates the
+baseline login. `smoke` checks it natively and on the server, then locks,
+unlocks and relaunches the app.
 
 ## Driving the app
 

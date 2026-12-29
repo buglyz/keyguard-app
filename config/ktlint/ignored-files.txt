@@ -124,12 +124,6 @@ appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/auth/MessagesControll
 appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/authrequest/AuthRequestSession.kt
 appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/authrequest/AuthRequestSnapshots.kt
 appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/authrequest/AuthRequestsController.kt
-appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/billing/AppleBillingProducts.kt
-appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/billing/AppleDistribution.kt
-appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/billing/AppleStorePurchased.kt
-appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/billing/KeyguardBillingCore.kt
-appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/billing/SubscriptionServiceApple.kt
-appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/billing/SubscriptionsController.kt
 appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/cli/CliAgentController.kt
 appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/cli/CliAgentRuntime.kt
 appleApp/src/appleMain/kotlin/com/artemchep/keyguard/apple/cli/CliApprovals.kt
@@ -281,8 +275,6 @@ appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/auth/LoginRequestsTes
 appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/auth/MasterPasswordSessionTest.kt
 appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/authrequest/AuthRequestSessionTest.kt
 appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/authrequest/AuthRequestSnapshotsTest.kt
-appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/billing/AppleStorePurchasedTest.kt
-appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/billing/SubscriptionServiceAppleTest.kt
 appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/core/AppSceneLifecycleTest.kt
 appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/core/DetailSessionTest.kt
 appleApp/src/appleTest/kotlin/com/artemchep/keyguard/apple/core/FilePickerBridgeTest.kt
@@ -576,14 +568,6 @@ common/src/androidMain/kotlin/com/artemchep/keyguard/android/webview/AndroidWebV
 common/src/androidMain/kotlin/com/artemchep/keyguard/android/worker/BackupWorker.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/android/worker/SyncWorker.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/android/worker/util/SessionWorker.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/billing/BillingClientApiException.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/billing/BillingClientDisconnectedException.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/billing/BillingConnection.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/billing/BillingConnectionImpl.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/billing/BillingManager.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/billing/BillingManagerImpl.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/billing/BillingResponseException.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/billing/GooglePlayPurchased.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/common/service/attachment/offline/OfflineAttachmentDirProviderAndroid.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/common/service/backup/AndroidTreeBackupObjectStore.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/common/service/download/scheduler/DownloadBackgroundSchedulerAndroid.kt
@@ -614,7 +598,6 @@ common/src/androidMain/kotlin/com/artemchep/keyguard/copy/ReviewServiceAndroid.k
 common/src/androidMain/kotlin/com/artemchep/keyguard/copy/SharedPreferencesStoreFactory.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/copy/SharedPreferencesStoreFactoryV1.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/copy/SharedPreferencesStoreFactoryV2.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/copy/SubscriptionServiceAndroid.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/copy/TextServiceAndroid.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/core/session/AndroidLocaleModule.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/core/session/PlatformApplicationModule.kt
@@ -676,7 +659,6 @@ common/src/androidMain/kotlin/com/artemchep/keyguard/feature/home/settings/compo
 common/src/androidMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingPermissionOther.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingPermissionPostNotifications.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingPermissionWriteExternalStorage.kt
-common/src/androidMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingSubscriptionsPlayStore.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingYubiKeyUnlock.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/feature/home/settings/shortcuts/ShortcutKeyEvent.android.kt
 common/src/androidMain/kotlin/com/artemchep/keyguard/feature/home/vault/add/LeAddRoute.kt
@@ -773,12 +755,9 @@ common/src/androidUnitTest/kotlin/com/artemchep/keyguard/android/credentialexcha
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/android/credentialexchange/ParseUntrustedRequestTest.kt
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/android/sshagent/SshAgentSharedApprovalMemoryTest.kt
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/android/util/AppResumeEventsTest.kt
-common/src/androidUnitTest/kotlin/com/artemchep/keyguard/billing/BillingResponseExceptionTest.kt
-common/src/androidUnitTest/kotlin/com/artemchep/keyguard/billing/GooglePlayPurchasedTest.kt
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/common/service/backup/AndroidTreeBackupObjectStoreTest.kt
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/common/usecase/impl/CleanUpAttachmentImplTest.kt
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/copy/SharedPreferencesStoreFactoryTest.kt
-common/src/androidUnitTest/kotlin/com/artemchep/keyguard/copy/SubscriptionServiceAndroidTest.kt
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/core/session/usecase/BiometricAuthenticateCodeFlowTest.kt
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/core/session/usecase/BiometricKeyInvalidationTest.kt
 common/src/androidUnitTest/kotlin/com/artemchep/keyguard/feature/apppicker/AppPickerComparatorHolderPersistenceTest.kt
@@ -814,7 +793,6 @@ common/src/appleMain/kotlin/com/artemchep/keyguard/common/service/execute/impl/E
 common/src/appleMain/kotlin/com/artemchep/keyguard/common/service/googledrive/AppleGoogleTokenSource.kt
 common/src/appleMain/kotlin/com/artemchep/keyguard/common/service/http/StorageHttpClient.apple.kt
 common/src/appleMain/kotlin/com/artemchep/keyguard/common/service/icon/coil/InstalledAppIcon.apple.kt
-common/src/appleMain/kotlin/com/artemchep/keyguard/common/service/licensekey/EcdsaP256LicenseSignatureVerifier.kt
 common/src/appleMain/kotlin/com/artemchep/keyguard/common/service/notification/impl/AppleNotificationAuthorization.kt
 common/src/appleMain/kotlin/com/artemchep/keyguard/common/service/notification/impl/NotificationRepositoryApple.kt
 common/src/appleMain/kotlin/com/artemchep/keyguard/common/service/permission/Permission.kt
@@ -910,7 +888,6 @@ common/src/appleTest/kotlin/com/artemchep/keyguard/common/service/backup/AppleBa
 common/src/appleTest/kotlin/com/artemchep/keyguard/common/service/backup/AppleBackupTestFolders.kt
 common/src/appleTest/kotlin/com/artemchep/keyguard/common/service/backup/AppleFolderBackupObjectStoreTest.kt
 common/src/appleTest/kotlin/com/artemchep/keyguard/common/service/http/StorageHttpClientAppleTest.kt
-common/src/appleTest/kotlin/com/artemchep/keyguard/common/service/licensekey/PlatformLicenseSignatureVerifier.apple.kt
 common/src/appleTest/kotlin/com/artemchep/keyguard/copy/AppleManagedImportFilesTest.kt
 common/src/appleTest/kotlin/com/artemchep/keyguard/copy/DateFormatterAppleTest.kt
 common/src/appleTest/kotlin/com/artemchep/keyguard/copy/FileServiceAppleTest.kt
@@ -975,7 +952,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/exception/OtpEmptySec
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/exception/OtpInvalidSecretKeyException.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/exception/OutOfMemoryKdfException.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/exception/PasswordMismatchException.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/exception/PremiumException.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/exception/Readable.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/exception/S3ConditionalWritesUnsupportedException.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/exception/SyncException.kt
@@ -1208,9 +1184,7 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/PatchSendReques
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/PatchWatchtowerAlertCipherRequest.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/PersistedSession.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/PinCode.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/Premium.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/PrivateKey.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/Product.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/PutProfileHiddenRequest.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/RefreshGpgPublicKeysRequest.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/RemoveAttachmentRequest.kt
@@ -1223,7 +1197,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/SshAgentFilter.
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/SshUsageHistoryMode.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/SshUsageHistoryRequestType.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/SshUsageHistoryResponseType.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/Subscription.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/SyncProgress.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/ToastMessage.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/TotpCode.kt
@@ -1566,7 +1539,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/filter/model/
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/filter/repo/CipherFilterRepository.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/filter/repo/impl/CipherFilterRepositoryImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/flavor/AppDistribution.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/flavor/FlavorConfig.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/googleauthenticator/OtpMigrationService.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/googleauthenticator/impl/OtpMigrationServiceImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/googleauthenticator/model/OtpAuthMigrationData.kt
@@ -1778,24 +1750,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/keyvalue/impl
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/license/LicenseService.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/license/impl/LicenseServiceImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/license/model/License.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/LicenseClaimSource.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/LicenseEntitlementProofVerifier.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/LicenseManager.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/LicenseRepository.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/LicenseServerConfig.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/LicenseSignatureVerifier.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/decoder/Kg2LicenseKeyDecoder.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/entity/LicenseEntitlementEntity.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/entity/LicenseRequestEntity.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/entity/SignedEntitlementEntity.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/impl/LicenseManagerImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/impl/LicenseRepositoryImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/impl/LicenseSyncer.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/model/LicenseClaim.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/model/LicenseClaimCandidate.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/model/LicenseEntitlement.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/model/LicenseSource.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/licensekey/model/LicenseStatus.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/localizationcontributors/LocalizationContributor.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/localizationcontributors/LocalizationContributorsService.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/localizationcontributors/impl/LocalizationContributorsServiceImpl.kt
@@ -1929,7 +1883,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/startup/Launc
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/startup/impl/LaunchAtLoginServiceImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/state/StateRepository.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/state/impl/StateRepositoryImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/subscription/SubscriptionService.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/text/Base32Service.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/text/Base64Service.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/text/TextService.kt
@@ -2112,11 +2065,7 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetBrowserExt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetBrowserExtensionEnabled.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetBrowserExtensionRemovedConnectors.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetBrowserExtensionWebSocket.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCacheLicenseExpiry.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCachePremium.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCanAddAccount.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCanAddSecret.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCanWrite.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCheckPasskeys.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCheckPinPasswords.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCheckPwnedPasswords.kt
@@ -2127,7 +2076,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCipherOpen
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCipherOpenedHistory.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCipherSnapshots.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCiphers.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetClaimedLicenseEntitlement.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCliAgentUsageHistory.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCliAgentUsageHistoryCount.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCliApprovalTimeout.kt
@@ -2141,7 +2089,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetCollection
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetColors.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetColorsVariants.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetConcealFields.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetDebugPremium.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetDebugScreenDelay.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetDefaultDeviceLabel.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetEmailRelays.kt
@@ -2191,8 +2138,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetKeyguardDe
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetKeyguardNetworkSettings.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetKeyguardSyncStatus.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetLaunchAtLogin.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetLicenseEntitlement.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetLicensePremium.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetLocalNetworkAccessHint.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetLocale.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetLocaleVariants.kt
@@ -2215,9 +2160,7 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetPasswordSt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetPersistedNavItemsConfig.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetPinCode.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetPrivilegedApps.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetProducts.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetProfiles.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetPurchased.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetScreenState.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetSends.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetShouldRequestAppReview.kt
@@ -2234,7 +2177,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetSshAgentSt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetSshUsageHistory.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetSshUsageHistoryCount.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetStartInBackground.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetSubscriptions.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetSuggestions.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetSyncStatus.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/GetTags.kt
@@ -2331,8 +2273,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutBrowserExt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutBrowserExtensionEnabled.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutBrowserExtensionRemovedConnectors.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutBrowserExtensionWebSocket.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutCacheLicenseExpiry.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutCachePremium.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutCheckPasskeys.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutCheckPinPasswords.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutCheckPwnedPasswords.kt
@@ -2345,7 +2285,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutClipboardA
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutCloseToTray.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutColors.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutConcealFields.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutDebugPremium.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutDebugScreenDelay.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutEnvironmentsMcpApprovalTimeout.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PutEnvironmentsMcpApprovalWindow.kt
@@ -2406,10 +2345,8 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/QueueSyncById
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RePromptCipherById.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/ReadWordlistFromFile.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/ReadWordlistFromUrl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RedeemLicenseKey.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RefreshAuthRequests.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RefreshGpgPublicKeys.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RefreshLicense.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveAccountById.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveAccounts.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveAgentHistoryOlderThan.kt
@@ -2423,7 +2360,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveGenerat
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveGeneratorHistoryById.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveGeneratorHistoryOlderThan.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveGpgUsageHistory.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveLicense.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemovePrivilegedAppById.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveSendById.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/RemoveSshUsageHistory.kt
@@ -2449,7 +2385,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/ShowMessage.k
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/ShowNotification.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/SyncAll.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/SyncById.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/SyncLicense.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/TestBackupLocation.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/TrashCipherByFolderId.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/TrashCipherById.kt
@@ -2549,17 +2484,11 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetBrows
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetBrowserExtensionEnabledImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetBrowserExtensionRemovedConnectorsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetBrowserExtensionWebSocketImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCacheLicenseExpiryImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCachePremiumImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCanAddAccountImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCanWriteImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCanWriteStub.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCheckPasskeysImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCheckPinPasswordsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCheckPwnedPasswordsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCheckPwnedServicesImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCheckTwoFAImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetClaimedLicenseEntitlementImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCliApprovalTimeoutImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetCliApprovalWindowImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetClipboardAutoClearImpl.kt
@@ -2570,7 +2499,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetClose
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetColorsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetColorsVariantsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetConcealFieldsImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetDebugPremiumImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetDebugScreenDelayImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetDefaultDeviceLabelImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetEnvSendUrlImpl.kt
@@ -2608,8 +2536,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetJustD
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetJustGetMyDataByUrlImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetKeepScreenOnImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetLaunchAtLoginImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetLicenseEntitlementImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetLicensePremiumImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetLocalNetworkAccessHintImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetLocaleImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetLocaleVariantsImpl.kt
@@ -2628,8 +2554,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetPassw
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetPasswordStrengthImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetPersistedNavItemsConfigImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetPinCodeImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetProductsImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetPurchasedImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetScreenStateImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetShouldRequestAppReviewImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSshAgentApprovalCachePolicyImpl.kt
@@ -2643,7 +2567,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSshAg
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSshAgentImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSshAgentStatusImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetStartInBackgroundImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSubscriptionsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSuggestionsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSyncStatusImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetThemeExpressiveImpl.kt
@@ -2664,7 +2587,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVault
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVaultSearchIndexImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVaultSearchQualifierCatalogImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVaultSessionImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVaultSessionLicensePremiumImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVersionLogImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetWebDavTransactionsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/GetWebsiteIconsImpl.kt
@@ -2722,8 +2644,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutBrows
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutBrowserExtensionEnabledImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutBrowserExtensionRemovedConnectorsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutBrowserExtensionWebSocketImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutCacheLicenseExpiryImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutCachePremiumImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutCheckPasskeysImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutCheckPinPasswordsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutCheckPwnedPasswordsImpl.kt
@@ -2736,7 +2656,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutClipb
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutCloseToTrayImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutColorsImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutConcealFieldsImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutDebugPremiumImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutDebugScreenDelayImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutEnvironmentsMcpApprovalTimeoutImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/PutEnvironmentsMcpApprovalWindowImpl.kt
@@ -2793,12 +2712,9 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/ReadWord
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/ReadWordlistFromUrlImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/ReadWordlistUtil.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RearmBiometricBinding.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RedeemLicenseKeyImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RefreshLicenseImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RemoveAttachmentImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RemoveGeneratorHistoryByIdImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RemoveGeneratorHistoryImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RemoveLicenseImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RequestAppReviewImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/ResolvePlaceholdersImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RetryAttachmentOfflineImpl.kt
@@ -2806,7 +2722,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RewrapMa
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/RunBackupNowImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/SearchGpgPublicKeyImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/ShowNotificationImpl.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/SyncLicenseImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/TestBackupLocationImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/UnlockUseCaseImpl.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/impl/UnpinAttachmentOfflineImpl.kt
@@ -3595,9 +3510,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/compon
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingLaunchAppPicker.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingLaunchAtLogin.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingLaunchYubiKey.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingLicenseClaim.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingLicensePurchase.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingLicenseRedeem.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingLocalization.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingLogs.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingMarkdown.kt
@@ -3636,10 +3548,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/compon
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingSshAgentSetup.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingSshSettings.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingStartInBackground.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingSubscriptions.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingSubscriptionsDebug.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingSubscriptionsPlayStore.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingSubscriptionsWeb.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingThemeExpressive.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingThemeUseAmoledDark.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingTwoPanelLayoutLandscape.kt
@@ -3705,8 +3613,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/shortc
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/shortcuts/ShortcutRecorderStateProducer.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/ssh/SshSettingsRoute.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/ssh/SshSettingsScreen.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/subscriptions/SubscriptionsSettingsRoute.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/subscriptions/SubscriptionsSettingsScreen.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/uiscale/UiScaleRoute.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/uiscale/UiScaleScreen.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/settings/uiscale/UiScaleState.kt
@@ -3851,8 +3757,6 @@ common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/Va
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListSortItems.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListState.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListStateProducer.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListWriteActionPolicy.kt
-common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListWriteCapability.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultRecentState.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultRecentStateProducer.kt
 common/src/commonMain/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultSessionInputs.kt
@@ -5218,9 +5122,6 @@ common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/imports/Passw
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/imports/ProtonPassPasskeyImportTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/keepass/DbUtilsReadRetryTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/keepass/KeePassCredentialsTest.kt
-common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/licensekey/Kg2LicenseKeyDecoderTest.kt
-common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/licensekey/PlatformLicenseSignatureVerifier.kt
-common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/licensekey/impl/LicenseSyncerTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/passkey/WebAuthnAdaptersTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/placeholder/impl/TextReplaceRegexPlaceholderTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/service/placeholder/impl/UrlPlaceholderTest.kt
@@ -5281,7 +5182,6 @@ common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetIconI
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetNavItemsConfigImplTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetPasswordImplTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetPinCodeImplTest.kt
-common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetPurchasedImplTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSuggestionsAndroidAppMatchTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSuggestionsTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetSyncStatusImplTest.kt
@@ -5289,7 +5189,6 @@ common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetTotpC
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetUnlockAvailabilityImplTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVaultSearchIndexImplTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVaultSessionImplTest.kt
-common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GetVaultSessionLicensePremiumImplTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/GoogleDriveLocationUseCasesTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/KeyCertificateExportImplTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/common/usecase/impl/KeyguardDefaultDeviceLabelTest.kt
@@ -5457,8 +5356,6 @@ common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/screen/Va
 common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListFilterFolderTreeTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListItemPresentationPruningTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListPrivacyGateTest.kt
-common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListWriteActionPolicyTest.kt
-common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultListWriteCapabilityTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/screen/VaultSessionInputsTest.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/search/TestFixtures.kt
 common/src/commonTest/kotlin/com/artemchep/keyguard/feature/home/vault/search/engine/Bm25SearchScorerTest.kt
@@ -5735,7 +5632,6 @@ common/src/desktopMain/kotlin/com/artemchep/keyguard/feature/home/settings/compo
 common/src/desktopMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingPermissionOther.kt
 common/src/desktopMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingPermissionPostNotifications.kt
 common/src/desktopMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingPermissionWriteExternalStorage.kt
-common/src/desktopMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingSubscriptionsPlayStore.kt
 common/src/desktopMain/kotlin/com/artemchep/keyguard/feature/home/settings/component/SettingYubiKeyUnlock.kt
 common/src/desktopMain/kotlin/com/artemchep/keyguard/feature/home/settings/shortcuts/ShortcutKeyEvent.desktop.kt
 common/src/desktopMain/kotlin/com/artemchep/keyguard/feature/home/vault/add/LeAddRoute.kt
@@ -6391,7 +6287,6 @@ common/src/iosMain/kotlin/com/artemchep/keyguard/copy/GetBarcodeImageIos.kt
 common/src/iosMain/kotlin/com/artemchep/keyguard/copy/PermissionSettings.kt
 common/src/iosMain/kotlin/com/artemchep/keyguard/copy/PowerServiceIos.kt
 common/src/iosMain/kotlin/com/artemchep/keyguard/copy/ReviewServiceIos.kt
-common/src/iosMain/kotlin/com/artemchep/keyguard/copy/SubscriptionServiceIos.kt
 common/src/iosMain/kotlin/com/artemchep/keyguard/feature/filepicker/FilePickerEffect.kt
 common/src/iosMain/kotlin/com/artemchep/keyguard/feature/filepicker/FilePickerStaging.kt
 common/src/iosMain/kotlin/com/artemchep/keyguard/platform/AppleBookmarkOptions.kt
@@ -6419,7 +6314,6 @@ common/src/jvmMain/kotlin/com/artemchep/keyguard/common/service/gpgagent/GpgAgen
 common/src/jvmMain/kotlin/com/artemchep/keyguard/common/service/gpgagent/GpgAgentTcpProxyBridge.kt
 common/src/jvmMain/kotlin/com/artemchep/keyguard/common/service/http/StorageHttpClient.jvm.kt
 common/src/jvmMain/kotlin/com/artemchep/keyguard/common/service/http/proxy/KeyguardNetworkProxyJvm.kt
-common/src/jvmMain/kotlin/com/artemchep/keyguard/common/service/licensekey/EcdsaP256LicenseSignatureVerifier.kt
 common/src/jvmMain/kotlin/com/artemchep/keyguard/common/service/passkey/PasskeyApprovals.kt
 common/src/jvmMain/kotlin/com/artemchep/keyguard/common/service/sshagent/SshAgentApprovalRequest.kt
 common/src/jvmMain/kotlin/com/artemchep/keyguard/common/service/sshagent/SshAgentTcpProtocol.kt
@@ -6495,7 +6389,6 @@ common/src/jvmTest/kotlin/com/artemchep/keyguard/common/io/IOSharedRetryTest.kt
 common/src/jvmTest/kotlin/com/artemchep/keyguard/common/io/IOSharedTest.kt
 common/src/jvmTest/kotlin/com/artemchep/keyguard/common/io/RunCatchingGuardsTest.kt
 common/src/jvmTest/kotlin/com/artemchep/keyguard/common/service/credentialexchange/CxfFatalErrorJvmTest.kt
-common/src/jvmTest/kotlin/com/artemchep/keyguard/common/service/licensekey/PlatformLicenseSignatureVerifier.jvm.kt
 common/src/jvmTest/kotlin/com/artemchep/keyguard/common/service/placeholder/impl/TextTransformPlaceholderTest.kt
 common/src/jvmTest/kotlin/com/artemchep/keyguard/di/ApplicationModuleContractsTest.kt
 common/src/jvmTest/kotlin/com/artemchep/keyguard/di/PreparedContentModuleTest.kt

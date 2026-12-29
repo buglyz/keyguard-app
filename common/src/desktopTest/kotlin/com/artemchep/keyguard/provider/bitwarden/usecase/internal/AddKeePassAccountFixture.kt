@@ -5,7 +5,6 @@ import com.artemchep.keyguard.common.io.ioEffect
 import com.artemchep.keyguard.common.model.AccountId
 import com.artemchep.keyguard.common.model.DAccount
 import com.artemchep.keyguard.common.model.GoogleDriveLocation
-import com.artemchep.keyguard.common.model.Premium
 import com.artemchep.keyguard.common.model.S3Location
 import com.artemchep.keyguard.common.model.WebDavLocation
 import com.artemchep.keyguard.common.service.file.FileServiceImpl
@@ -17,7 +16,6 @@ import com.artemchep.keyguard.common.service.s3.InMemoryS3ClientFactory
 import com.artemchep.keyguard.common.service.s3.S3ClientFactory
 import com.artemchep.keyguard.common.service.webdav.WebDavClientFactory
 import com.artemchep.keyguard.common.usecase.GetAccounts
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.QueueSyncById
 import com.artemchep.keyguard.common.usecase.SyncById
 import com.artemchep.keyguard.common.usecase.WatchdogImpl
@@ -43,7 +41,6 @@ internal data class AddKeePassAccountFixture(
 internal fun createAddKeePassAccountFixture(
     db: Database,
     scope: CoroutineScope,
-    purchased: Boolean = true,
     accounts: List<DAccount> = emptyList(),
     syncFailure: Throwable? = null,
     watchdog: WatchdogImpl = WatchdogImpl(LogRepositoryBridge(emptyList())),
@@ -65,14 +62,10 @@ internal fun createAddKeePassAccountFixture(
             true
         }
     }
-    val getPurchased = object : GetPurchased {
-        override fun invoke() = flowOf(if (purchased) Premium.PURCHASED else Premium.NONE)
-    }
     val getAccounts = object : GetAccounts {
         override fun invoke() = flowOf(accounts)
     }
     val useCase = AddKeePassAccountImpl(
-        getPurchased = getPurchased,
         getAccounts = getAccounts,
         queueSyncById = queueSyncById,
         syncById = syncById,

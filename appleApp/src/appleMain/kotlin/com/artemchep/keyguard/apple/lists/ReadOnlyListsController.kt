@@ -173,7 +173,6 @@ internal class ReadOnlyListsController(
                     dialogController.navigationInterceptor(sessionKoin = state.sessionKoin),
                 )
                     .vaultViewPasswordHistoryScreenStateProducer(
-                        getCanWrite = get(),
                         getAccounts = get(),
                         getCiphers = get(),
                         cipherRemovePasswordHistory = get(),

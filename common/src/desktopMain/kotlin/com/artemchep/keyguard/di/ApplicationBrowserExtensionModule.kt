@@ -69,7 +69,6 @@ class ApplicationBrowserExtensionModule {
                         addCipherUsedAutofillHistory = get(),
                         addUriCipher = get(),
                         addUrlBlock = get(),
-                        getCanWrite = get(),
                         getCollections = get(),
                         getFolders = get(),
                         addCredentialCipher = get(),

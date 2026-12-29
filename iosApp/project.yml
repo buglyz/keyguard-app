@@ -23,7 +23,7 @@ schemes:
   Keyguard Privacy Tests:
     build:
       targets:
-        KeyguardBillingHost: all
+        KeyguardPrivacyHost: all
         KeyguardPrivacyTests: [test]
     test:
       config: Debug
@@ -141,52 +141,29 @@ targets:
         basedOnDependencyAnalysis: false
         script: '"$SRCROOT/../xcode/scripts/copy-compose-resources.sh"'
 
-  KeyguardBillingHost:
+  KeyguardPrivacyHost:
     type: application
     platform: iOS
     sources:
-      - path: ../xcode/BillingTests/Host.swift
-      - path: ../xcode/Keyguard.storekit
-        buildPhase: resources
+      - path: ../xcode/PrivacyTests/Host.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.billingtesthost.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.privacytesthost.ios
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_ENTITLEMENTS: ""
         ENABLE_HARDENED_RUNTIME: NO
-        INFOPLIST_KEY_KeyguardDistribution: appStore
-
-  KeyguardBillingTests:
-    type: bundle.unit-test
-    platform: iOS
-    sources:
-      - path: ../xcode/BillingTests/StoreKitBillingTests.swift
-    dependencies:
-      - target: KeyguardBillingHost
-      - package: KeyguardUI
-        product: KeyguardUI
-      - package: SQLCipher
-        product: SQLCipher
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.billingtests.ios
-        GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyguardBillingHost.app/KeyguardBillingHost"
-        BUNDLE_LOADER: $(TEST_HOST)
-        CODE_SIGN_IDENTITY: "-"
-        DEVELOPMENT_TEAM: ""
-        CODE_SIGN_ENTITLEMENTS: ""
 
   KeyguardPrivacyTests:
     type: bundle.unit-test
     platform: iOS
     sources:
       - path: ../xcode/PrivacyTests
+        excludes: [Host.swift]
     dependencies:
-      # Reuse the isolated SwiftUI host; it never opens a vault or starts workers.
-      - target: KeyguardBillingHost
+      # Isolated SwiftUI host; it never opens a vault or starts workers.
+      - target: KeyguardPrivacyHost
       - package: KeyguardUI
         product: KeyguardUI
       - package: SQLCipher
@@ -195,7 +172,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.privacytests.ios
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyguardBillingHost.app/KeyguardBillingHost"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyguardPrivacyHost.app/KeyguardPrivacyHost"
         BUNDLE_LOADER: $(TEST_HOST)
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""

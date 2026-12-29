@@ -1,9 +1,6 @@
 package com.artemchep.keyguard.feature.home.settings
 
-import com.artemchep.keyguard.common.service.flavor.FlavorConfig
 import com.artemchep.keyguard.platform.Platform
-import com.artemchep.keyguard.platform.util.hasSubscription
-import com.artemchep.keyguard.platform.util.hasWebPurchase
 import com.artemchep.keyguard.res.Res
 import com.artemchep.keyguard.res.browser_extension_autofill_windows_text
 import com.artemchep.keyguard.res.browser_extension_title
@@ -16,7 +13,6 @@ class SettingsCatalogTest {
     @Test
     fun portableDesktopOffersSecretScansWithoutHostIntegrations() {
         val ids = settingsCatalog(
-            config = FlavorConfig(isFreeAsBeer = true),
             platform = Platform.Desktop.Windows,
             release = true,
             portable = true,
@@ -38,25 +34,8 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `Android offers Premium through the web on direct builds and the store on Play builds`() {
-        val phone = Platform.Mobile.Android(isChromebook = false, isWatch = false, sdk = 35)
-        val direct = FlavorConfig(isFreeAsBeer = true)
-        val play = FlavorConfig(isFreeAsBeer = false)
-        for (config in listOf(direct, play)) {
-            val items = settingsCatalog(config, platform = phone, release = true)
-            assertEquals(listOf("section.premium", "subscription"), items.take(2).map { it.id })
-            assertTrue(items.any { it.id == "app_link" })
-        }
-        assertTrue(phone.hasWebPurchase(direct))
-        assertFalse(phone.hasSubscription(direct))
-        assertFalse(phone.hasWebPurchase(play))
-        assertTrue(phone.hasSubscription(play))
-    }
-
-    @Test
     fun `native iOS groups the routes in a fixed order`() {
         val items = settingsCatalog(
-            config = FlavorConfig(isFreeAsBeer = false),
             platform = Platform.Mobile.Ios.Native,
             release = true,
             includeDeveloper = false,
@@ -64,7 +43,6 @@ class SettingsCatalogTest {
         )
         assertEquals(
             listOf(
-                "section.premium", "subscription",
                 "section.protection", "autofill", "security", "watchtower",
                 "section.data", "automatic_backups", "app_link",
                 "section.app", "display", "behavior",
@@ -78,14 +56,11 @@ class SettingsCatalogTest {
     fun `release watches hide unavailable features and debug overrides remain available`() {
         val platform = Platform.Mobile.Android(isChromebook = false, isWatch = true, sdk = 35)
         fun ids(release: Boolean) = settingsCatalog(
-            config = FlavorConfig(isFreeAsBeer = true),
             platform = platform,
             release = release,
         ).map { it.id }
 
         val releaseIds = ids(true)
-        assertFalse("subscription" in releaseIds)
-        assertFalse("section.premium" in releaseIds)
         assertFalse("autofill" in releaseIds)
         assertFalse("automatic_backups" in releaseIds)
         assertFalse("debug" in releaseIds)
@@ -102,7 +77,6 @@ class SettingsCatalogTest {
     @Test
     fun `release Windows offers autofill settings for its browser extension and passkey provider`() {
         val items = settingsCatalog(
-            config = FlavorConfig(isFreeAsBeer = true),
             platform = Platform.Desktop.Windows,
             release = true,
         )
@@ -120,7 +94,6 @@ class SettingsCatalogTest {
         )
         platforms.forEach { platform ->
             val autofill = settingsCatalog(
-                config = FlavorConfig(isFreeAsBeer = true),
                 platform = platform,
                 release = true,
             ).filterIsInstance<SettingsCatalogItem.Action>()
@@ -129,7 +102,6 @@ class SettingsCatalogTest {
         }
         // An unknown desktop has no browser extension.
         val other = settingsCatalog(
-            config = FlavorConfig(isFreeAsBeer = true),
             platform = Platform.Desktop.Other,
             release = true,
         )
@@ -137,28 +109,8 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `desktop offers premium for web purchases unless the flavor is free`() {
-        val platforms = listOf(
-            Platform.Desktop.Linux(isFlatpak = false),
-            Platform.Desktop.Windows,
-            Platform.Desktop.MacOS.Jvm(majorVersion = 26),
-        )
-        platforms.forEach { platform ->
-            fun ids(free: Boolean) = settingsCatalog(
-                config = FlavorConfig(isFreeAsBeer = free),
-                platform = platform,
-                release = true,
-            ).map { it.id }
-
-            assertEquals(listOf("section.premium", "subscription"), ids(free = false).take(2))
-            assertFalse("subscription" in ids(free = true))
-        }
-    }
-
-    @Test
     fun `host capability overrides only remove their own routes`() {
         val items = settingsCatalog(
-            config = FlavorConfig(isFreeAsBeer = false),
             platform = Platform.Desktop.MacOS.Native(majorVersion = 26),
             release = true,
             includeAutofill = false,

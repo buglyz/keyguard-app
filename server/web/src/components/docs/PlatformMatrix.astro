@@ -38,7 +38,6 @@ const columns = DOC_PLATFORMS.filter((platform) =>
           <tr>
             <td>
               <a href={`/docs/${doc.id}/`}>{doc.data.title}</a>
-              {doc.data.premium && <> (Premium)</>}
               {doc.data.stage && <> ({DOC_STAGE_LABELS[doc.data.stage]})</>}
             </td>
             {columns.map((platform) => (

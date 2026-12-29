@@ -16,8 +16,7 @@ collection and keep work logins in a separate collection.
 
 ### Before you begin
 
-- Check the invitation requirements and account limit in [Premium](/docs/premium/#features).
-  If you plan to [self-host a relay server](/docs/self-host-relay/), set it up
+- To use your own relay, follow [Self-host a relay server](/docs/self-host-relay/)
   before sending an invitation.
 - If you're the owner, start with [Create a vault](/docs/peer-to-peer/vaults/#create-a-vault)
   and choose **Shared vault**. Open the account in **Settings**. Everyone

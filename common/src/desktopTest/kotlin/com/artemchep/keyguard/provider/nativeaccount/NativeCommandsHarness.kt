@@ -8,7 +8,6 @@ import com.artemchep.keyguard.common.model.AccountId
 import com.artemchep.keyguard.common.service.backup.BackupConfigRepositoryImpl
 import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
 import com.artemchep.keyguard.common.service.keyvalue.impl.JsonKeyValueStore
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetWriteAccess
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
 import com.artemchep.keyguard.common.usecase.QueueSyncById
@@ -37,9 +36,6 @@ internal fun testModifyDatabase(
     onMarkBackupAsDirty: suspend () -> Unit = {},
 ) = ModifyDatabase(
     db = db,
-    getCanWrite = object : GetCanWrite {
-        override fun invoke() = flowOf(true)
-    },
     getWriteAccess = object : GetWriteAccess {
         override fun invoke() = flowOf(true)
     },

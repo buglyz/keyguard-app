@@ -37,7 +37,6 @@ private struct KeyguardEnvironment: ViewModifier {
             .environment(model.security)
             .environment(model.autofillSettings)
             .environment(model.autofillIndex)
-            .environment(model.subscriptions)
             .environment(model.navigationSettings)
             .environment(model.backups)
             .environment(\.iconImageLoader, model.icons)

@@ -292,7 +292,7 @@ class KeyguardDevicesStateProducerTest {
     }
 
     @Test
-    fun `adding a device may need premium, and shows or scans a code`() = runTest {
+    fun `adding a device respects capability and shows or scans a code`() = runTest {
         val harness = DevicesHarness(this)
         harness.canAddDevice.value = false
         val states = harness.states()

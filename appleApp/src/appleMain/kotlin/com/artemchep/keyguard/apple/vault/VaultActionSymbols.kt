@@ -74,7 +74,6 @@ internal object VaultActionSymbols {
         "vaultList.create.SshKey" to "terminal",
         "vaultList.create.GpgKey" to "lock.shield",
         "vaultList.create.Environment" to "terminal",
-        "vaultList.subscriptions" to "star.circle",
     )
 
     fun symbolFor(actionId: String): String {

@@ -15,7 +15,6 @@ import com.artemchep.keyguard.common.model.icon.EntryImage
 import com.artemchep.keyguard.common.service.crypto.CryptoGenerator
 import com.artemchep.keyguard.common.usecase.AddFolder
 import com.artemchep.keyguard.common.usecase.AddFolderRequest
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetWriteAccess
 import com.artemchep.keyguard.common.usecase.QueueSyncById
 import com.artemchep.keyguard.common.usecase.ResolveFolderHierarchyMode
@@ -232,7 +231,6 @@ class CopyCipherByIdTest {
 
         private val modifyDatabase = ModifyDatabase(
             db = UploadTestVaultDatabaseManager(database),
-            getCanWrite = object : GetCanWrite { override fun invoke() = flowOf(true) },
             getWriteAccess = object : GetWriteAccess { override fun invoke() = flowOf(true) },
             queueSyncById = object : QueueSyncById { override fun invoke(accountId: AccountId) = io(Unit) },
             markBackupAsDirty = UploadTestMarkBackupAsDirty,

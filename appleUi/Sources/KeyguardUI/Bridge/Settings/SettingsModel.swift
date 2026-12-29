@@ -33,10 +33,6 @@ final class SettingsModel: SnapshotObserving {
         debugSettingsObservation.release()
     }
 
-    func setDebugPremium(_ enabled: Bool) {
-        core.settings.setDebugPremium(enabled: enabled)
-    }
-
     /// Refresh localization and device capabilities on each visit to Settings.
     func loadSettings() async {
         searchLoadFailed = false

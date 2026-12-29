@@ -1,13 +1,10 @@
 package com.artemchep.keyguard.feature.home.settings
 
-import com.artemchep.keyguard.common.service.flavor.FlavorConfig
 import com.artemchep.keyguard.platform.CurrentPlatform
 import com.artemchep.keyguard.platform.Platform
 import com.artemchep.keyguard.platform.isPortable
 import com.artemchep.keyguard.platform.util.hasAutofill
-import com.artemchep.keyguard.platform.util.hasSubscription
 import com.artemchep.keyguard.platform.util.hasWatch
-import com.artemchep.keyguard.platform.util.hasWebPurchase
 import com.artemchep.keyguard.platform.util.isRelease
 import com.artemchep.keyguard.res.Res
 import com.artemchep.keyguard.res.browser_extension_autofill_windows_text
@@ -34,15 +31,12 @@ import com.artemchep.keyguard.res.pref_item_other_text
 import com.artemchep.keyguard.res.pref_item_other_title
 import com.artemchep.keyguard.res.pref_item_security_text
 import com.artemchep.keyguard.res.pref_item_security_title
-import com.artemchep.keyguard.res.pref_item_subscription_text
-import com.artemchep.keyguard.res.pref_item_subscription_title
 import com.artemchep.keyguard.res.pref_item_watchtower_text
 import com.artemchep.keyguard.res.pref_item_watchtower_title
 import org.jetbrains.compose.resources.StringResource
 
 /** Stable destinations; renderers supply their own routes and icons. */
 enum class SettingsDestination(val id: String) {
-    SUBSCRIPTION("subscription"),
     AUTOFILL("autofill"),
     SECURITY("security"),
     AUTOMATIC_BACKUPS("automatic_backups"),
@@ -80,10 +74,8 @@ sealed interface SettingsCatalogItem {
 // One entry per destination.
 @Suppress("LongMethod")
 fun settingsCatalog(
-    config: FlavorConfig,
     platform: Platform = CurrentPlatform,
     release: Boolean = isRelease,
-    includePremium: Boolean = platform.hasSubscription(config) || platform.hasWebPurchase(config),
     includeAutofill: Boolean = platform.hasAutofill() || !release,
     includeWatchtower: Boolean = true,
     includeDeveloper: Boolean = true,
@@ -97,14 +89,6 @@ fun settingsCatalog(
     includeBehavior: Boolean = !platform.hasWatch(),
     portable: Boolean = isPortable,
 ): List<SettingsCatalogItem> = listOf(
-    group(
-        id = "section.premium",
-        SettingsCatalogItem.Action(
-            destination = SettingsDestination.SUBSCRIPTION,
-            title = Res.string.pref_item_subscription_title,
-            text = Res.string.pref_item_subscription_text,
-        ).takeIf { includePremium },
-    ),
     group(
         id = "section.protection",
         SettingsCatalogItem.Action(

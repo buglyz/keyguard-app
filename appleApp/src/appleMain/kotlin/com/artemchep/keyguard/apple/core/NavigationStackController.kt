@@ -328,11 +328,6 @@ internal sealed interface ScreenKind {
         override val entryKind get() = ScreenEntryKind.FEEDBACK
         override val defaultTitle get() = "Contact us"
     }
-
-    data object Subscriptions : ScreenKind {
-        override val entryKind get() = ScreenEntryKind.SUBSCRIPTIONS
-        override val defaultTitle get() = "Premium"
-    }
 }
 
 /** Swift-facing discriminator for a navigation-stack entry. */
@@ -368,7 +363,6 @@ enum class ScreenEntryKind {
     CIPHER_FILTER_DETAIL,
     DOWNLOADS,
     FEEDBACK,
-    SUBSCRIPTIONS,
 }
 
 /**
@@ -909,7 +903,6 @@ internal class NavigationStackController(
         -> "watchtower"
 
         RouteDescriptor.Feedback,
-        RouteDescriptor.Subscriptions,
         -> "settings"
 
         else -> "vault"
@@ -1359,8 +1352,6 @@ internal class NavigationStackController(
 
         RouteDescriptor.Feedback -> ScreenKind.Feedback
 
-        RouteDescriptor.Subscriptions -> ScreenKind.Subscriptions
-
         RouteDescriptor.TwoFaServices ->
             ScreenKind.ServiceDirectoryList(DIRECTORY_KIND_TWO_FA, "")
 
@@ -1758,7 +1749,6 @@ internal class NavigationStackController(
             // entry's scalar args on appear, so there is no producer to launch here.
             is ScreenKind.Environments,
             ScreenKind.GeneratorHistory,
-            ScreenKind.Subscriptions,
             is ScreenKind.PasswordHistory,
             is ScreenKind.SshAgentHistory,
             is ScreenKind.CliAgentHistory,

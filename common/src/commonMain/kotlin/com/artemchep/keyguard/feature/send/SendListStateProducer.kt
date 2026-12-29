@@ -25,7 +25,6 @@ import com.artemchep.keyguard.common.usecase.ClearVaultSession
 import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetProfiles
 import com.artemchep.keyguard.common.usecase.GetSends
 import com.artemchep.keyguard.common.usecase.GetWebsiteIcons
@@ -149,7 +148,6 @@ fun sendListScreenState(
         mode = mode,
         clearVaultSession = get(),
         getAccounts = get(),
-        getCanWrite = get(),
         getSends = get(),
         getProfiles = get(),
         getAppIcons = get(),
@@ -172,7 +170,6 @@ fun sendListScreenState(
     mode: AppMode,
     clearVaultSession: ClearVaultSession,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getSends: GetSends,
     getProfiles: GetProfiles,
     getAppIcons: GetAppIcons,
@@ -200,7 +197,6 @@ fun sendListScreenState(
         mode = mode,
         clearVaultSession = clearVaultSession,
         getAccounts = getAccounts,
-        getCanWrite = getCanWrite,
         getSends = getSends,
         getProfiles = getProfiles,
         getAppIcons = getAppIcons,
@@ -222,7 +218,6 @@ suspend fun RememberStateFlowScope.sendListScreenStateProducer(
     mode: AppMode,
     clearVaultSession: ClearVaultSession,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getSends: GetSends,
     getProfiles: GetProfiles,
     getAppIcons: GetAppIcons,
@@ -320,14 +315,11 @@ suspend fun RememberStateFlowScope.sendListScreenStateProducer(
         KeyShortcut(
             key = GlobalShortcutKey.N,
             isCtrlPressed = true,
-        ) to combine(
-            getAccounts()
-                .map { accounts ->
-                    accounts
-                        .any { account -> account.type.capabilities.supportsSends }
-                },
-            getCanWrite(),
-        ) { hasAccounts, canWrite -> hasAccounts && canWrite }
+        ) to getAccounts()
+            .map { accounts ->
+                accounts
+                    .any { account -> account.type.capabilities.supportsSends }
+            }
             .map { enabled ->
                 if (enabled) {
                     // lambda
@@ -357,7 +349,6 @@ suspend fun RememberStateFlowScope.sendListScreenStateProducer(
     val canEditFlow = SendUtil.canEditFlow(
         accountsFlow = getAccounts(),
         profilesFlow = getProfiles(),
-        canWriteFlow = getCanWrite(),
     )
 
     val showKeyboardSink = if (args.canAlwaysShowKeyboard) {

@@ -12,10 +12,6 @@ Select several items to change them in one step. Selection works in the
 merged list of all your accounts, in a single account, and in Watchtower's
 lists.
 
-### Before you begin
-
-- Actions that change items follow the [Premium](/docs/premium/) rules.
-
 ## Select items
 
 1. Long-press an item. On desktop, you can also select it with the right

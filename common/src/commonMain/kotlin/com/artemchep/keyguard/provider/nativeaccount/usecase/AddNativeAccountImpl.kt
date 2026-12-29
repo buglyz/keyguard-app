@@ -10,15 +10,11 @@ import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
 import com.artemchep.keyguard.common.usecase.AddNativeAccount
 import com.artemchep.keyguard.common.usecase.AddNativeAccountParams
 import com.artemchep.keyguard.common.usecase.ConfirmAccessByPasswordUseCase
-import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppLinkThisDevice
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
-import com.artemchep.keyguard.common.usecase.premium
 import com.artemchep.keyguard.core.store.bitwarden.NativeAccountToken
 import com.artemchep.keyguard.core.store.bitwarden.normalized
 import com.artemchep.keyguard.feature.nativeaccount.model.AccountType
-import com.artemchep.keyguard.provider.bitwarden.usecase.internal.AddAccountUtils
 import com.artemchep.keyguard.provider.nativeaccount.NativeAccountCleanup
 import com.artemchep.keyguard.provider.nativeaccount.NativeAccountFactory
 import com.artemchep.keyguard.provider.nativeaccount.NativeDeviceLabel
@@ -37,12 +33,8 @@ import kotlin.time.Clock
  *
  * The account uses the relay chosen at creation. Its `deviceAdd` carries the name linked
  * devices know this device by, and its platform.
- *
- * Adding a second account needs premium, as for the other kinds.
  */
 class AddNativeAccountImpl(
-    private val getPurchased: GetPurchased,
-    private val getAccounts: GetAccounts,
     private val confirmAccessByPassword: ConfirmAccessByPasswordUseCase,
     private val db: VaultDatabaseManager,
     private val factory: NativeAccountFactory,
@@ -87,14 +79,6 @@ class AddNativeAccountImpl(
             AccountId(token.id)
         }
     }
-        // Require premium for adding more than
-        // one account.
-        .premium(
-            getPurchased = getPurchased,
-            predicate = AddAccountUtils.getPremiumAddAccountPredicateIo(
-                getAccounts = getAccounts,
-            ),
-        )
         .effectTap {
             markBackupAsDirty()
                 .bind()

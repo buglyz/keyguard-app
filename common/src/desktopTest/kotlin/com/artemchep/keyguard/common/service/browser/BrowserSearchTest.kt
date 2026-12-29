@@ -279,18 +279,6 @@ class BrowserSearchTest {
         assertEquals(Duration.ZERO, totp.approvalWindow)
         fixture.service.respondToApproval(prompt.id, approved = false)
         assertEquals("user_denied", client.receive()?.string("error"))
-
-        // An item the user can't edit offers nothing to add.
-        fixture.canWrite.value = false
-        client.send(fill(13, handle))
-        prompt = fixture.prompt()
-        val readOnly = assertIs<BrowserOperation.Fill>(prompt.operation).release
-        assertEquals(false, readOnly.matched)
-        assertNull(readOnly.addUri)
-        assertEquals(false, fixture.service.setAddUri(prompt.id, add = true))
-        fixture.service.respondToApproval(prompt.id, approved = true)
-        assertEquals("secret-a", client.receive()?.string("password"))
-        assertTrue(fixture.addedUris.isEmpty())
     }
 
     @Test

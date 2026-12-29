@@ -74,7 +74,6 @@ internal class SendDetailController(
                 contentColor = Color.Unspecified,
                 disabledContentColor = Color.Unspecified,
                 getAccounts = get(),
-                getCanWrite = get(),
                 getSends = get(),
                 getCiphers = get(),
                 getCollections = get(),

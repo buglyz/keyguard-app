@@ -106,8 +106,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check-apple-billing:
-    name: Check Apple Billing
+  check-apple-tests:
+    name: Check Apple Tests
     # Kotlin/Native platform libraries need the Xcode 27 SDK; macos-26 tops out at Xcode 26.6.
     runs-on: xcode-27
     timeout-minutes: 180
@@ -130,7 +130,7 @@ jobs:
           targets: "aarch64-apple-darwin,aarch64-apple-ios,aarch64-apple-ios-sim"
       - name: Prepare SQLCipher integration tests
         run: bash xcode/scripts/prepare-sqlcipher-tests.sh
-      - name: Build Apple billing and license tests
+      - name: Build and run Apple tests
         run: >-
           ./gradlew :appleApp:macosArm64Test :appleApp:assembleKeyguardSharedDebugXCFramework
           -PsqlCipherXcframeworkDir="$PWD/build/sqlcipher-tests/SQLCipher.xcframework"
@@ -140,19 +140,16 @@ jobs:
         run: |
           brew install xcodegen
           xcode/scripts/generate-projects.sh
-      - name: Run StoreKit regression tests
-        run: xcode/scripts/test-apple-billing.sh -resultBundlePath apple-billing-tests.xcresult
       - name: Run Swift native activation regressions
         run: swift test --package-path appleUi --filter NativeWindowActivationTests
       - name: Run required macOS startup GUI regressions
         run: sh xcode/scripts/test-macos-startup.sh -resultBundlePath apple-startup-tests.xcresult
-      - name: Upload Apple billing test reports
+      - name: Upload Apple test reports
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: apple-billing-test-reports
+          name: apple-test-reports
           path: |
-            apple-billing-tests.xcresult
             apple-startup-tests.xcresult
             appleApp/build/test-results/**
             appleApp/build/reports/tests/**

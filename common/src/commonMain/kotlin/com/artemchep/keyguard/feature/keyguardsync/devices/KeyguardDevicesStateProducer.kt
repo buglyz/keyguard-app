@@ -63,7 +63,7 @@ private data class KeyguardDevicesSnapshot(
 /**
  * The devices of the sync group of the [target].
  *
- * @param getCanAddDevice emits whether this device may add devices; adding may need Premium.
+ * @param getCanAddDevice emits whether this device may add devices.
  */
 @Suppress("LongMethod", "LongParameterList") // One action per device menu item and per dialog.
 suspend fun RememberStateFlowScope.keyguardDevicesStateProducer(

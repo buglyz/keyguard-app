@@ -15,7 +15,6 @@ import com.artemchep.keyguard.common.service.crypto.CryptoGenerator
 import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
 import com.artemchep.keyguard.common.usecase.AddFolder
 import com.artemchep.keyguard.common.usecase.AddFolderRequest
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetWriteAccess
 import com.artemchep.keyguard.common.usecase.QueueSyncById
 import com.artemchep.keyguard.common.usecase.ResolveFolderHierarchyMode
@@ -51,7 +50,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.time.Instant
 
-internal class AddCipherFixture(canWrite: Boolean = true) : AutoCloseable {
+internal class AddCipherFixture : AutoCloseable {
     val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
     val database = createUploadTestDatabase(driver.also { Database.Schema.create(it) })
 
@@ -91,9 +90,6 @@ internal class AddCipherFixture(canWrite: Boolean = true) : AutoCloseable {
     }
     private val modifyDatabase = ModifyDatabase(
         db = manager,
-        getCanWrite = object : GetCanWrite {
-            override fun invoke() = flowOf(canWrite)
-        },
         getWriteAccess = object : GetWriteAccess {
             override fun invoke() = flowOf(true)
         },

@@ -28,14 +28,12 @@ import kotlinx.coroutines.launch
  * asks for the master password with [password] first.
  *
  * @param getIdentity emits who this device pairs as; it is set outside of this screen.
- * @param getCanPair emits whether this device may pair; pairing may need Premium.
  */
 fun RememberStateFlowScope.keyguardPairStateProducer(
     mode: PairingMode,
     pairingLauncher: KeyguardPairingLauncher,
     password: KeyguardPasswordPrompt,
     getIdentity: () -> Flow<KeyguardPairingIdentity>,
-    getCanPair: () -> Flow<Boolean>,
 ): Flow<Loadable<KeyguardPairState>> {
     val onSuccessFlow = EventFlow<Unit>()
 
@@ -45,8 +43,6 @@ fun RememberStateFlowScope.keyguardPairStateProducer(
         .launchIn(screenScope)
 
     val identityFlow = getIdentity()
-        .stateIn(screenScope, SharingStarted.Eagerly, null)
-    val canPairFlow = getCanPair()
         .stateIn(screenScope, SharingStarted.Eagerly, null)
 
     fun start() = pairings.start(mode) { scope ->
@@ -59,19 +55,15 @@ fun RememberStateFlowScope.keyguardPairStateProducer(
         )
     }
 
-    // Pairing may need Premium: start once this device may.
     screenScope.launch {
-        combine(identityFlow, canPairFlow) { identity, canPair ->
-            identity != null && canPair == true
-        }.first { it }
+        identityFlow.first { it != null }
         start()
     }
 
     return combine(
         identityFlow.filterNotNull(),
-        canPairFlow.filterNotNull(),
         pairings.stateFlow,
-    ) { identity, canPair, pairing ->
+    ) { identity, pairing ->
         val pairingAsText = translate(
             Res.string.app_link_pairing_as,
             identity.label,
@@ -79,7 +71,6 @@ fun RememberStateFlowScope.keyguardPairStateProducer(
         )
         val step = pairing?.step
         val onAddAnother = if (step is PairingStep.Done) {
-            // lambda
             {
                 start()
             }
@@ -88,7 +79,6 @@ fun RememberStateFlowScope.keyguardPairStateProducer(
         }
         val state = KeyguardPairState(
             pairingAsText = pairingAsText,
-            premiumRequired = !canPair,
             step = step,
             onAddAnother = onAddAnother,
             sideEffects = KeyguardPairState.SideEffects(

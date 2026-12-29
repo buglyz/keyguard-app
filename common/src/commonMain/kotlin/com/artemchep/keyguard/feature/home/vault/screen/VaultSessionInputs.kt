@@ -7,7 +7,6 @@ import com.artemchep.keyguard.common.model.DProfile
 import com.artemchep.keyguard.common.model.DSecret
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetConcealFields
@@ -20,10 +19,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
-import kotlinx.coroutines.flow.stateIn
 
 /**
  * Owns the repository inputs shared by one unlocked vault session.
@@ -49,7 +45,6 @@ internal class VaultSessionInputs(
     getOrganizations: GetOrganizations,
     getCollections: GetCollections,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getConcealFields: GetConcealFields,
     getAppIcons: GetAppIcons,
     getWebsiteIcons: GetWebsiteIcons,
@@ -96,20 +91,6 @@ internal class VaultSessionInputs(
             scope = sessionScope,
             started = SharingStarted.Eagerly,
             replay = 1,
-        )
-
-    val canWrite: StateFlow<WriteCapability> = getCanWrite()
-        .map { allowed ->
-            if (allowed) {
-                WriteCapability.Allowed
-            } else {
-                WriteCapability.Denied
-            }
-        }
-        .stateIn(
-            scope = sessionScope,
-            started = SharingStarted.Eagerly,
-            initialValue = WriteCapability.Unknown,
         )
 
     val concealFields: SharedFlow<Boolean> = getConcealFields()

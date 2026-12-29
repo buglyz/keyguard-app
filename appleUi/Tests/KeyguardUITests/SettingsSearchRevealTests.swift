@@ -74,7 +74,7 @@ final class SettingsSearchRevealTests: XCTestCase {
         #endif
         XCTAssertFalse(state.enabled, "Revealing a toggle must never activate it")
 
-        state.request = SettingsRevealRequest(target: .licenseRemove)
+        state.request = SettingsRevealRequest(target: .lock)
         try await settle(layout) { isAtBottom() && Self.isVisible(state.action) }
         assertVisible(state.action, "An action result should reveal its button")
         XCTAssertEqual(state.actionCount, 0, "Revealing an action must never execute it")
@@ -154,13 +154,13 @@ private struct RevealFixture: View {
                             state.readOnly = $0
                         }
                         .settingsSearchTarget(.appVersion)
-                    Button("Remove license", role: .destructive) { state.actionCount += 1 }
+                    Button("Lock vault", role: .destructive) { state.actionCount += 1 }
                         .onGeometryChange(for: CGRect.self) {
                             $0.frame(in: .named("form"))
                         } action: {
                             state.action = $0
                         }
-                        .settingsSearchTarget(.licenseRemove)
+                        .settingsSearchTarget(.lock)
                     Toggle("Clear clipboard", isOn: $state.enabled)
                         .onGeometryChange(for: CGRect.self) {
                             $0.frame(in: .named("form"))

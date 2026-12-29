@@ -27,8 +27,6 @@ data class SettingsListSnapshot(
 
 data class DebugSettingsSnapshot(
     val loaded: Boolean = false,
-    val premiumOverrideAvailable: Boolean = false,
-    val premiumOverrideEnabled: Boolean = false,
 ) {
     companion object {
         val empty = DebugSettingsSnapshot()

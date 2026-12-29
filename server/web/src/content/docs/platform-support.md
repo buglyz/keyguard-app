@@ -9,5 +9,5 @@ generated: platform-support
 related: [wear-os]
 ---
 
-This table lists every feature and task page by the platforms it supports. Premium and release stage are marked
+This table lists every feature and task page by the platforms it supports. Release stage is marked
 after the page name. Each page shows the same information under its title.

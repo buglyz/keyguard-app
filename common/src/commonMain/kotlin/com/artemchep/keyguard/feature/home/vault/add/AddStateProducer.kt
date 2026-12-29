@@ -67,11 +67,10 @@ suspend fun RememberStateFlowScope.addCipherStateProducer(
     val editor = form.editor(
         dependencies.getCiphers, dependencies.cipherMerge,
         access = combine(
-            dependencies.getCanWrite(),
             dependencies.getCollections(),
             dependencies.getAccounts(),
-        ) { write, collections, accounts ->
-            VaultEditAccess(write, collections, accounts.mapTo(mutableSetOf()) { it.id.id })
+        ) { collections, accounts ->
+            VaultEditAccess(true, collections, accounts.mapTo(mutableSetOf()) { it.id.id })
         },
     )
     return form.pages.flatMapLatest { page ->

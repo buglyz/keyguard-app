@@ -4,7 +4,6 @@ import com.artemchep.keyguard.common.exception.NativeFileTooLargeException
 import com.artemchep.keyguard.common.exception.NativeFileUnreadableException
 import com.artemchep.keyguard.common.exception.NativeSaveException
 import com.artemchep.keyguard.common.exception.NativeSaveRefusedException
-import com.artemchep.keyguard.common.exception.PremiumException
 import com.artemchep.keyguard.common.io.ioEffect
 import com.artemchep.keyguard.common.io.runCatchingUnlessCancelled
 import com.artemchep.keyguard.common.model.ToastMessage
@@ -82,7 +81,6 @@ internal fun Throwable.commitErrorRes(
 ): StringResource = when (this) {
     is NativeSaveRefusedException -> title.data
     is NativeFileUnreadableException -> Res.string.import_error_attachment_unreadable
-    is PremiumException -> Res.string.import_error_premium
     is ImportTooLargeException -> Res.string.import_error_attachment_too_large
     else -> when (stage) {
         ImportCommitStage.Destination -> Res.string.import_error_destination

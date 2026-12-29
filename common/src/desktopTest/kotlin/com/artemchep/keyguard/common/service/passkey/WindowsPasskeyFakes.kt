@@ -11,7 +11,6 @@ import com.artemchep.keyguard.common.model.MasterSession
 import com.artemchep.keyguard.common.service.session.testVaultSessionLocker
 import com.artemchep.keyguard.common.usecase.AddCipherUsedPasskeyHistory
 import com.artemchep.keyguard.common.usecase.AddCredentialCipher
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCipherLastUsed
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
@@ -211,7 +210,6 @@ internal class FakeVaultSessions(initial: MasterSession = MasterSession.Empty())
 internal class FakeVault(vararg ciphers: DSecret) {
     val ciphers = MutableStateFlow(ciphers.toList())
     val profiles = MutableStateFlow(emptyList<DProfile>())
-    val canWrite = MutableStateFlow(true)
     val collections = MutableStateFlow(emptyList<DCollection>())
     var storesCredentials = true
     val added = mutableListOf<AddCredentialCipherRequest>()
@@ -238,9 +236,6 @@ internal class FakeVault(vararg ciphers: DSecret) {
                     if (!storesCredentials) throw CredentialNotStoredException()
                     AddCredentialCipher.Result.Stored
                 }
-            },
-            getCanWrite = object : GetCanWrite {
-                override fun invoke(): Flow<Boolean> = canWrite
             },
             getCollections = object : GetCollections {
                 override fun invoke(): Flow<List<DCollection>> = collections

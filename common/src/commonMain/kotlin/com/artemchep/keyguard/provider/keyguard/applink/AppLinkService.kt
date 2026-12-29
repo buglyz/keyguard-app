@@ -6,7 +6,6 @@ import com.artemchep.keyguard.common.model.DAppLinkSyncCategory
 import com.artemchep.keyguard.common.model.P2pGroupId
 import com.artemchep.keyguard.common.service.crypto.CryptoGenerator
 import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.core.store.bitwarden.P2pDevice
 import com.artemchep.keyguard.core.store.bitwarden.P2pMembership
 import com.artemchep.keyguard.core.store.bitwarden.P2pNetwork
@@ -23,7 +22,6 @@ import com.artemchep.keyguard.provider.keyguard.KeyguardAuthorityKey
 import com.artemchep.keyguard.provider.keyguard.KeyguardAuthorityKeys
 import com.artemchep.keyguard.provider.keyguard.KeyguardDeviceFactory
 import com.artemchep.keyguard.provider.keyguard.admits
-import com.artemchep.keyguard.provider.keyguard.canPairThroughRelay
 import com.artemchep.keyguard.provider.keyguard.enroll.KeyguardPairingError
 import com.artemchep.keyguard.provider.keyguard.enroll.KeyguardPairingException
 import com.artemchep.keyguard.provider.keyguard.foundP2pGroup
@@ -69,7 +67,6 @@ class AppLinkService internal constructor(
     private val switches: AppSyncSwitches,
     private val deviceSettings: AppLinkDeviceSettings,
     private val objectDownloads: KeyguardObjectDownloads,
-    private val getPurchased: GetPurchased,
     private val now: () -> Instant = { Clock.System.now() },
 ) {
     companion object {
@@ -118,7 +115,6 @@ class AppLinkService internal constructor(
      *
      * @return the open authority key of the new link, which the caller closes, or `null`
      *   if this app was linked already. Opening it again would derive its sealing key twice.
-     * @throws KeyguardPairingException if linking needs Premium.
      */
     suspend fun prepareLink(
         deviceLabel: String,
@@ -127,12 +123,6 @@ class AppLinkService internal constructor(
     ): KeyguardAuthorityKey? {
         val database = db.get().bind()
         val state = stateOf(database)
-        val effectiveNetwork = if (state is DAppLinkState.Linked) {
-            checkNotNull(database.appLinkMembershipOrNull()).network
-        } else {
-            network
-        }
-        requireCanLink(effectiveNetwork)
         // A link with other devices stays as it is; a lone one, or one this
         // device was removed from, starts over with the new settings.
         if (state is DAppLinkState.Linked) return null
@@ -178,11 +168,9 @@ class AppLinkService internal constructor(
     /**
      * Checks that this app may join the link of another one.
      *
-     * @throws KeyguardPairingException if joining needs Premium, or this app is linked to
-     * other devices already.
+     * @throws KeyguardPairingException if this app is linked to other devices already.
      */
     suspend fun checkJoinable() {
-        requireCanLink(membership()?.network ?: deviceSettings.network().first())
         val state = db.get().bind().let(::stateOf)
         if (state is DAppLinkState.Linked) throw alreadyLinked()
     }
@@ -200,7 +188,6 @@ class AppLinkService internal constructor(
             relayUrl = network.relayUrl ?: bundle.relay,
             iceUrl = network.iceUrl ?: bundle.ice,
         )
-        requireCanLink(adoptedNetwork)
         val groupId = bundle.group
         val founded = bundle.roster.devices.any { record ->
             record.id == bundle.roster.founder && record.derivedGroupId(crypto::sha256) == groupId
@@ -287,16 +274,6 @@ class AppLinkService internal constructor(
             self == null -> DAppLinkState.Removed
             peers == 0 -> DAppLinkState.Alone
             else -> DAppLinkState.Linked(peers)
-        }
-    }
-
-    /** Checks the relay actually used by an operation, including a scanned pairing code. */
-    internal suspend fun requireCanLink(network: P2pNetwork) {
-        if (!canPairThroughRelay(getPurchased().first(), network.relayUrl)) {
-            throw KeyguardPairingException(
-                error = KeyguardPairingError.FAILED,
-                message = "Linking apps requires a Premium purchase or a self-hosted relay server.",
-            )
         }
     }
 

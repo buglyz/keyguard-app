@@ -18,7 +18,6 @@ import com.artemchep.keyguard.common.service.logging.LogRepositoryBridge
 import com.artemchep.keyguard.common.service.text.Base64Service
 import com.artemchep.keyguard.common.usecase.AddFolder
 import com.artemchep.keyguard.common.usecase.AddFolderRequest
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetPasswordStrength
 import com.artemchep.keyguard.common.usecase.GetWriteAccess
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
@@ -122,9 +121,6 @@ internal suspend fun withSyncEditor(
 
 internal fun editorDatabase(db: VaultDatabaseManager) = ModifyDatabase(
     db = db,
-    getCanWrite = object : GetCanWrite {
-        override fun invoke() = flowOf(true)
-    },
     getWriteAccess = object : GetWriteAccess {
         override fun invoke() = flowOf(true)
     },

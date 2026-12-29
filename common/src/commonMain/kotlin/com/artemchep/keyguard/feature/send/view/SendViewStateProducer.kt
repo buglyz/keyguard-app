@@ -34,7 +34,6 @@ import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.DownloadAttachment
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetConcealFields
@@ -112,7 +111,6 @@ fun sendViewScreenState(
 ) = with(currentKoinScope()) {
     sendViewScreenState(
         getAccounts = get(),
-        getCanWrite = get(),
         getSends = get(),
         getCiphers = get(),
         getCollections = get(),
@@ -154,7 +152,6 @@ fun sendViewScreenState(
     contentColor: Color,
     disabledContentColor: Color,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getSends: GetSends,
     getCiphers: GetCiphers,
     getCollections: GetCollections,
@@ -206,7 +203,6 @@ fun sendViewScreenState(
         contentColor = contentColor,
         disabledContentColor = disabledContentColor,
         getAccounts = getAccounts,
-        getCanWrite = getCanWrite,
         getSends = getSends,
         getCiphers = getCiphers,
         getCollections = getCollections,
@@ -239,7 +235,6 @@ suspend fun RememberStateFlowScope.sendViewScreenStateProducer(
     contentColor: Color,
     disabledContentColor: Color,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getSends: GetSends,
     getCiphers: GetCiphers,
     getCollections: GetCollections,
@@ -301,23 +296,21 @@ suspend fun RememberStateFlowScope.sendViewScreenStateProducer(
                 .distinctUntilChanged()
         }
 
-    val sendExtraFlow = combine(
-        secretFlow,
-        getCanWrite(),
-    ) { send, hasWriteAccess ->
-        send
-            ?: return@combine null
+    val sendExtraFlow = secretFlow
+        .map { send ->
+            send
+                ?: return@map null
 
-        // Find sends that have some limitations
-        val canEdit = hasWriteAccess
-        val canDelete = hasWriteAccess
+            // Find sends that have some limitations
+            val canEdit = true
+            val canDelete = true
 
-        SendSauce(
-            send = send,
-            canEdit = canEdit,
-            canDelete = canDelete,
-        )
-    }
+            SendSauce(
+                send = send,
+                canEdit = canEdit,
+                canDelete = canDelete,
+            )
+        }
 
     fun pairUnlessEmpty(
         value: String?,
@@ -439,7 +432,6 @@ suspend fun RememberStateFlowScope.sendViewScreenStateProducer(
         getConcealFields(),
         getAppIcons(),
         getWebsiteIcons(),
-        getCanWrite(),
         ciphersFlow,
     ) { array ->
         val accountOrNull = array[0] as DAccount?
@@ -447,9 +439,8 @@ suspend fun RememberStateFlowScope.sendViewScreenStateProducer(
         val concealFields = array[2] as Boolean
         val appIcons = array[3] as Boolean
         val websiteIcons = array[4] as Boolean
-        val canAddSecret = array[5] as Boolean
         @Suppress("UNCHECKED_CAST")
-        val ciphers = array[6] as List<DSecret>
+        val ciphers = array[5] as List<DSecret>
         // The vault item that the item of an item send was copied
         // from, if it is still in the vault.
         val sourceOrNull = secretOrNull?.item?.itemId
@@ -505,7 +496,7 @@ suspend fun RememberStateFlowScope.sendViewScreenStateProducer(
                     confirmationRouteFactory = confirmationRouteFactory,
                     toolbox = toolbox,
                     sends = listOf(secretOrNull),
-                    canEdit = canAddSecret,
+                    canEdit = true,
                 )
                 val actions = buildContextItems(itemActions, sendActions) {}
                 SendViewState.Content.Cipher(
@@ -555,7 +546,7 @@ suspend fun RememberStateFlowScope.sendViewScreenStateProducer(
                     },
                     items = sendViewItems(
                         markdownParser = markdownParser,
-                        canEdit = canAddSecret,
+                        canEdit = true,
                         contentColor = contentColor,
                         disabledContentColor = disabledContentColor,
                         tfaService = tfaService,

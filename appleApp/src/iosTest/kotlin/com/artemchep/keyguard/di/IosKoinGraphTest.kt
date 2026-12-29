@@ -28,7 +28,6 @@ import com.artemchep.keyguard.common.service.vault.VaultSessionFactory
 import com.artemchep.keyguard.common.usecase.GetAppLinkState
 import com.artemchep.keyguard.common.usecase.GetAppLinkSyncCategories
 import com.artemchep.keyguard.common.usecase.GetCiphers
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.PutAppLinkSyncCategory
 import com.artemchep.keyguard.common.usecase.WindowCoroutineScope
 import com.artemchep.keyguard.common.worker.WorkerRegistry
@@ -157,7 +156,6 @@ class IosKoinGraphTest {
                     assertNotNull(session.resolve { get<GetAppLinkState>() })
                     assertNotNull(session.resolve { get<GetAppLinkSyncCategories>() })
                     assertNotNull(session.resolve { get<PutAppLinkSyncCategory>() })
-                    assertNotNull(session.resolve { get<GetPurchased>() })
                     // The app prefers WebRTC; only the AutoFill extension relays only.
                     assertNotSame(KeyguardTransportFactory.RelayOnly, koin.get<KeyguardTransportFactory>())
                     assertNotNull(koin.get<KeyguardRoomConnector>())

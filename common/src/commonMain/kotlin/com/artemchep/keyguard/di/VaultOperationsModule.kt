@@ -53,7 +53,6 @@ import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAccountsHasError
 import com.artemchep.keyguard.common.usecase.GetAuthRequestById
 import com.artemchep.keyguard.common.usecase.GetAuthRequests
-import com.artemchep.keyguard.common.usecase.GetCanAddAccount
 import com.artemchep.keyguard.common.usecase.GetDefaultDeviceLabel
 import com.artemchep.keyguard.common.usecase.GetCipherOpenedCount
 import com.artemchep.keyguard.common.usecase.GetCipherSnapshots
@@ -122,7 +121,6 @@ import com.artemchep.keyguard.common.usecase.impl.AddUrlBlockImpl
 import com.artemchep.keyguard.common.usecase.impl.AddUrlOverrideImpl
 import com.artemchep.keyguard.common.usecase.impl.CheckHibpApiTokenImpl
 import com.artemchep.keyguard.common.usecase.impl.GetSyncStatusImpl
-import com.artemchep.keyguard.common.usecase.impl.GetCanAddAccountImpl
 import com.artemchep.keyguard.common.usecase.impl.GetDefaultDeviceLabelImpl
 import com.artemchep.keyguard.common.usecase.impl.GetEnvSendUrlImpl
 import com.artemchep.keyguard.common.usecase.impl.GetGpgDecryptionKeysImpl
@@ -320,8 +318,6 @@ internal class VaultOperationsModule {
             scoped<PutNetworkProxyImpl>() bind PutNetworkProxy::class
 
             scoped<CheckHibpApiTokenImpl>() bind CheckHibpApiToken::class
-
-            scoped<GetCanAddAccountImpl>() bind GetCanAddAccount::class
 
             scoped<GetEnvSendUrlImpl>() bind GetEnvSendUrl::class
 
@@ -610,7 +606,6 @@ internal class VaultOperationsModule {
 
             scoped<AddKeePassAccount> {
                 AddKeePassAccountImpl(
-                    getPurchased = get(),
                     getAccounts = get(),
                     queueSyncById = get(),
                     supervisor = get(),
@@ -630,8 +625,6 @@ internal class VaultOperationsModule {
 
             scoped<AddNativeAccount> {
                 AddNativeAccountImpl(
-                    getPurchased = get(),
-                    getAccounts = get(),
                     confirmAccessByPassword = get(),
                     db = get(),
                     factory = get(),

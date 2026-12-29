@@ -11,7 +11,6 @@ import com.artemchep.keyguard.common.model.AddCredentialCipherRequestPasskeyData
 import com.artemchep.keyguard.common.model.AddCredentialCipherRequestPasswordData
 import com.artemchep.keyguard.common.service.backup.BackupStatus
 import com.artemchep.keyguard.common.usecase.AddCredentialCipher
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetWriteAccess
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
 import com.artemchep.keyguard.common.usecase.QueueSyncById
@@ -38,9 +37,6 @@ class AddCredentialCipherImplTest {
         modifyCipherById = ModifyCipherById(
             ModifyDatabase(
                 db = UploadTestVaultDatabaseManager(database),
-                getCanWrite = object : GetCanWrite {
-                    override fun invoke() = flowOf(true)
-                },
                 getWriteAccess = object : GetWriteAccess {
                     override fun invoke() = flowOf(true)
                 },

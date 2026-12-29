@@ -19,7 +19,6 @@ import com.artemchep.keyguard.common.service.filter.GetCipherFilters
 import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetConcealFields
@@ -96,7 +95,6 @@ internal fun wearVaultListScreenState(
         deeplinkService = get(),
         getAccounts = get(),
         getProfiles = get(),
-        getCanWrite = get(),
         getCiphers = get(),
         getFolders = get(),
         getTags = get(),
@@ -124,7 +122,6 @@ internal fun wearVaultListScreenState(
     deeplinkService: DeeplinkService,
     getAccounts: GetAccounts,
     getProfiles: GetProfiles,
-    getCanWrite: GetCanWrite,
     getCiphers: GetCiphers,
     getFolders: GetFolders,
     getTags: GetTags,
@@ -246,20 +243,17 @@ internal fun wearVaultListScreenState(
         val concealFields: Boolean,
         val appIcons: Boolean,
         val websiteIcons: Boolean,
-        val canWrite: Boolean,
     )
 
     val configFlow = combine(
         getConcealFields(),
         getAppIcons(),
         getWebsiteIcons(),
-        getCanWrite(),
-    ) { concealFields, appIcons, websiteIcons, canWrite ->
+    ) { concealFields, appIcons, websiteIcons ->
         ConfigMapper(
             concealFields = concealFields,
             appIcons = appIcons,
             websiteIcons = websiteIcons,
-            canWrite = canWrite,
         )
     }.distinctUntilChanged()
     val organizationsByIdFlow = getOrganizations()

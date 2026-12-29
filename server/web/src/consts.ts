@@ -13,7 +13,6 @@ export const REPO_URL = 'https://github.com/AChep/keyguard-app';
 export const RELEASES_URL = 'https://github.com/AChep/keyguard-app/releases/latest';
 
 export const NAV = [
-  { label: 'Purchase', href: '/purchase/' },
   { label: 'Documentation', href: '/docs/', icon: 'book-open' },
   { label: 'GitHub', href: REPO_URL, icon: 'github' },
 ];

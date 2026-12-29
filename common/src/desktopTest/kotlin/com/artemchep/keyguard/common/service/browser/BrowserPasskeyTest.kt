@@ -922,20 +922,6 @@ class BrowserPasskeyTest {
     }
 
     @Test
-    fun `create into a login the user can't edit asks nothing`() = browserTest { scope ->
-        val fixture = BrowserFixture(scope)
-        fixture.login("a")
-        val client = paired(fixture)
-        fixture.canWrite.value = false
-
-        client.send(passkeyCreate(10, options = createOptions(userVerification = "required")))
-        assertIs<AppMode.SavePasskey>(fixture.picker().mode).onComplete(fixture.cipher("a"))
-        assertEquals("not_allowed", client.receive()?.string("error"))
-        assertTrue(fixture.service.approvals.value.isEmpty())
-        assertTrue(checkNotNull(fixture.cipher("a").login).fido2Credentials.isEmpty())
-    }
-
-    @Test
     fun `create ignores an attestation that WebAuthn doesn't know`() = browserTest { scope ->
         val fixture = BrowserFixture(scope)
         fixture.login("a")

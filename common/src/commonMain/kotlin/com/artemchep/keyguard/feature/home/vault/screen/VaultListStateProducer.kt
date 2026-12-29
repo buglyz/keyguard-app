@@ -26,7 +26,6 @@ import com.artemchep.keyguard.common.usecase.ClearVaultSession
 import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCipherOpenedHistory
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
@@ -179,7 +178,6 @@ internal fun vaultListScreenState(
         getSuggestions = get(),
         getAccounts = get(),
         getProfiles = get(),
-        getCanWrite = get(),
         getCiphers = get(),
         getFolders = get(),
         getTags = get(),
@@ -225,7 +223,6 @@ internal fun vaultListScreenState(
     getSuggestions: GetSuggestions<Any?>,
     getAccounts: GetAccounts,
     getProfiles: GetProfiles,
-    getCanWrite: GetCanWrite,
     getCiphers: GetCiphers,
     getFolders: GetFolders,
     getTags: GetTags,
@@ -278,7 +275,6 @@ internal fun vaultListScreenState(
         getSuggestions = getSuggestions,
         getAccounts = getAccounts,
         getProfiles = getProfiles,
-        getCanWrite = getCanWrite,
         getCiphers = getCiphers,
         getFolders = getFolders,
         getTags = getTags,
@@ -323,7 +319,6 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
     getSuggestions: GetSuggestions<Any?>,
     getAccounts: GetAccounts,
     getProfiles: GetProfiles,
-    getCanWrite: GetCanWrite,
     getCiphers: GetCiphers,
     getFolders: GetFolders,
     getTags: GetTags,
@@ -362,28 +357,21 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
         getOrganizations = getOrganizations,
         getCollections = getCollections,
         getAccounts = getAccounts,
-        getCanWrite = getCanWrite,
         getConcealFields = getConcealFields,
         getAppIcons = getAppIcons,
         getWebsiteIcons = getWebsiteIcons,
     )
-    val writeCapabilityFlow = vaultListWriteCapabilityFlow(
-        hasAccountsFlow = sessionInputs.accounts
-            .map { accounts ->
-                accounts.isNotEmpty()
-            }
-            .distinctUntilChanged(),
-        capabilityFlow = sessionInputs.canWrite,
-    )
-        .stateIn(
-            scope = this,
-            started = SharingStarted.Eagerly,
-            initialValue = WriteCapability.Unknown,
-        )
-    val canWriteFlow = writeCapabilityFlow
-        .map { capability ->
-            capability == WriteCapability.Allowed
+    val hasAccountsAvailableFlow = sessionInputs.accounts
+        .map { accounts ->
+            accounts.isNotEmpty()
         }
+        .distinctUntilChanged()
+    val canCreateFlow = combine(
+        hasAccountsAvailableFlow,
+        selectionHandle.idsFlow,
+    ) { hasAccounts, itemIds ->
+        hasAccounts && itemIds.isEmpty()
+    }
         .distinctUntilChanged()
     // These deferred metadata/action sources
     // are also invoked once locally.
@@ -481,7 +469,7 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
         KeyShortcut(
             key = GlobalShortcutKey.N,
             isCtrlPressed = true,
-        ) to canWriteFlow
+        ) to hasAccountsAvailableFlow
             .map { enabled ->
                 if (enabled) {
                     // lambda
@@ -643,7 +631,6 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
         val concealFields: Boolean,
         val appIcons: Boolean,
         val websiteIcons: Boolean,
-        val writeCapability: WriteCapability,
     )
 
     data class AccountAvailability(
@@ -654,13 +641,11 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
         sessionInputs.concealFields,
         sessionInputs.appIcons,
         sessionInputs.websiteIcons,
-        writeCapabilityFlow,
-    ) { concealFields, appIcons, websiteIcons, writeCapability ->
+    ) { concealFields, appIcons, websiteIcons ->
         ConfigMapper(
             concealFields = concealFields,
             appIcons = appIcons,
             websiteIcons = websiteIcons,
-            writeCapability = writeCapability,
         )
     }.distinctUntilChanged()
     val organizationsByIdFlow = sessionInputs.organizations
@@ -706,7 +691,6 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
                                 mode = mode,
                                 secret = secret,
                                 copyActions = actions,
-                                canWrite = cfg.writeCapability == WriteCapability.Allowed,
                                 cipherSink = cipherSink,
                             )
                         },
@@ -846,7 +830,6 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
         selectionHandle = selectionHandle,
         ciphersFlow = ciphersRawFlow,
         collectionsFlow = sessionInputs.collections,
-        canWriteFlow = canWriteFlow,
         confirmationRouteFactory = confirmationRouteFactory,
         toolbox = toolbox,
         appIconsFlow = sessionInputs.appIcons,
@@ -965,15 +948,6 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
         .onStart {
             emit(AccountAvailability(null))
         }
-    val writeActionsFlow = combine(
-        writeCapabilityFlow,
-        selectionHandle.idsFlow,
-    ) { capability, itemIds ->
-        vaultListWriteActionPolicy(
-            capability = capability,
-            selectionActive = itemIds.isNotEmpty(),
-        )
-    }
     val finalActionsFlow = ciphersRawFlow
         .take(1)
         .flatMapLatest {
@@ -1075,22 +1049,13 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
             content = content,
             sideEffects = VaultListState.SideEffects(cipherSink),
         )
-    }.combine(writeActionsFlow) { state, writeActionPolicy ->
-        when (writeActionPolicy) {
-            VaultListWriteActionPolicy.Hide -> state.copy(
+    }.combine(canCreateFlow) { state, canCreate ->
+        if (canCreate) {
+            state
+        } else {
+            state.copy(
                 primaryActions = emptyList(),
             )
-
-            VaultListWriteActionPolicy.Allow -> state
-            VaultListWriteActionPolicy.ShowSubscription -> {
-                if (state.primaryActions.isEmpty()) {
-                    return@combine state
-                }
-                val primaryActions = buildVaultCreatePaywallActions()
-                state.copy(
-                    primaryActions = primaryActions,
-                )
-            }
         }
     }.combine(finalActionsFlow) { state, actions ->
         state.copy(

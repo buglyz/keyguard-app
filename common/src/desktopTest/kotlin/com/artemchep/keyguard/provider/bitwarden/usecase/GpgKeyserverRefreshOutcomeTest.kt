@@ -214,19 +214,6 @@ class GpgKeyserverRefreshOutcomeTest {
     }
 
     @Test
-    fun `write denial never records a successful refresh`() = runTest {
-        GpgKeyserverRefreshTestFixture().use { fixture ->
-            fixture.canWrite = false
-            val before = fixture.row()
-
-            assertFailsWith<Exception> { fixture.useCase(fixture.request).bind() }
-            assertEquals(before, fixture.row())
-            assertTrue(fixture.lastRefreshes.isEmpty())
-            assertNull(fixture.stateRepository.getByFingerprint(REFRESH_FINGERPRINT).first())
-        }
-    }
-
-    @Test
     fun `missing and partial responses cannot clear a known revocation status`() = runTest {
         GpgKeyserverRefreshTestFixture().use { fixture ->
             fixture.stateRepository.put(

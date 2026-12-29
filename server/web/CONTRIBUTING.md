@@ -40,7 +40,7 @@ decides the section.
 
 | Section | `section` | Contents |
 | --- | --- | --- |
-| Get started | `get-started` | Closed list: the tutorial, Premium, License keys |
+| Get started | `get-started` | Closed list: the tutorial |
 | Accounts | `accounts` | Peer-to-peer accounts, Bitwarden, KeePass, multiple accounts |
 | Sync and connections | `sync` | Sync and conflicts, linked devices, relay hosting, sync and network problems |
 | Vault | `vault` | Items and what you do with them |
@@ -69,7 +69,6 @@ section: developer
 type: feature
 order: 10
 platforms: [android, linux, macos, windows]   # or `all`
-premium: false                                # optional
 stage: experimental                           # optional: development | beta | experimental
 toc: true                                     # optional, list H2 headings above a long page
 related: [agent-approvals, git-signing]       # optional, at most 6
@@ -80,8 +79,8 @@ related: [agent-approvals, git-signing]       # optional, at most 6
   Linux, macOS and Windows. List `wear-os` explicitly. (schema)
 - List the platforms where the feature has shipped. If only development builds offer it, set
   `stage: development` and list the platforms where those builds include the feature. (review)
-- The layout renders `platforms`, `premium` and `stage` as badges under the title, and `related` as a list at the
-  end ("Next steps" on tutorials). Don't repeat them in the body. The Premium badge links to Premium. (review)
+- The layout renders `platforms` and `stage` as badges under the title, and `related` as a list at the
+  end ("Next steps" on tutorials). Don't repeat them in the body. (review)
 - `description`: one sentence of 50–160 characters, ending in a period, with no counts that go stale. (schema)
 
 ## Page types
@@ -131,7 +130,6 @@ Each fact lives on one page. Other pages link to it and never restate it. (revie
 
 | Fact | Owner |
 | --- | --- |
-| What needs premium | `premium`, plus the `premium` frontmatter flag |
 | Which platforms support a feature | `platforms` frontmatter, rendered on Platform support |
 | Approval windows and scopes for the SSH and GPG agents, the command line and MCP | `agent-approvals` |
 | Commands, flags, exit codes and MCP tools of the `keyguard` command-line tool | `cli` |

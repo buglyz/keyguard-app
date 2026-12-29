@@ -1,15 +1,15 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Privacy policy
-description: "How Keyguard, its website and license service process and retain personal information."
+description: "How Keyguard and its website process and retain personal information."
 updated: "2026-11-29"
 ---
 
 Effective date: November 29, 2026
 
-Artem Chepurnyi (the "operator") provides Keyguard, a commercial password manager. The operator is the data controller for personal information received through Keyguard-controlled services.
+Artem Chepurnyi (the "operator") provides Keyguard, a password manager. The operator is the data controller for personal information received through Keyguard-controlled services.
 
-This Privacy Policy explains what information is processed, why it is processed, who receives it, how long it is kept, and what rights may apply. It covers the official Keyguard applications, their bundled components, the Keyguard browser extension, the website at `keyguard.dev`, the Keyguard license service at `license.keyguard.dev`, and the Keyguard relay services at `relay.keyguard.dev` and `cable.jnwz4h3bvoead.com`.
+This Privacy Policy explains what information is processed, why it is processed, who receives it, how long it is kept, and what rights may apply. It covers the official Keyguard applications, their bundled components, the Keyguard browser extension, the website at `keyguard.dev`, and the Keyguard relay services at `relay.keyguard.dev` and `cable.jnwz4h3bvoead.com`.
 
 Most information is processed on your device. When a network feature is used, information may be sent directly to a service you configure or to a provider described below. The operator does not store your vault and does not receive its contents. Device sync uses a relay described in Services You Choose. The relay receives connection metadata and, while relay storage is on, encrypted sync data it cannot read.
 
@@ -19,7 +19,7 @@ Features and data handling may vary by platform, distribution, and configuration
 
 Keyguard stores a local encrypted copy of your vault. Your local unlock password is used on your device to derive encryption material. It is not written to disk or sent to the operator.
 
-Information stored on your device may include vault contents and attachments, account credentials and tokens, settings, license state, cached information, and diagnostics. Some information required before the vault is unlocked is stored separately and protected by the security controls available on your device.
+Information stored on your device may include vault contents and attachments, account credentials and tokens, settings, cached information, and diagnostics. Some information required before the vault is unlocked is stored separately and protected by the security controls available on your device.
 
 Biometric information is handled by the operating system. Keyguard receives only the authentication result. Exports, attachments, screenshots, and backups are stored in locations you choose and may not have the same protection as the vault. Automatic backups are not encrypted by Keyguard unless you set a backup password.
 
@@ -93,19 +93,7 @@ To remove Keyguard's access, remove Keyguard from the [third-party connections o
 
 ## Information Received by the Operator
 
-Keyguard-controlled services receive personal information for purchases and license validation, website and service operation, device sync connections as described in Services You Choose, optional crash reporting, and messages you send to the operator.
-
-### License Data
-
-To issue or validate an entitlement, Keyguard sends a store-issued purchase proof or a Keyguard license key to `license.keyguard.dev`, together with product and request-security information required for validation. Apple or Google may provide purchase and transaction information during verification. The operator receives a linked license identifier and entitlement state, but not full payment-card numbers or security codes.
-
-Paddle handles website payments as merchant of record. It processes contact, billing, payment, and technical information under its [Privacy Policy](https://www.paddle.com/legal/privacy). Purchase information is available to the operator for fulfillment and support.
-
-The license service receives payment and refund notifications from Paddle. These can include customer references and limited payment details, such as a cardholder name, card ending and expiry, or PayPal email address. The license database stores checkout and transaction identifiers, a hash of the private recovery token, timestamps, amounts, payment and refund status, and linked license records. It does not store the full notification or its billing-contact and payment-method fields.
-
-For supported Ko-fi purchases, the license service receives purchase details and the buyer's email address. It stores a hash of the email address with purchase and license records.
-
-License Data is used to provide the requested purchase or entitlement and for the legitimate interest of preventing fraud and abuse. The license service is hosted using Google Firebase and Google Cloud. License, checkout, and transaction records are retained indefinitely. There is no automatic or self-service deletion process. Checkout recovery tokens expire after seven days; this does not delete the associated records.
+Keyguard-controlled services receive personal information for website and service operation, device sync connections as described in Services You Choose, optional crash reporting, and messages you send to the operator.
 
 ### Website and Service Data
 
@@ -113,11 +101,9 @@ GitHub Pages hosts `keyguard.dev`. GitHub records visitors' IP addresses for sec
 
 The **Receive** page works without the extension. When you choose **Show QR code**, the page connects to the Keyguard relay. Keyguard on your phone sends only the fields and attachments you select to that tab over an end-to-end encrypted connection. The relay sees IP addresses, random room and peer identifiers, traffic sizes and timing. It does not store the transfer. The website host serves the page and its code. The browser decrypts the data locally and clears the view after five minutes or when you choose **Clear now**. Clipboard copies and downloads can remain on the device.
 
-The website saves your theme preference in browser local storage. Checkout uses tab session storage to retain a transaction reference and private recovery token so you can resume checkout or retrieve your license after a refresh. You can clear this storage through your browser, which also removes the saved recovery information.
+The website saves your theme preference in browser local storage.
 
-Visiting the purchase page loads Paddle and its supporting services to preview prices and support checkout. Paddle uses your IP address to estimate your location for pricing and taxes. Its browser storage and data processing are covered by its Privacy Policy linked above.
-
-Hosting providers process network and request data, including IP addresses and operational logs, to operate and secure the website and license service. This processing serves the legitimate interest of maintaining reliable, secure services. Logs follow the configured hosting retention settings.
+Hosting providers process network and request data, including IP addresses and operational logs, to operate and secure the website. This processing serves the legitimate interest of maintaining reliable, secure services. Logs follow the configured hosting retention settings.
 
 ### Optional Crash Data
 
@@ -133,7 +119,7 @@ Messages may be retained indefinitely. You may contact the operator about a mess
 
 ## Service Providers and Disclosures
 
-Google Firebase and Google Cloud process License Data and optional Crash Data to provide hosting, validation, security, and crash-reporting functions for the operator. The [Firebase Data Processing and Security Terms](https://firebase.google.com/terms/data-processing-terms) apply to this processing.
+Google Firebase and Google Cloud process optional Crash Data to provide crash-reporting functions for the operator. The [Firebase Data Processing and Security Terms](https://firebase.google.com/terms/data-processing-terms) apply to this processing.
 
 The operator may disclose personal information to service providers acting on the operator's instructions, when required by law or a valid legal request, to protect Keyguard and its users from fraud or security threats, or to establish, exercise, or defend legal claims.
 

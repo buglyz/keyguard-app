@@ -18,7 +18,6 @@ import com.artemchep.keyguard.common.service.session.PendingUsageHistorySessionA
 import com.artemchep.keyguard.common.service.session.SshAgentSessionAccess
 import com.artemchep.keyguard.common.service.session.SshAgentSessionDependencies
 import com.artemchep.keyguard.common.service.session.SshBookmarksSessionAccess
-import com.artemchep.keyguard.common.service.session.VaultLicenseSessionAccess
 import com.artemchep.keyguard.common.service.session.WatchtowerSessionAccess
 import com.artemchep.keyguard.common.service.session.WatchtowerSessionWorkers
 import com.artemchep.keyguard.common.usecase.impl.WatchtowerBroadUris
@@ -57,7 +56,6 @@ class DomainSessionAccessModule {
                         gpgKeyserverRefreshWorker = get(),
                         historyRetentionWorker = get(),
                         editorDraftStore = get(),
-                        licenseSyncer = get(),
                         appLinkWorker = get(),
                         offlineAttachmentReconciler = get(),
                         nativeLinkWorker = get(),
@@ -73,9 +71,6 @@ class DomainSessionAccessModule {
         }
         single<AccountIconServerSessionAccess> {
             AccountIconServerSessionAccess { key -> key.session.resolve { get() } }
-        }
-        single<VaultLicenseSessionAccess> {
-            VaultLicenseSessionAccess { key -> key.session.resolve { get() } }
         }
         single<NetworkProxySessionAccess> {
             NetworkProxySessionAccess { key -> key.session.resolve { get() } }

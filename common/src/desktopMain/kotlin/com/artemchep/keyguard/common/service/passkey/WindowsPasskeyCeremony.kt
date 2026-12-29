@@ -190,7 +190,7 @@ internal class WindowsPasskeyCeremony(
         verify(username)
         val ciphers = vault.getCiphers().first()
         val cipher = selection.find(ciphers)
-        require(cipher.canStorePasskey(vault.getCanWrite().first(), vault.getCollections().first()))
+        require(cipher.canStorePasskey(vault.getCollections().first()))
         requireSession(session)
         val result = authenticator.createCredential(
             request = WebAuthnRegistrationRequest(

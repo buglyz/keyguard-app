@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the smoke baseline: local vault, main account, forced premium and login.
+"""Create the smoke baseline: local vault, main account, and login.
 
 Run on the dedicated simulator after `e2e bootstrap`, with `e2e driver serve`
 and the runner active. Every step checks the app or server state first and
@@ -206,27 +206,6 @@ class Baseline(Journey):
         assert f"label: '{self.account_label}'" in tree, "Settings does not list the main account"
         self.step("add main account", True)
 
-    def premium(self):
-        self.open_settings()
-        self.command("type", type="searchField", label="Search settings", text="premium")
-        self.wait_text("label: 'Force premium status, Development'", "settings-search-premium")
-        self.tap("Force premium status, Development")
-        switch = "label: 'Force premium status', value: "
-        tree = self.wait_text(switch, "development")
-        line = find_line(tree, "Switch,", switch)
-        if switch + "1" in line:
-            self.step("force premium", False)
-        else:
-            # The row is the switch; only its trailing control toggles it.
-            x, y, width, height = frame(line)
-            self.command("tapPoint", x=x + width - 46, y=y + height / 2)
-            self.wait_text(switch + "1", "development-premium-on")
-            self.step("force premium", True)
-        self.command("tap", type="button", identifier="BackButton")
-        self.wait_text("label: 'Close'", "settings-search-premium-back")
-        self.tap("Close")
-        self.wait_gone("label: 'Close'", "settings-search-closed")
-
     def server_logins(self, session):
         return [item for item in session.ciphers()
                 if item["name"] == BASELINE_LOGIN["name"] and not item["deletedDate"]]
@@ -271,11 +250,7 @@ class Baseline(Journey):
             return item
         self.open_vault()
         self.tap("New item")
-        tree = self.wait_until(
-            lambda t: "identifier: 'person.badge.key', label: 'Login'" in t
-            or "identifier: 'star.circle', label: 'Keyguard Premium'" in t,
-            "new-item-types", "the New item menu")
-        assert "label: 'Keyguard Premium'" not in tree, "New item still offers only Keyguard Premium"
+        self.wait_text("identifier: 'person.badge.key', label: 'Login'", "new-item-types")
         self.tap("Login")
         tree = self.wait_text("label: 'URIs'", "add-login")
         assert f"label: 'Save to, {self.account_label}'" in tree, (
@@ -307,7 +282,6 @@ class Baseline(Journey):
     def run(self):
         self.vault()
         self.sign_in()
-        self.premium()
         item = self.login()
         login = BASELINE_LOGIN
         tree = self.open_vault()

@@ -10,7 +10,6 @@ import com.artemchep.keyguard.common.model.DOrganization
 import com.artemchep.keyguard.common.model.DSecret
 import com.artemchep.keyguard.common.model.Loadable
 import com.artemchep.keyguard.common.model.getShapeState
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetOrganizations
@@ -60,7 +59,6 @@ fun organizationsScreenState(
         getOrganizations = get(),
         getCollections = get(),
         getCiphers = get(),
-        getCanWrite = get(),
         vaultRouteFactory = get(),
         collectionsRouteFactory = get(),
     )
@@ -72,7 +70,6 @@ fun organizationsScreenState(
     getOrganizations: GetOrganizations,
     getCollections: GetCollections,
     getCiphers: GetCiphers,
-    getCanWrite: GetCanWrite,
     vaultRouteFactory: VaultRouteFactory,
     collectionsRouteFactory: CollectionsRouteFactory,
 ): OrganizationsState = produceScreenState(
@@ -83,7 +80,6 @@ fun organizationsScreenState(
         getOrganizations,
         getCollections,
         getCiphers,
-        getCanWrite,
     ),
 ) {
     organizationsScreenStateProducer(
@@ -91,7 +87,6 @@ fun organizationsScreenState(
         getOrganizations = getOrganizations,
         getCollections = getCollections,
         getCiphers = getCiphers,
-        getCanWrite = getCanWrite,
         vaultRouteFactory = vaultRouteFactory,
         collectionsRouteFactory = collectionsRouteFactory,
     )
@@ -102,7 +97,6 @@ suspend fun RememberStateFlowScope.organizationsScreenStateProducer(
     getOrganizations: GetOrganizations,
     getCollections: GetCollections,
     getCiphers: GetCiphers,
-    getCanWrite: GetCanWrite,
     vaultRouteFactory: VaultRouteFactory,
     collectionsRouteFactory: CollectionsRouteFactory,
 ): Flow<OrganizationsState> {
@@ -176,8 +170,7 @@ suspend fun RememberStateFlowScope.organizationsScreenStateProducer(
             }
             .distinctUntilChanged(),
         selectedOrganizationsWithCiphersFlow,
-        getCanWrite(),
-    ) { organizationsIds, selectedOrganizations, canWrite ->
+    ) { organizationsIds, selectedOrganizations ->
         if (selectedOrganizations.isEmpty()) {
             return@combine null
         }
@@ -213,8 +206,7 @@ suspend fun RememberStateFlowScope.organizationsScreenStateProducer(
     val contentFlow = combine(
         organizationsWithCiphersFlow,
         selectedOrganizationsWithCiphersFlow,
-        getCanWrite(),
-    ) { organizationsWithCiphers, selectedOrganizationIds, canWrite ->
+    ) { organizationsWithCiphers, selectedOrganizationIds ->
         val selecting = selectedOrganizationIds.isNotEmpty()
         val items = organizationsWithCiphers
             .map { organizationWithCiphers ->

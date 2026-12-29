@@ -520,9 +520,8 @@ internal class BrowserPasskeyCeremony(
     ): DSecret {
         val cipher = ciphers.firstOrNull { pick.matches(it) && !it.deleted && !it.archived }
             ?: fail(BrowserError.INVALID_REQUEST)
-        val canWrite = dependencies.getCanWrite().first()
         val collections = dependencies.getCollections().first()
-        if (!cipher.canStorePasskey(canWrite, collections)) fail(BrowserError.NOT_ALLOWED)
+        if (!cipher.canStorePasskey(collections)) fail(BrowserError.NOT_ALLOWED)
         return cipher
     }
 

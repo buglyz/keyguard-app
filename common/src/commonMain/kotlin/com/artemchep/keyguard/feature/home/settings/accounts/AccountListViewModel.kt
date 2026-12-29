@@ -14,7 +14,6 @@ import com.artemchep.keyguard.common.model.displayName
 import com.artemchep.keyguard.common.model.firstOrNull
 import com.artemchep.keyguard.common.usecase.GetAccountHasError
 import com.artemchep.keyguard.common.usecase.GetAccounts
-import com.artemchep.keyguard.common.usecase.GetCanAddAccount
 import com.artemchep.keyguard.common.usecase.GetProfiles
 import com.artemchep.keyguard.common.usecase.QueueSyncById
 import com.artemchep.keyguard.common.usecase.RemoveAccountById
@@ -79,7 +78,6 @@ fun accountListScreenState(
         getAccounts = get(),
         getProfiles = get(),
         getAccountHasError = get(),
-        getCanAddAccount = get(),
         vaultRouteFactory = get(),
         accountViewRouteFactory = get(),
         confirmationRouteFactory = get(),
@@ -96,7 +94,6 @@ fun accountListScreenState(
     getAccounts: GetAccounts,
     getProfiles: GetProfiles,
     getAccountHasError: GetAccountHasError,
-    getCanAddAccount: GetCanAddAccount,
     vaultRouteFactory: VaultRouteFactory,
     accountViewRouteFactory: AccountViewRouteFactory,
     confirmationRouteFactory: ConfirmationRouteFactory,
@@ -111,7 +108,6 @@ fun accountListScreenState(
         syncSupervisor,
         removeAccountById,
         getAccounts,
-        getCanAddAccount,
     ),
 ) {
     accountListScreenStateProducer(
@@ -122,7 +118,6 @@ fun accountListScreenState(
         getAccounts = getAccounts,
         getProfiles = getProfiles,
         getAccountHasError = getAccountHasError,
-        getCanAddAccount = getCanAddAccount,
         vaultRouteFactory = vaultRouteFactory,
         accountViewRouteFactory = accountViewRouteFactory,
         confirmationRouteFactory = confirmationRouteFactory,
@@ -138,7 +133,6 @@ suspend fun RememberStateFlowScope.accountListScreenStateProducer(
     getAccounts: GetAccounts,
     getProfiles: GetProfiles,
     getAccountHasError: GetAccountHasError,
-    getCanAddAccount: GetCanAddAccount,
     vaultRouteFactory: VaultRouteFactory,
     accountViewRouteFactory: AccountViewRouteFactory,
     confirmationRouteFactory: ConfirmationRouteFactory,
@@ -391,10 +385,9 @@ suspend fun RememberStateFlowScope.accountListScreenStateProducer(
                 list
             },
         selectionFlow,
-        getCanAddAccount(),
-    ) { items, selection, canAddAccount ->
+    ) { items, selection ->
         AccountListStateWrapper { onAddAccount ->
-            val addNewAccountOptions = if (canAddAccount && selection == null) {
+            val addNewAccountOptions = if (selection == null) {
                 buildContextItems {
                     // A separator between Keyguard's own vaults and the other providers.
                     addableAccountOptions().groups().forEach { group ->
@@ -426,7 +419,7 @@ suspend fun RememberStateFlowScope.accountListScreenStateProducer(
                 addNewAccountOptions = addNewAccountOptions,
                 onAddNewAccount = onAddAccount
                     .partially1(AddAccountOption.BITWARDEN)
-                    .takeIf { canAddAccount && selection == null },
+                    .takeIf { selection == null },
             )
         }
     }

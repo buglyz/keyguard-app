@@ -90,7 +90,6 @@ class SettingsSearchTest {
             text = { _, _ -> "Setting" },
         )
         assertTrue(entries.all { it.categoryId == "security" })
-        assertFalse(entries.any { it.target == SettingsSearchTarget.DEBUG_PREMIUM })
     }
 
     @Test
@@ -103,11 +102,6 @@ class SettingsSearchTest {
             "automatic_backups" to setOf("BACKUP_STATUS", "BACKUP_LAST_SUCCESS", "BACKUP_LOCATION", "BACKUP_PASSWORD"),
             "autofill" to setOf("AUTOFILL_STATUS", "AUTOFILL_INDEX_STATUS"),
             "developer" to setOf("SSH_STATUS", "SSH_SOCKET", "GPG_STATUS"),
-            "subscription" to setOf(
-                "MEMBERSHIP_STATUS", "RESTORE_PURCHASES", "MANAGE_PURCHASES", "PURCHASE_TERMS",
-                "LICENSE_ENTRY", "LICENSE_SYNC", "LICENSE_PURCHASE_TOKEN", "LICENSE_LINKED_TOKEN",
-                "LICENSE_LINK", "LICENSE_REFRESH", "LICENSE_REMOVE",
-            ),
         )
         val entries = catalog(macOS = true)
         expected.forEach { (category, ids) ->
@@ -116,17 +110,13 @@ class SettingsSearchTest {
     }
 
     @Test
-    fun filtersAbsentMetadataAndStoreActionsWithoutHidingSupportedReadOnlyRows() = runTest {
-        val entries = catalog(macOS = true, store = false, appInformation = AppInformationSnapshot(loaded = true))
+    fun filtersAbsentMetadataWithoutHidingSupportedReadOnlyRows() = runTest {
+        val entries = catalog(macOS = true, appInformation = AppInformationSnapshot(loaded = true))
         val absent = setOf(
             SettingsSearchTarget.BUILD_DATE, SettingsSearchTarget.BUILD_REF, SettingsSearchTarget.CHANGELOG,
-            SettingsSearchTarget.RESTORE_PURCHASES, SettingsSearchTarget.MANAGE_PURCHASES,
-            SettingsSearchTarget.PURCHASE_TERMS, SettingsSearchTarget.LICENSE_SYNC,
         )
         assertFalse(entries.any { it.target in absent })
         assertTrue(entries.any { it.target == SettingsSearchTarget.APP_VERSION })
-        assertTrue(entries.any { it.target == SettingsSearchTarget.MEMBERSHIP_STATUS })
-        assertTrue(entries.any { it.target == SettingsSearchTarget.LICENSE_LINKED_TOKEN })
     }
 
     @Test
@@ -177,7 +167,6 @@ class SettingsSearchTest {
         biometric: Boolean = false,
         fido2: Boolean = false,
         yubiKey: Boolean = false,
-        store: Boolean = true,
         appInformation: AppInformationSnapshot = AppInformationSnapshot(
             loaded = true, buildDate = "date", buildRefUrl = "ref", changelogUrl = "changes",
         ),
@@ -185,11 +174,11 @@ class SettingsSearchTest {
     ) = SettingsSearchCatalog.entries(
         categories = listOf(
             "security", "display", "behavior", "autofill", "automatic_backups",
-            "watchtower", "debug", "about", "subscription",
+            "watchtower", "debug", "about",
         )
             .let { if (macOS) it + "developer" else it }
             .map(::category),
-        capabilities = SettingsSearchCapabilities(macOS, biometric, fido2, yubiKey, store, appInformation),
+        capabilities = SettingsSearchCapabilities(macOS, biometric, fido2, yubiKey, appInformation),
         biometricTitle = "Face ID",
         text = { res, _ -> text(res) },
     )

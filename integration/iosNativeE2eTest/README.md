@@ -126,15 +126,6 @@ are between 0 and 3 seconds. `pinch` takes a positive scale other than 1.
 `typeFocused`, `tapPoint --x --y`, `home`, `terminate`, and `activate --bundle` /
 `selectApplication --bundle` to switch the target app.
 
-The runner also bundles `xcode/Keyguard.storekit`. `storekitStart` creates an
-`SKTestSession`; `storekitConfigure` accepts `--disableDialogs`, `--askToBuy`,
-`--failPurchase` and `--failRestore`. `storekitStatus`, `storekitReset`,
-`storekitRefund`, `storekitDisableAutoRenew`, `storekitApprove`,
-`storekitDecline`, `storekitRenew` and `storekitExpire` control test
-transactions (`--productId`, `--transactionId`). Purchases still go through
-the app's buttons. StoreKit sessions share one test environment, so run these
-checks serially.
-
 ### SwiftBridgeTests
 
 The project also has a `SwiftBridgeTests` scheme that runs the file picker and
@@ -160,9 +151,8 @@ e2e navigation_regression --device "$E2E_DEVICE"
 ```
 
 `baseline` brings a fresh app to the state the other journeys expect: a local
-vault with password `Local-E2e-2026!`, the main account signed in, the
-Development premium switch on, and the login `iOS E2E Login`. It skips steps
-that are already done.
+vault with password `Local-E2e-2026!`, the main account signed in, and the
+login `iOS E2E Login`. It skips steps that are already done.
 
 `smoke` checks the baseline login in the app and, decrypted independently, on
 the server. Then it locks the vault, checks that a wrong password is rejected,

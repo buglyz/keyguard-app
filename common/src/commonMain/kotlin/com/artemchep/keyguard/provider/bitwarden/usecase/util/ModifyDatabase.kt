@@ -8,17 +8,15 @@ import com.artemchep.keyguard.common.io.launchIn
 import com.artemchep.keyguard.common.io.runCatchingUnlessCancelled
 import com.artemchep.keyguard.common.model.AccountId
 import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetWriteAccess
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
 import com.artemchep.keyguard.common.usecase.QueueSyncById
-import com.artemchep.keyguard.common.usecase.premium
+import com.artemchep.keyguard.common.io.toIO
 import com.artemchep.keyguard.data.Database
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
 
 /**
@@ -26,7 +24,6 @@ import kotlinx.coroutines.withContext
  */
 class ModifyDatabase(
     private val db: VaultDatabaseManager,
-    private val getCanWrite: GetCanWrite,
     private val getWriteAccess: GetWriteAccess,
     private val queueSyncById: QueueSyncById,
     private val markBackupAsDirty: MarkBackupAsDirty,
@@ -61,6 +58,9 @@ class ModifyDatabase(
     operator fun <T> invoke(
         block: suspend (Database) -> Result<T>,
     ): IO<T> = ioEffect {
+        check(getWriteAccess().toIO().bind()) {
+            "Write access is disabled."
+        }
         // A dispatcher switch back from mutate can deliver cancellation instead
         // of its result. Record the committed changes before leaving the lock.
         var changed = emptySet<AccountId>()
@@ -73,14 +73,7 @@ class ModifyDatabase(
         } finally {
             if (changed.isNotEmpty()) notifyChanges(changed)
         }
-    }.premium(
-        getPurchased = {
-            combine(
-                getCanWrite(),
-                getWriteAccess(),
-            ) { a, b -> a && b }
-        },
-    )
+    }
 
     private suspend fun notifyChanges(accountIds: Set<AccountId>) {
         // Only the notifications outlive the caller. Both run outside the lock.

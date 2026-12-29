@@ -18,7 +18,6 @@ import com.artemchep.keyguard.common.service.crypto.GpgCertificateMaterialReconc
 import com.artemchep.keyguard.common.service.crypto.GpgKeyMetadataResolver
 import com.artemchep.keyguard.common.service.gpgkeyserver.GpgKeyserverClient
 import com.artemchep.keyguard.common.service.gpgkeyserver.impl.GpgKeyserverStateRepositoryImpl
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetGpgKeyserverConfig
 import com.artemchep.keyguard.common.usecase.GetWriteAccess
@@ -123,7 +122,6 @@ internal class GpgKeyserverRefreshTestFixture(
     var lookup: suspend (String) -> DGpgKeyserverResult? = { fingerprint ->
         DGpgKeyserverResult(fingerprint = fingerprint, publicKeyArmored = REFRESH_PUBLIC_KEY)
     }
-    var canWrite = true
     var backupDirtyCount = 0
     var afterCipherWrite: () -> Unit = {}
 
@@ -134,9 +132,6 @@ internal class GpgKeyserverRefreshTestFixture(
 
     private val modifyDatabase = ModifyDatabase(
         db = manager,
-        getCanWrite = object : GetCanWrite {
-            override fun invoke() = flowOf(canWrite)
-        },
         getWriteAccess = object : GetWriteAccess {
             override fun invoke() = flowOf(true)
         },

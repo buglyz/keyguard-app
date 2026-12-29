@@ -706,26 +706,20 @@ class WindowsPasskeyCeremonyTest {
     }
 
     @Test
-    fun `a read-only vault or collection gets no new passkey`() = runTest {
+    fun `a read-only collection gets no new passkey`() = runTest {
         val collection = DCollection(
             id = "collection", externalId = null, organizationId = null, accountId = "account",
             revisionDate = TEST_NOW, name = "Shared", readOnly = true, hidePasswords = false,
         )
-        val cases = listOf<(Fixture) -> Unit>(
-            { it.vault.canWrite.value = false },
-            { it.vault.collections.value = listOf(collection) },
-        )
-        for ((index, case) in cases.withIndex()) {
-            val cipher = testCipher().copy(collectionIds = setOf(collection.id))
-            val fixture = Fixture(backgroundScope, testMasterSessionKey(Persisted), cipher)
-            case(fixture)
-            fixture.serve(testRegistrationRequest())
-            runCurrent()
-            assertIs<AppMode.SavePasskey>(fixture.ceremony.ui.value?.mode).onComplete(cipher)
-            runCurrent()
-            assertNull(fixture.bridge.answer(1), "case $index")
-            assertTrue(fixture.vault.added.isEmpty(), "case $index")
-        }
+        val cipher = testCipher().copy(collectionIds = setOf(collection.id))
+        val fixture = Fixture(backgroundScope, testMasterSessionKey(Persisted), cipher)
+        fixture.vault.collections.value = listOf(collection)
+        fixture.serve(testRegistrationRequest())
+        runCurrent()
+        assertIs<AppMode.SavePasskey>(fixture.ceremony.ui.value?.mode).onComplete(cipher)
+        runCurrent()
+        assertNull(fixture.bridge.answer(1))
+        assertTrue(fixture.vault.added.isEmpty())
     }
 
     @Test

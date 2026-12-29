@@ -14,7 +14,6 @@ import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.GetAppLinkState
 import com.artemchep.keyguard.common.usecase.GetAppLinkSyncCategories
 import com.artemchep.keyguard.common.usecase.GetAppLinkThisDevice
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.PutAppLinkDeviceLabel
 import com.artemchep.keyguard.common.usecase.PutAppLinkSyncCategory
 import com.artemchep.keyguard.feature.auth.keyguard.pairing.pairingMethodActions
@@ -36,7 +35,6 @@ import com.artemchep.keyguard.feature.navigation.state.onClick
 import com.artemchep.keyguard.feature.navigation.state.produceScreenState
 import com.artemchep.keyguard.feature.p2psync.model.DeviceRecordRules
 import com.artemchep.keyguard.platform.CurrentPlatform
-import com.artemchep.keyguard.provider.keyguard.canPairThroughRelay
 import com.artemchep.keyguard.provider.keyguard.keyguardPlatformName
 import com.artemchep.keyguard.res.Res
 import com.artemchep.keyguard.res.app_link_connection_lan_off
@@ -88,7 +86,6 @@ fun produceAppLinkScreenState(): Loadable<AppLinkState> = with(currentKoinScope(
             putAppLinkSyncCategory = get(),
             getAppLinkThisDevice = get(),
             putAppLinkDeviceLabel = get(),
-            getPurchased = get(),
         ),
         confirmationRouteFactory = get(),
     )
@@ -101,7 +98,6 @@ data class AppLinkUseCases(
     val putAppLinkSyncCategory: PutAppLinkSyncCategory,
     val getAppLinkThisDevice: GetAppLinkThisDevice,
     val putAppLinkDeviceLabel: PutAppLinkDeviceLabel,
-    val getPurchased: GetPurchased,
 )
 
 @Composable
@@ -120,20 +116,6 @@ fun produceAppLinkScreenState(
         useCases = useCases,
         confirmationRouteFactory = confirmationRouteFactory,
     )
-}
-
-/**
- * Emits whether this app may link devices with the relay of [thisDeviceFlow] and its
- * purchase status.
- */
-internal fun appLinkCanLinkFlow(
-    getPurchased: GetPurchased,
-    thisDeviceFlow: Flow<DAppLinkThisDevice>,
-): Flow<Boolean> = combine(
-    getPurchased(),
-    thisDeviceFlow,
-) { premium, device ->
-    canPairThroughRelay(premium, device.network.relayUrl)
 }
 
 /**
@@ -228,7 +210,6 @@ fun RememberStateFlowScope.appLinkStateProducer(
     // Both this device's card and whether it may link read this device.
     val appLinkThisDeviceFlow = useCases.getAppLinkThisDevice()
         .shareInScreenScope()
-    val canLinkFlow = appLinkCanLinkFlow(useCases.getPurchased, appLinkThisDeviceFlow)
 
     fun onPair(scan: Boolean) {
         val route = AppLinkPairRoute(scan = scan)
@@ -281,13 +262,12 @@ fun RememberStateFlowScope.appLinkStateProducer(
         useCases.getAppLinkState(),
         thisDeviceFlow,
         categoriesFlow,
-        canLinkFlow,
-    ) { linkState, thisDevice, categories, canLink ->
+    ) { linkState, thisDevice, categories ->
         val content = when (linkState) {
             DAppLinkState.NotLinked,
             DAppLinkState.Alone,
             -> AppLinkState.Content.Unlinked(
-                linkActions = linkActions.takeIf { canLink } ?: persistentListOf(),
+                linkActions = linkActions,
             )
 
             is DAppLinkState.Linked,
@@ -298,7 +278,6 @@ fun RememberStateFlowScope.appLinkStateProducer(
             content = content,
             thisDevice = thisDevice,
             categories = categories,
-            premiumRequired = !canLink,
         )
         Loadable.Ok(state)
     }
@@ -310,8 +289,6 @@ fun produceAppLinkDevicesScreenState(): Loadable<KeyguardDevicesState> = with(cu
     val dateFormatter = get<DateFormatter>()
     val confirmationRouteFactory = get<ConfirmationRouteFactory>()
     val confirmAccessByPassword = get<ConfirmAccessByPasswordUseCase>()
-    val getPurchased = get<GetPurchased>()
-    val getAppLinkThisDevice = get<GetAppLinkThisDevice>()
     produceScreenState(
         initial = Loadable.Loading,
         key = "keyguard_devices:${AppLinkDevicesTarget.groupId.id}",
@@ -320,8 +297,6 @@ fun produceAppLinkDevicesScreenState(): Loadable<KeyguardDevicesState> = with(cu
             dateFormatter,
             confirmationRouteFactory,
             confirmAccessByPassword,
-            getPurchased,
-            getAppLinkThisDevice,
         ),
     ) {
         appLinkDevicesStateProducer(
@@ -329,23 +304,18 @@ fun produceAppLinkDevicesScreenState(): Loadable<KeyguardDevicesState> = with(cu
             dateFormatter = dateFormatter,
             confirmationRouteFactory = confirmationRouteFactory,
             confirmAccessByPassword = confirmAccessByPassword,
-            getPurchased = getPurchased,
-            getAppLinkThisDevice = getAppLinkThisDevice,
         )
     }
 }
 
 /**
- * The devices of the link of this app. Linking needs a purchase or a self-hosted relay;
- * removing a device needs the master password.
+ * The devices of the link of this app. Removing a device needs the master password.
  */
 suspend fun RememberStateFlowScope.appLinkDevicesStateProducer(
     useCases: KeyguardDevicesUseCases,
     dateFormatter: DateFormatter,
     confirmationRouteFactory: ConfirmationRouteFactory,
     confirmAccessByPassword: ConfirmAccessByPasswordUseCase,
-    getPurchased: GetPurchased,
-    getAppLinkThisDevice: GetAppLinkThisDevice,
 ): Flow<Loadable<KeyguardDevicesState>> = keyguardDevicesStateProducer(
     target = AppLinkDevicesTarget,
     useCases = useCases,
@@ -353,7 +323,7 @@ suspend fun RememberStateFlowScope.appLinkDevicesStateProducer(
     confirmationRouteFactory = confirmationRouteFactory,
     confirmAccessByPassword = confirmAccessByPassword,
     getCanAddDevice = {
-        appLinkCanLinkFlow(getPurchased, getAppLinkThisDevice())
+        kotlinx.coroutines.flow.flowOf(true)
     },
 )
 

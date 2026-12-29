@@ -41,5 +41,4 @@ The exception is `util/ffi/`, the shared native-bridge leaf.
 Integration modules under `integration/*/` implement semi-independent projects for testing Keyguard.
 For example, an Android Credential provider app can test Keyguard's own implementation.
 
-Server modules under `server/*/` implement companion projects for Keyguard, such as a website for documentation or
-the license server.
+Server modules under `server/*/` implement companion projects for Keyguard, such as a website for documentation.

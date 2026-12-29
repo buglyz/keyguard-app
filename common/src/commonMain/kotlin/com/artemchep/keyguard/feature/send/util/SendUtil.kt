@@ -738,27 +738,17 @@ object SendUtil {
     fun canEditFlow(
         accountsFlow: Flow<List<DAccount>>,
         profilesFlow: Flow<List<DProfile>>,
-        canWriteFlow: Flow<Boolean>,
-    ) = kotlin.run {
-        canWriteFlow
-            .flatMapLatest { canWrite ->
-                if (!canWrite) {
-                    return@flatMapLatest flowOf(false)
-                }
-
-                // Here we might want to filter the accounts if
-                // Bitwarden Send becomes unavailable for non
-                // premium users.
-                combine(
-                    accountsFlow,
-                    profilesFlow,
-                ) { accounts, profiles ->
-                    accounts.any { it.type.capabilities.supportsSends } &&
-                            profiles.any { true }
-                }
-            }
-            .distinctUntilChanged()
+    ) = combine(
+        // Here we might want to filter the accounts if
+        // Bitwarden Send becomes unavailable for non
+        // premium users.
+        accountsFlow,
+        profilesFlow,
+    ) { accounts, profiles ->
+        accounts.any { it.type.capabilities.supportsSends } &&
+            profiles.any { true }
     }
+        .distinctUntilChanged()
 
     context(stateScope: RememberStateFlowScope)
     fun selectionFlow(

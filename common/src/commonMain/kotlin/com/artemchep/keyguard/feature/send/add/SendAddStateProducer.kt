@@ -103,8 +103,8 @@ suspend fun RememberStateFlowScope.sendAddStateProducer(
 private fun EditorState.needsFilePicker() = deleted != null || changes.any { it.id == "file.uri" }
 
 private fun SendEditorDependencies.writableAccount(id: String?) =
-    combine(getCanWrite(), getAccounts()) { write, accounts ->
-        write && accounts.any { it.id.id == id }
+    getAccounts().map { accounts ->
+        accounts.any { it.id.id == id }
     }.distinctUntilChanged()
 
 private fun RememberStateFlowScope.submitSend(

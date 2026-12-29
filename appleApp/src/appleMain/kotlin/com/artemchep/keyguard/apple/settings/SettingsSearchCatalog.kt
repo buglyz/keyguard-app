@@ -10,7 +10,6 @@ internal data class SettingsSearchCapabilities(
     val biometric: Boolean,
     val fido2: Boolean,
     val yubiKey: Boolean,
-    val store: Boolean = false,
     val appInformation: AppInformationSnapshot = AppInformationSnapshot.empty,
 )
 

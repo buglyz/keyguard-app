@@ -89,7 +89,6 @@ class FoldersPrivacyGateTest {
             getFolders = constant(flowOf(folders)),
             getCiphers = constant(flowOf(ciphers)),
             getProfiles = constant(profiles),
-            getCanWrite = constant(flowOf(true)),
             addFolder = unused(),
             resolveFolderHierarchyMode = unused(),
             mergeFolderById = unused(),

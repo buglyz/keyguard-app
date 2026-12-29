@@ -31,7 +31,6 @@ class HybridVaultAdapter(
     private val getSession: GetVaultSession,
     private val visibleCiphers: Flow<List<DSecret>>,
     private val ciphers: Flow<List<DSecret>>,
-    private val canWrite: Flow<Boolean>,
     private val collections: Flow<List<DCollection>>,
     private val addCredential: AddCredentialCipher,
     private val recordUsage: AddCipherUsedPasskeyHistory,
@@ -76,7 +75,7 @@ class HybridVaultAdapter(
             ciphers.first().firstOrNull { it.accountId == target.accountId && it.id == target.cipherId }
                 ?: throw HybridWriteException()
         val isLogin = !cipher.deleted && !cipher.archived && cipher.type == DSecret.Type.Login
-        val isEditable = cipher.service.canEdit() && canWrite.first()
+        val isEditable = cipher.service.canEdit()
         val readOnlyCollection =
             collections.first().any {
                 it.accountId == cipher.accountId && it.id in cipher.collectionIds && it.readOnly

@@ -51,7 +51,6 @@ schemes:
         Keyguard: all
     run:
       config: AppStoreDebug
-      storeKitConfiguration: ../xcode/Keyguard.storekit
     test:
       config: AppStoreDebug
     profile:
@@ -80,7 +79,7 @@ settings:
     # Required for notarization, and the reason a same-user process cannot inject a
     # dylib into — or attach a debugger to — a release build holding a decrypted
     # vault. Inherited by the AutoFill extension, which is nested code and has to
-    # carry it too. The billing host / test targets opt out below.
+    # carry it too. The test targets opt out below.
     ENABLE_HARDENED_RUNTIME: YES
 
 targets:
@@ -320,49 +319,7 @@ targets:
       - name: Verify Apple string tables
         basedOnDependencyAnalysis: false
         script: 'python3 "$SRCROOT/../xcode/scripts/verify-apple-strings.py"'
-      # The appex is its own process with its own bundle, so it needs the Compose
-      # resources too — otherwise the unlock UI throws on the first localized-string
-      # read, exactly as it would in the app.
+      # Copy Compose resources
       - name: Copy Compose resources
         basedOnDependencyAnalysis: false
         script: '"$SRCROOT/../xcode/scripts/copy-compose-resources.sh"'
-
-  KeyguardBillingHost:
-    type: application
-    platform: macOS
-    sources:
-      - path: ../xcode/BillingTests/Host.swift
-      - path: ../xcode/Keyguard.storekit
-        buildPhase: resources
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.billingtesthost
-        GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_IDENTITY: "-"
-        DEVELOPMENT_TEAM: ""
-        CODE_SIGN_ENTITLEMENTS: ""
-        ENABLE_HARDENED_RUNTIME: NO
-        INFOPLIST_KEY_KeyguardDistribution: appStore
-
-  KeyguardBillingTests:
-    type: bundle.unit-test
-    platform: macOS
-    sources:
-      - path: ../xcode/BillingTests/StoreKitBillingTests.swift
-    dependencies:
-      - target: KeyguardBillingHost
-      - package: KeyguardUI
-        product: KeyguardUI
-      - package: SQLCipher
-        product: SQLCipher
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.billingtests
-        GENERATE_INFOPLIST_FILE: YES
-        # Matches the unhardened host it is injected into.
-        ENABLE_HARDENED_RUNTIME: NO
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyguardBillingHost.app/Contents/MacOS/KeyguardBillingHost"
-        BUNDLE_LOADER: $(TEST_HOST)
-        CODE_SIGN_IDENTITY: "-"
-        DEVELOPMENT_TEAM: ""
-        CODE_SIGN_ENTITLEMENTS: ""

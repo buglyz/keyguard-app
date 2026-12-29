@@ -54,12 +54,6 @@ struct AppLinkSettingsView: View {
             }
             .listRowBackground(Color.secondary.opacity(0.08))
 
-            if snapshot.premiumRequired {
-                Section {
-                    KeyguardPremiumNote(text: L10n.appLinkPremiumNote)
-                }
-            }
-
             Section {
                 KeyguardPairMenuRow(
                     title: L10n.appLinkLinkDeviceTitle,
@@ -147,7 +141,6 @@ struct AppLinkSettingsView: View {
             KeyguardPairView(
                 makeSource: { [sessions] in sessions.makeAppLinkPairingSession(scan: scan) },
                 title: L10n.appLinkLinkDeviceTitle,
-                premiumNote: L10n.appLinkPremiumNote,
                 addAnotherTitle: L10n.appLinkLinkAnotherDevice,
                 onComplete: { self.destination = nil }
             )
@@ -227,11 +220,6 @@ private struct AppLinkLinkedView<ThisDevice: View, Categories: View>: View {
                             .padding(.bottom, 8)
                         }
                         .listRowBackground(devices.header.status.color.opacity(0.1))
-                    }
-                    if snapshot.premiumRequired && !devices.removed {
-                        Section {
-                            KeyguardPremiumNote(text: L10n.appLinkPremiumNote)
-                        }
                     }
                     KeyguardDevicesListSection(
                         title: L10n.appLinkOtherDevicesSectionTitle,

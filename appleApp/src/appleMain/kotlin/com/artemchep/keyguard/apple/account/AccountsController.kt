@@ -86,7 +86,6 @@ internal class AccountsController(
                         getAccounts = get(),
                         getProfiles = get(),
                         getAccountHasError = get(),
-                        getCanAddAccount = get(),
                         vaultRouteFactory = get(),
                         accountViewRouteFactory = get(),
                         confirmationRouteFactory = get(),

@@ -12,12 +12,10 @@ import com.artemchep.keyguard.common.io.bind
 import com.artemchep.keyguard.common.io.io
 import com.artemchep.keyguard.common.io.ioEffect
 import com.artemchep.keyguard.common.model.AccountId
-import com.artemchep.keyguard.common.model.Premium
 import com.artemchep.keyguard.common.service.logging.LogRepositoryBridge
 import com.artemchep.keyguard.common.service.text.impl.Base64ServiceImpl
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
 import com.artemchep.keyguard.common.usecase.GetAccounts
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.QueueSyncById
 import com.artemchep.keyguard.common.usecase.WindowCoroutineScope
 import com.artemchep.keyguard.core.store.bitwarden.BitwardenMeta
@@ -384,7 +382,6 @@ private class AccountRecoveryFixture(
     }
     val save = PutAccountMutualTls(manager, UploadTestMarkBackupAsDirty, queue)
     val saveAccount = SaveBitwardenAccountImpl(
-        getPurchased = object : GetPurchased { override fun invoke() = flowOf(Premium.INCLUDED) },
         getAccounts = object : GetAccounts {
             override fun invoke() = flowOf(emptyList<com.artemchep.keyguard.common.model.DAccount>())
         },

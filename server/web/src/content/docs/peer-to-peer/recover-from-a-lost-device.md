@@ -77,7 +77,7 @@ the row shows **Cut off**. The guest keeps access on their other devices.
 ## Recover a shared vault
 
 Any member with your encrypted keys on an active device can help, including
-guests. Recovery skips the relay purchase requirement. See [Premium](/docs/premium/#features) for account limits.
+guests.
 
 **Keep your recovery code private.** Your helper doesn't need your code or password.
 

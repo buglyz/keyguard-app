@@ -1,7 +1,6 @@
 package com.artemchep.keyguard.apple.settings
 
 import com.artemchep.keyguard.apple.core.CoreContext
-import com.artemchep.keyguard.common.service.flavor.FlavorConfig
 import com.artemchep.keyguard.common.model.BiometricStatus
 import com.artemchep.keyguard.common.usecase.BiometricStatusUseCase
 import com.artemchep.keyguard.common.usecase.Fido2UnlockAvailability
@@ -36,7 +35,6 @@ internal class StaticDataController(
             biometric = ctx.koin.get<BiometricStatusUseCase>()().first() is BiometricStatus.Available,
             fido2 = ctx.koin.get<Fido2UnlockAvailability>().isSupported(),
             yubiKey = ctx.koin.get<YubiKeyUnlockAvailability>().isSupported(),
-            store = !ctx.koin.get<FlavorConfig>().isFreeAsBeer,
             appInformation = AppInformationController(ctx).loadAppInformation(),
         )
         SettingsSearchIndex(
@@ -92,7 +90,6 @@ internal class StaticDataController(
     suspend fun loadSettingsList(): SettingsListSnapshot = withContext(Dispatchers.Default) {
         val leContext = ctx.koin.get<LeContext>()
         val items = settingsCatalog(
-            config = ctx.koin.get<FlavorConfig>(),
             includeDeveloper = CurrentPlatform is Platform.Desktop,
             // Both native apps host the backup setup wizard.
             includeAutomaticBackups = true,

@@ -113,37 +113,6 @@ class NativeAccountPairStateProducerTest {
     }
 
     @Test
-    fun `a hosted relay refusal offers Premium and allows scanning another code`() = runTest {
-        val harness = Harness(this, accountId = null)
-        val states = harness.states()
-        runCurrent()
-        val pairing = harness.launcher.pairings.single().second
-        pairing.steps.value = EnrollmentStep.Failed(KeyguardPairingError.RELAY_PREMIUM_REQUIRED)
-        runCurrent()
-        assertTrue(states.ok().pairingRequiresPremium)
-        assertNotNull(assertIs<PairingStep.Failed>(states.ok().step).onRetry).invoke()
-        runCurrent()
-        assertFalse(states.ok().pairingRequiresPremium)
-        assertEquals(listOf("scanCode"), harness.launcher.pairings.last().second.calls)
-    }
-
-    @Test
-    fun `a hosted relay refusal after showing a code offers Premium until the owner retries`() = runTest {
-        val harness = Harness(this, accountId = ACCOUNT_ID)
-        val states = harness.states()
-        runCurrent()
-        val pairing = harness.launcher.pairings.single().second
-        pairing.steps.value = EnrollmentStep.ShowCode(code = testNativeCode(), expiresAt = TEST_EXPIRES_AT)
-        runCurrent()
-        pairing.steps.value = EnrollmentStep.Failed(KeyguardPairingError.RELAY_PREMIUM_REQUIRED)
-        runCurrent()
-        assertTrue(states.ok().pairingRequiresPremium)
-        assertNotNull(assertIs<PairingStep.ShowCode>(states.ok().step).onNewCode).invoke()
-        runCurrent()
-        assertFalse(states.ok().pairingRequiresPremium)
-    }
-
-    @Test
     fun `a pairing that ends offers a new code, with what went wrong`() = runTest {
         val harness = Harness(this, accountId = ACCOUNT_ID)
         val states = harness.states()

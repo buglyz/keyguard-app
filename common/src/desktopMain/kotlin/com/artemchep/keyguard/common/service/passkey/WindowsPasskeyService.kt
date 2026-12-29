@@ -12,7 +12,6 @@ import com.artemchep.keyguard.common.service.session.VaultSessionLocker
 import com.artemchep.keyguard.common.usecase.AddCipherUsedPasskeyHistory
 import com.artemchep.keyguard.common.usecase.AddCredentialCipher
 import com.artemchep.keyguard.common.usecase.ClearDataHook
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCipherLastUsed
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
@@ -61,7 +60,6 @@ data class WindowsPasskeyVault(
     val getCiphers: GetCiphers,
     val getProfiles: GetProfiles,
     val addCredential: AddCredentialCipher,
-    val getCanWrite: GetCanWrite,
     val getCollections: GetCollections,
     val recordUsage: AddCipherUsedPasskeyHistory,
     /** Orders the passkeys of a sign-in by their last use on this device. */

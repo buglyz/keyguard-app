@@ -11,7 +11,6 @@ import com.artemchep.keyguard.common.model.PasskeyRelayServer
 import com.artemchep.keyguard.common.service.http.proxy.KeyguardNetworkProxyJvm
 import com.artemchep.keyguard.common.usecase.AddCipherUsedPasskeyHistory
 import com.artemchep.keyguard.common.usecase.AddCredentialCipher
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetPasskeyRelayServer
@@ -41,7 +40,6 @@ internal fun produceHybridSignInState(): HybridSessionState {
     val getProfiles = koin.get<GetProfiles>()
     val authenticator = koin.get<WebAuthnAuthenticator>()
     val recordUsage = koin.get<AddCipherUsedPasskeyHistory>()
-    val canWrite = koin.get<GetCanWrite>()
     val collections = koin.get<GetCollections>()
     val addCredential = koin.get<AddCredentialCipher>()
     val networkProxy = koin.get<KeyguardNetworkProxyJvm>()
@@ -59,7 +57,6 @@ internal fun produceHybridSignInState(): HybridSessionState {
                     getSession = getSession,
                     visibleCiphers = filterHiddenProfiles(getCiphers, getProfiles),
                     ciphers = getCiphers(),
-                    canWrite = canWrite(),
                     collections = collections(),
                     addCredential = addCredential,
                     recordUsage = recordUsage,

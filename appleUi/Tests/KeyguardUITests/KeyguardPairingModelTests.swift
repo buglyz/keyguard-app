@@ -77,7 +77,7 @@ final class KeyguardPairingModelTests: XCTestCase {
     private func snapshot(step: KeyguardPairingStepSnapshot?) -> KeyguardPairingSnapshot {
         KeyguardPairingSnapshot(
             loaded: true, step: step, stage: .idle, pairingAsText: "",
-            premiumRequired: false, canAddAnother: false)
+            canAddAnother: false)
     }
 
     @MainActor

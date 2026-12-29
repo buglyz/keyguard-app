@@ -22,8 +22,6 @@ To sync app settings, see [Linked devices](/docs/linked-devices/).
 
 ### Before you begin
 
-- If **Add account** is missing or you plan to pair devices, check the
-  account limit and relay requirements in [Premium](/docs/premium/#features).
 - Have the app password ready on the device receiving the vault. It protects
   the keys that the device stores.
 - To use your own relay, follow [Self-host a relay server](/docs/self-host-relay/).

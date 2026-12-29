@@ -15,7 +15,6 @@ const docs = defineCollection({
       toc: z.boolean().default(false),
       order: z.number().int().nonnegative().multipleOf(10),
       platforms: z.union([z.literal('all'), z.array(z.enum(DOC_PLATFORM_IDS)).min(1)]),
-      premium: z.boolean().default(false),
       stage: z.enum(['development', 'beta', 'experimental']).optional(),
       related: z.array(reference('docs')).max(6).default([]),
       // A page whose body is generated from other pages' frontmatter.
@@ -47,7 +46,7 @@ const features = defineCollection({
     group: z.string(),
     order: z.number().default(0),
     featured: z.boolean().default(false),
-    // The doc that owns this feature's facts. Premium and platforms come from it.
+    // The doc that owns this feature's facts. Platforms come from it.
     doc: reference('docs'),
   }),
 });

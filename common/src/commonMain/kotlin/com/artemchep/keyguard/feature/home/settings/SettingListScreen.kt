@@ -168,22 +168,11 @@ fun rememberSettingsItems(
                     )
 
                     is SettingsRouteListAction -> {
-                        val isSubscription = item.destination == SettingsDestination.SUBSCRIPTION
                         SettingsItem(
                             id = item.id,
                             title = item.title,
                             icon = item.destination.tileIcon(),
                             iconColor = item.destination.tileColor(),
-                            iconShape = MaterialShapes.SoftBurst
-                                .takeIf { isSubscription },
-                            subtitle = if (isSubscription) {
-                                // composable
-                                {
-                                    SettingListPremiumSubtitle()
-                                }
-                            } else {
-                                null
-                            },
                             route = item.route,
                         )
                     }

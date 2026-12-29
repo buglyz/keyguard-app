@@ -231,10 +231,6 @@ sealed interface RouteDescriptor {
     data object Feedback : RouteDescriptor
 
     @Serializable
-    @SerialName("settings.subscriptions")
-    data object Subscriptions : RouteDescriptor
-
-    @Serializable
     @SerialName("directory.two_fa")
     data object TwoFaServices : RouteDescriptor
 

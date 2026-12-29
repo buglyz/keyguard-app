@@ -29,8 +29,6 @@ import com.artemchep.keyguard.android.sharing.AndroidVaultShareModule
 import com.artemchep.keyguard.android.util.ShortcutIds
 import com.artemchep.keyguard.android.util.ShortcutInfo
 import com.artemchep.keyguard.android.worker.BackupWorker
-import com.artemchep.keyguard.billing.BillingManager
-import com.artemchep.keyguard.billing.BillingManagerImpl
 import com.artemchep.keyguard.common.di.ImageLoadingModule
 import com.artemchep.keyguard.common.service.googledrive.GoogleTokenSource
 import com.artemchep.keyguard.feature.p2pwebrtc.WebRtcTransportFactory
@@ -48,7 +46,6 @@ import com.artemchep.keyguard.common.service.backup.automaticBackupScheduleState
 import com.artemchep.keyguard.common.service.download.DownloadRepository
 import com.artemchep.keyguard.common.service.filter.GetCipherFilters
 import com.artemchep.keyguard.common.service.flavor.AppDistribution
-import com.artemchep.keyguard.common.service.flavor.FlavorConfig
 import com.artemchep.keyguard.common.service.vault.SessionReadRepository
 import com.artemchep.keyguard.common.usecase.*
 import com.artemchep.keyguard.common.usecase.impl.CleanUpAttachmentImpl
@@ -130,8 +127,6 @@ private class PhoneApplicationModule(
         includes(AndroidVaultShareModule().module)
         single<android.app.Application> { application() }
         single<android.content.Context> { get<android.app.Application>() }
-        single<BillingManager> { BillingManagerImpl(application()) }
-        single { FlavorConfig(isFreeAsBeer = BuildConfig.FLAVOR == "none") }
         // Google Play services on the playStore flavor, the browser on none.
         single<GoogleTokenSource> { createGoogleTokenSource(get<android.content.Context>()) }
         single { AppDistribution(isStore = BuildConfig.FLAVOR == "playStore", storeUrl = URL_PLAY_STORE) }

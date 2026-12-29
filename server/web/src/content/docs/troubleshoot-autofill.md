@@ -42,14 +42,11 @@ Edit the item and change **Match detection** next to the URL. The modes are in
 
 ## Keyguard isn't offered when you create a passkey
 
-Keyguard answers a create request only when it's registered, it can edit your
-vault, and **Passkeys support** is on.
+Keyguard answers a create request only when it's registered and **Passkeys support** is on.
 
 1. Check that Keyguard is registered, as in
    [Register Keyguard](/docs/passkey-provider/#register-keyguard).
-2. If your build needs [Premium](/docs/premium/) to edit the vault, check that
-   you have it.
-3. On Android, in **Settings > Autofill**, turn on **Passkeys support**.
+2. On Android, in **Settings > Autofill**, turn on **Passkeys support**.
 
 ## A browser shows "Authorize this app" instead of your passkeys
 

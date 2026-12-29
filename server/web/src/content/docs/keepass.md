@@ -65,9 +65,8 @@ extends to every file and subfolder there. Use a dedicated folder.
 
 ## Edit a database
 
-Add, edit and delete items and folders as in any other account. Editing follows
-the [Premium](/docs/premium/) rules. Keyguard writes the changes back into the
-`.kdbx` file.
+Add, edit and delete items and folders as in any other account. Keyguard
+writes the changes back into the `.kdbx` file.
 
 If the file changed elsewhere, Keyguard merges both versions as described in
 [Sync and conflict resolution](/docs/sync-and-conflicts/).

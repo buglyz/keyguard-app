@@ -5,7 +5,7 @@ section: accounts
 type: feature
 order: 60
 platforms: [android, wear-os, linux, macos, windows]
-related: [bitwarden/self-hosted, attachments, premium]
+related: [bitwarden/self-hosted, attachments]
 ---
 
 A send shares text, a file or a vault item through a public link. The link
@@ -19,7 +19,6 @@ deletion date.
   databases don't have sends.
 - File sends and the **Specific people** option need Bitwarden premium on that
   account.
-- Creating and changing sends follows the [Premium](/docs/premium/) rules.
 
 ## Create a send
 

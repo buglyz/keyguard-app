@@ -19,14 +19,11 @@ import com.artemchep.keyguard.android.PasskeysModule
 import com.artemchep.keyguard.android.installVaultKeepAlive
 import com.artemchep.keyguard.android.installVaultLock
 import com.artemchep.keyguard.android.installWorkers
-import com.artemchep.keyguard.billing.BillingManager
-import com.artemchep.keyguard.billing.BillingManagerImpl
 import com.artemchep.keyguard.common.di.ImageLoadingModule
 import com.artemchep.keyguard.common.di.setFromKoin
 import com.artemchep.keyguard.common.service.androidipc.AndroidIpcRegistrationService
 import com.artemchep.keyguard.common.service.androidipc.AndroidIpcRegistrationServiceNone
 import com.artemchep.keyguard.common.service.flavor.AppDistribution
-import com.artemchep.keyguard.common.service.flavor.FlavorConfig
 import com.artemchep.keyguard.common.worker.WorkerRegistry
 import com.artemchep.keyguard.core.session.PlatformApplicationModule
 import com.artemchep.keyguard.core.session.usecase.PlatformVaultModule
@@ -94,8 +91,6 @@ private class WearApplicationModule(
     val module = module {
         single<android.app.Application> { application() }
         single<android.content.Context> { get<android.app.Application>() }
-        single<BillingManager> { BillingManagerImpl(application()) }
-        single { FlavorConfig(isFreeAsBeer = true) }
         single { AppDistribution(isStore = BuildConfig.FLAVOR == "playStore", storeUrl = URL_PLAY_STORE) }
         single<AndroidIpcRegistrationService> { AndroidIpcRegistrationServiceNone }
         // The watch has no storage locations to sign in to.

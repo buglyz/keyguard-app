@@ -161,9 +161,6 @@ class BrowserVaultOperationsTest {
             """{"id":$id,"type":"save_preview","url":"$url","username":"$username"}"""
         assertEquals("invalid_request", client.call(preview(10, url = "invalid")).string("error"))
         assertNull(client.call(preview(11, username = ""))["icon"])
-        fixture.canWrite.value = false
-        assertNull(client.call(preview(12))["icon"])
-        fixture.canWrite.value = true
         fixture.ciphers.value = listOf(login.copy(uris = emptyList()))
         assertNull(client.call(preview(13))["icon"])
     }
@@ -1702,18 +1699,6 @@ class BrowserVaultOperationsTest {
         fixture.service.closeSave(request.id)
         // Closed before it showed.
         assertEquals("user_denied", client.receive()?.string("error"))
-    }
-
-    @Test
-    fun `save never opens a login the user can't edit`() = browserTest { scope ->
-        val fixture = BrowserFixture(scope)
-        fixture.login("a")
-        val client = paired(fixture)
-        assertEquals("a", client.savedCipherId(fixture, save(10, PAGE, "alice")))
-
-        // The window shows a new login instead.
-        fixture.canWrite.value = false
-        assertNull(client.savedCipherId(fixture, save(11, PAGE, "alice")))
     }
 
     @Test

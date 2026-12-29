@@ -1,18 +1,11 @@
 package com.artemchep.keyguard.provider.keyguard
 
 import com.artemchep.keyguard.common.io.runCatchingNonFatal
-import com.artemchep.keyguard.common.model.Premium
 import com.artemchep.keyguard.feature.auth.common.util.isValidHost
 import com.artemchep.keyguard.provider.keyguard.transport.KeyguardRelayDefaults
 import com.artemchep.keyguard.provider.keyguard.transport.RelayEndpoint
 import io.ktor.http.Url
 import io.ktor.http.decodeURLPart
-
-/** Pairing two devices needs a purchase on each, unless [relayUrl] is a self-hosted relay server. */
-internal fun canPairThroughRelay(
-    premium: Premium,
-    relayUrl: String?,
-): Boolean = premium == Premium.PURCHASED || isSelfHostedRelay(relayUrl)
 
 internal fun isSelfHostedRelay(relayUrl: String?): Boolean {
     val host = relayUrl?.trim()?.let(::relayHostOrNull)

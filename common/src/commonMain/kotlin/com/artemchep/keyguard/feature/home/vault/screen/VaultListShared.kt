@@ -46,7 +46,6 @@ import com.artemchep.keyguard.feature.confirmation.ConfirmationRoute
 import com.artemchep.keyguard.feature.confirmation.ConfirmationRouteFactory
 import com.artemchep.keyguard.feature.confirmation.registerRouteResultReceiver
 import com.artemchep.keyguard.feature.filter.CipherFiltersRoute
-import com.artemchep.keyguard.feature.home.settings.subscriptions.SubscriptionsSettingsRoute
 import com.artemchep.keyguard.feature.home.vault.VaultRoute
 import com.artemchep.keyguard.feature.home.vault.add.AddRoute
 import com.artemchep.keyguard.feature.home.vault.add.LeAddRoute
@@ -683,54 +682,23 @@ internal fun RememberStateFlowScope.buildVaultCreateActions(
     )
 }
 
-internal fun RememberStateFlowScope.buildVaultCreatePaywallActions(): List<FlatItemAction> = listOf(
-    FlatItemAction(
-        id = "vaultList.subscriptions",
-        title = TextHolder.Res(Res.string.settings_subscriptions_header_title),
-        onClick = {
-            val intent = NavigationIntent.NavigateToRoute(SubscriptionsSettingsRoute)
-            navigate(intent)
-        },
-    ),
-)
-
-/** The effective create-actions list plus whether the paywall swap was applied. */
-internal data class VaultEffectiveCreateActions(
-    val actions: List<FlatItemAction>,
-    val paywalled: Boolean,
-)
-
 internal fun RememberStateFlowScope.buildVaultEffectiveCreateActions(
     mode: AppMode,
     queryTrimmed: String,
     hasAccounts: Boolean,
-    paywallOk: Boolean,
-): VaultEffectiveCreateActions {
-    val primaryActions = if (hasAccounts) {
-        buildVaultCreateActions(
-            mode = mode,
-            queryTrimmed = queryTrimmed,
-        )
-    } else {
-        emptyList()
-    }
-    val paywalled = !paywallOk && primaryActions.isNotEmpty()
-    val actions = if (paywalled) {
-        buildVaultCreatePaywallActions()
-    } else {
-        primaryActions
-    }
-    return VaultEffectiveCreateActions(
-        actions = actions,
-        paywalled = paywalled,
+): List<FlatItemAction> = if (hasAccounts) {
+    buildVaultCreateActions(
+        mode = mode,
+        queryTrimmed = queryTrimmed,
     )
+} else {
+    emptyList()
 }
 
 internal fun RememberStateFlowScope.buildVaultItemModeMenu(
     mode: AppMode,
     secret: DSecret,
     copyActions: List<FlatItemAction>,
-    canWrite: Boolean,
     cipherSink: EventFlow<DSecret>,
 ): VaultItem2.Item.Action {
     fun buildContextItemsForSaveAction(
@@ -766,22 +734,20 @@ internal fun RememberStateFlowScope.buildVaultItemModeMenu(
                         mode.onAutofill(secret, extra)
                     },
                 )
-                if (canWrite) {
-                    this += FlatItemAction(
-                        id = "vaultList.pick.autofillAndSave",
-                        leading = iconSmall(
-                            Icons.Outlined.AutoAwesome,
-                            Icons.Outlined.Save,
-                        ),
-                        title = Res.string.autofill_and_save_uri.wrap(),
-                        onClick = {
-                            val extra = AppMode.Pick.Extra(
-                                forceAddUri = true,
-                            )
-                            mode.onAutofill(secret, extra)
-                        },
-                    )
-                }
+                this += FlatItemAction(
+                    id = "vaultList.pick.autofillAndSave",
+                    leading = iconSmall(
+                        Icons.Outlined.AutoAwesome,
+                        Icons.Outlined.Save,
+                    ),
+                    title = Res.string.autofill_and_save_uri.wrap(),
+                    onClick = {
+                        val extra = AppMode.Pick.Extra(
+                            forceAddUri = true,
+                        )
+                        mode.onAutofill(secret, extra)
+                    },
+                )
             }
             section {
                 copyActions.forEach { action ->

@@ -21,10 +21,6 @@ import com.artemchep.keyguard.common.io.ioRaise
 import com.artemchep.keyguard.common.io.map
 import com.artemchep.keyguard.common.io.parallel
 import com.artemchep.keyguard.common.model.BiometricStatus
-import com.artemchep.keyguard.common.model.Premium
-import com.artemchep.keyguard.common.model.Product
-import com.artemchep.keyguard.common.model.RichResult
-import com.artemchep.keyguard.common.model.Subscription
 import com.artemchep.keyguard.common.service.Files
 import com.artemchep.keyguard.common.service.androidipc.AndroidIpcRegistrationService
 import com.artemchep.keyguard.common.service.androidipc.AndroidIpcRegistrationServiceNone
@@ -67,7 +63,6 @@ import com.artemchep.keyguard.common.service.extract.PlatformLinkInfoExtractorRe
 import com.artemchep.keyguard.common.service.file.FileService
 import com.artemchep.keyguard.common.service.file.FileServiceImpl
 import com.artemchep.keyguard.common.service.flavor.AppDistribution
-import com.artemchep.keyguard.common.service.flavor.FlavorConfig
 import com.artemchep.keyguard.common.service.gpgagent.GpgAgentStatusService
 import com.artemchep.keyguard.common.service.gpgagent.impl.GpgAgentStatusServiceImpl
 import com.artemchep.keyguard.common.service.keyvalue.KeyValueStore
@@ -86,7 +81,6 @@ import com.artemchep.keyguard.common.service.sshagent.SshAgentStatusService
 import com.artemchep.keyguard.common.service.sshagent.impl.SshAgentStatusServiceImpl
 import com.artemchep.keyguard.common.service.startup.LaunchAtLoginClearDataHook
 import com.artemchep.keyguard.common.service.startup.LaunchAtLoginService
-import com.artemchep.keyguard.common.service.subscription.SubscriptionService
 import com.artemchep.keyguard.common.service.text.TextService
 import com.artemchep.keyguard.common.service.text.impl.TextServiceImpl
 import com.artemchep.keyguard.common.usecase.BiometricStatusUseCase
@@ -96,14 +90,12 @@ import com.artemchep.keyguard.common.usecase.ClearDataHook
 import com.artemchep.keyguard.common.usecase.ClearDataHookRegistry
 import com.artemchep.keyguard.feature.barcodetype.GetBarcodeImage
 import com.artemchep.keyguard.common.usecase.GetLocale
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.PutLocale
 import com.artemchep.keyguard.common.usecase.WatchtowerSyncer
 import com.artemchep.keyguard.util.yubikey.NativeYubiKeyClient
 import com.artemchep.keyguard.common.usecase.DesktopAutoUnlock
 import com.artemchep.keyguard.common.usecase.YubiKeyUnlockAvailability
 import com.artemchep.keyguard.common.usecase.impl.GetLocaleImpl
-import com.artemchep.keyguard.common.usecase.impl.GetPurchasedImpl
 import com.artemchep.keyguard.common.usecase.impl.PutLocaleImpl
 import com.artemchep.keyguard.common.worker.WorkerRegistry
 import com.artemchep.keyguard.common.worker.Wrker
@@ -186,14 +178,6 @@ class CleanUpAttachmentImpl : CleanUpAttachment {
 
 class AutofillServiceAndroid : AutofillService {
     override fun status(): Flow<AutofillServiceStatus> = emptyFlow()
-}
-
-class SubscriptionServiceAndroid : SubscriptionService {
-    override fun purchased(): Flow<RichResult<Boolean>> = flowOf(RichResult.Success(true))
-
-    override fun subscriptions(): Flow<List<Subscription>?> = flowOf(null)
-
-    override fun products(): Flow<List<Product>?> = flowOf(null)
 }
 
 class ClearDataAndroid(
@@ -354,11 +338,6 @@ class PlatformApplicationModule {
             )
         }
         single {
-            FlavorConfig(
-                isFreeAsBeer = false,
-            )
-        }
-        single {
             // The Microsoft Store package sets the property,
             // see the MSIX tasks of the desktop app.
             AppDistribution(
@@ -427,20 +406,6 @@ class PlatformApplicationModule {
         single<PutLocale> {
             PutLocaleImpl(
                 settingsReadWriteRepository = get(),
-            )
-        }
-        single<GetPurchased> {
-            GetPurchasedImpl(
-                config = get(),
-                // Desktop has no store; licenses are bought on the website.
-                storePurchased = emptyFlow(),
-                getLicensePremium = get(),
-                getDebugPremium = get(),
-                getCachePremium = get(),
-                putCachePremium = get(),
-                windowCoroutineScope = get(),
-                // Desktop builds unlock premium features without a license.
-                withoutPurchase = Premium.INCLUDED,
             )
         }
 
@@ -518,9 +483,6 @@ class PlatformApplicationModule {
         }
         single<AutofillService> {
             AutofillServiceAndroid()
-        }
-        single<SubscriptionService> {
-            SubscriptionServiceAndroid()
         }
         single<ClearData> {
             ClearDataAndroid(

@@ -23,13 +23,10 @@ import com.artemchep.keyguard.common.model.toFileLocation
 import com.artemchep.keyguard.common.service.s3.toFileLocation
 import com.artemchep.keyguard.common.service.staging.StagingSpoolFactory
 import com.artemchep.keyguard.common.service.webdav.WebDavClientFactory
-import com.artemchep.keyguard.common.usecase.GetAccounts
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.QueueSyncById
 import com.artemchep.keyguard.common.usecase.SupervisorRead
 import com.artemchep.keyguard.common.usecase.SyncById
 import com.artemchep.keyguard.common.usecase.WindowCoroutineScope
-import com.artemchep.keyguard.common.usecase.premium
 import com.artemchep.keyguard.core.store.bitwarden.FileLocation
 import com.artemchep.keyguard.core.store.bitwarden.KeePassToken
 import com.artemchep.keyguard.data.Database
@@ -42,8 +39,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 
 class AddKeePassAccountImpl internal constructor(
-    private val getPurchased: GetPurchased,
-    private val getAccounts: GetAccounts,
     private val queueSyncById: QueueSyncById,
     private val syncById: SyncById,
     private val supervisor: SupervisorRead,
@@ -126,20 +121,6 @@ class AddKeePassAccountImpl internal constructor(
             )
         }.bind()
     }
-        // Require premium for adding more than one account.
-        // Reconnecting an added database does not add one.
-        .premium(
-            getPurchased = getPurchased,
-            predicate = ioEffect(Dispatchers.Default) {
-                val reconnects = params.googleDrive
-                    ?.let { db.get().bind().getGoogleDriveAccounts(it.fileId) }
-                    .orEmpty()
-                    .isNotEmpty()
-                !reconnects && AddAccountUtils
-                    .getPremiumAddAccountPredicateIo(getAccounts = getAccounts)
-                    .bind()
-            },
-        )
         .flatMap { finalAccountId ->
             when (params.syncMode) {
                 AddKeePassAccountParams.SyncMode.Queued -> ioEffect {

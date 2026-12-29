@@ -6,9 +6,7 @@ import com.artemchep.keyguard.util.yubikey.NativeYubiKeyClient
 import com.artemchep.keyguard.common.usecase.Fido2UnlockAvailability
 
 import androidx.compose.ui.graphics.ImageBitmap
-import com.artemchep.keyguard.apple.billing.SubscriptionServiceApple
-import com.artemchep.keyguard.apple.billing.appleIsFreeDistribution
-import com.artemchep.keyguard.apple.billing.appleStorePurchased
+import com.artemchep.keyguard.apple.appleIsFreeDistribution
 import com.artemchep.keyguard.common.io.io
 import com.artemchep.keyguard.common.io.ioEffect
 import com.artemchep.keyguard.common.io.ioUnit
@@ -44,7 +42,6 @@ import com.artemchep.keyguard.common.service.execute.impl.ExecuteCommandImpl
 import com.artemchep.keyguard.common.service.extract.PlatformLinkInfoExtractorRegistry
 import com.artemchep.keyguard.common.service.file.FileService
 import com.artemchep.keyguard.common.service.flavor.AppDistribution
-import com.artemchep.keyguard.common.service.flavor.FlavorConfig
 import com.artemchep.keyguard.common.service.googledrive.GoogleTokenSource
 import com.artemchep.keyguard.common.service.googledrive.appleGoogleTokenSource
 import com.artemchep.keyguard.common.service.gpgagent.GpgAgentCrypto
@@ -53,16 +50,12 @@ import com.artemchep.keyguard.common.service.gpgagent.impl.GpgAgentStatusService
 import com.artemchep.keyguard.common.service.http.KeyguardHttpUserAgent
 import com.artemchep.keyguard.common.service.keychain.KeychainRepository
 import com.artemchep.keyguard.common.service.keyvalue.KeyValueStoreFactory
-import com.artemchep.keyguard.common.service.licensekey.EcdsaP256LicenseSignatureVerifier
-import com.artemchep.keyguard.common.service.licensekey.LicenseClaimSource
-import com.artemchep.keyguard.common.service.licensekey.LicenseSignatureVerifier
 import com.artemchep.keyguard.common.service.logging.PlatformLogSinkRegistry
 import com.artemchep.keyguard.common.service.logging.kotlin.LogRepositoryKotlin
 import com.artemchep.keyguard.common.service.power.PowerService
 import com.artemchep.keyguard.common.service.review.ReviewService
 import com.artemchep.keyguard.common.service.sshagent.SshAgentStatusService
 import com.artemchep.keyguard.common.service.sshagent.impl.SshAgentStatusServiceImpl
-import com.artemchep.keyguard.common.service.subscription.SubscriptionService
 import com.artemchep.keyguard.common.service.text.Base32Service
 import com.artemchep.keyguard.common.service.text.Base64Service
 import com.artemchep.keyguard.common.service.text.TextService
@@ -79,7 +72,6 @@ import com.artemchep.keyguard.common.usecase.GetAppBuildRef
 import com.artemchep.keyguard.feature.barcodetype.GetBarcodeImage
 import com.artemchep.keyguard.common.usecase.GetLaunchAtLogin
 import com.artemchep.keyguard.common.usecase.GetLocale
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.NumberFormatter
 import com.artemchep.keyguard.common.usecase.OpenLaunchAtLoginSettings
 import com.artemchep.keyguard.common.usecase.PutLaunchAtLogin
@@ -107,7 +99,6 @@ import com.artemchep.keyguard.copy.DirsServiceMacos
 import com.artemchep.keyguard.copy.FileServiceApple
 import com.artemchep.keyguard.common.usecase.impl.GetAppBuildDateImpl
 import com.artemchep.keyguard.common.usecase.impl.GetAppBuildRefImpl
-import com.artemchep.keyguard.common.usecase.impl.GetPurchasedImpl
 import com.artemchep.keyguard.copy.NumberFormatterApple
 import com.artemchep.keyguard.core.session.usecase.BiometricKeyRepositoryApple
 import com.artemchep.keyguard.core.session.usecase.BiometricStatusUseCaseApple
@@ -198,10 +189,6 @@ internal class MacosPlatformModule {
             )
         }
         single {
-            // Only direct distribution grants premium without a purchase.
-            FlavorConfig(isFreeAsBeer = appleIsFreeDistribution())
-        }
-        single {
             AppDistribution(isStore = !appleIsFreeDistribution())
         }
         single<LeContext> {
@@ -277,19 +264,6 @@ internal class MacosPlatformModule {
         single<Base32Service> {
             Base32ServiceImpl()
         }
-        single<SubscriptionService> {
-            SubscriptionServiceApple(
-                context = get(),
-                windowCoroutineScope = get(),
-                cryptoGenerator = get(),
-            )
-        }
-        factory<LicenseClaimSource> {
-            get<SubscriptionService>() as SubscriptionServiceApple
-        }
-        single<LicenseSignatureVerifier> {
-            EcdsaP256LicenseSignatureVerifier()
-        }
         single<GpgKeyGenerator> {
             NativeGpgKeyGenerator
         }
@@ -304,17 +278,6 @@ internal class MacosPlatformModule {
         }
         single<ExecuteCommand> {
             ExecuteCommandImpl()
-        }
-        single<GetPurchased> {
-            GetPurchasedImpl(
-                config = get(),
-                storePurchased = get<SubscriptionService>().appleStorePurchased(),
-                getLicensePremium = get(),
-                getDebugPremium = get(),
-                getCachePremium = get(),
-                putCachePremium = get(),
-                windowCoroutineScope = get(),
-            )
         }
         single<NumberFormatter> {
             NumberFormatterApple()

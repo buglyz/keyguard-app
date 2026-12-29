@@ -138,7 +138,6 @@ class HybridVaultAdapterTest {
                     },
                 visibleCiphers = visible,
                 ciphers = raw,
-                canWrite = MutableStateFlow(true),
                 collections = collections,
                 addCredential =
                     object : AddCredentialCipher {

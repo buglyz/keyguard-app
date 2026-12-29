@@ -15,7 +15,6 @@ import com.artemchep.keyguard.common.usecase.CopyText
 import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCipherOpenedHistory
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
@@ -63,7 +62,6 @@ fun vaultRecentScreenState(
         highlightContentColor = highlightContentColor,
         clearVaultSession = get(),
         getAccounts = get(),
-        getCanWrite = get(),
         getCiphers = get(),
         getProfiles = get(),
         getFolders = get(),
@@ -88,7 +86,6 @@ fun vaultRecentScreenState(
     highlightBackgroundColor: Color,
     highlightContentColor: Color,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getCiphers: GetCiphers,
     getProfiles: GetProfiles,
     getFolders: GetFolders,
@@ -121,7 +118,6 @@ fun vaultRecentScreenState(
         highlightBackgroundColor = highlightBackgroundColor,
         highlightContentColor = highlightContentColor,
         getAccounts = getAccounts,
-        getCanWrite = getCanWrite,
         getCiphers = getCiphers,
         getProfiles = getProfiles,
         getFolders = getFolders,
@@ -146,7 +142,6 @@ suspend fun RememberStateFlowScope.vaultRecentScreenStateProducer(
     highlightBackgroundColor: Color,
     highlightContentColor: Color,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getCiphers: GetCiphers,
     getProfiles: GetProfiles,
     getFolders: GetFolders,

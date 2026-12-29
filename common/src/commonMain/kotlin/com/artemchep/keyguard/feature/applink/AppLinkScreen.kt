@@ -39,13 +39,10 @@ import com.artemchep.keyguard.res.Res
 import com.artemchep.keyguard.res.app_link_link_device_text
 import com.artemchep.keyguard.res.app_link_link_device_title
 import com.artemchep.keyguard.res.app_link_other_devices_section_title
-import com.artemchep.keyguard.res.app_link_premium_note
 import com.artemchep.keyguard.res.app_link_sync_section_title
 import com.artemchep.keyguard.res.pref_item_app_link_title
 import com.artemchep.keyguard.ui.ContextItem
-import com.artemchep.keyguard.ui.FlatSimpleNote
 import com.artemchep.keyguard.ui.ScaffoldColumn
-import com.artemchep.keyguard.ui.SimpleNote
 import com.artemchep.keyguard.ui.theme.Dimens
 import com.artemchep.keyguard.ui.time.SharedRelativeTimeClock
 import com.artemchep.keyguard.ui.toolbar.LargeToolbar
@@ -125,7 +122,6 @@ private fun AppLinkUnlinked(
 ) {
     AppLinkUnlinkedHero()
     Spacer(Modifier.height(8.dp))
-    if (state.premiumRequired) AppLinkPremiumNote()
     AppLinkPairActions(
         linkActions = content.linkActions,
     )
@@ -151,10 +147,6 @@ private fun AppLinkLinked(
     KeyguardDevicesRemovedNote(state = devices)
     if (!devices.removed || peers.isNotEmpty()) {
         AppLinkLinkedHero(state.thisDevice, devices.header, peers)
-    }
-    if (!devices.removed && state.premiumRequired) {
-        Spacer(Modifier.height(8.dp))
-        AppLinkPremiumNote()
     }
     AppLinkOtherDevices(devices, peers)
     AppLinkThisDeviceSection(
@@ -240,15 +232,6 @@ private fun AppLinkCategories(
             }
         }
     }
-}
-
-@Composable
-private fun AppLinkPremiumNote() {
-    FlatSimpleNote(
-        type = SimpleNote.Type.WARNING,
-        text = stringResource(Res.string.app_link_premium_note),
-    )
-    Spacer(Modifier.height(8.dp))
 }
 
 private fun DAppLinkSyncCategory.icon() = when (this) {

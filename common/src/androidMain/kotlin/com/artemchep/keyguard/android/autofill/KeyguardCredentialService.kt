@@ -45,7 +45,6 @@ import com.artemchep.keyguard.common.usecase.GetAutofillBlockedUrisExposed
 import com.artemchep.keyguard.common.usecase.GetAutofillDefaultMatchDetection
 import com.artemchep.keyguard.common.usecase.GetAutofillPasskeysEnabled
 import com.artemchep.keyguard.common.usecase.GetAutofillPasswordsEnabled
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetProfiles
 import com.artemchep.keyguard.common.usecase.GetVaultSession
@@ -75,8 +74,6 @@ open class KeyguardCredentialService : CredentialProviderService(), KeyguardKoin
     }
 
     override val koin get() = this.keyguardKoin()
-
-    private val getCanWrite by lazy { koin.get<GetCanWrite>() }
 
     private val getPasskeysEnabled by lazy { koin.get<GetAutofillPasskeysEnabled>() }
 
@@ -226,11 +223,6 @@ open class KeyguardCredentialService : CredentialProviderService(), KeyguardKoin
     }
 
     private suspend fun shouldSkipCreateRequest(request: BeginCreateCredentialRequest): Boolean {
-        val canCreate = getCanWrite().toIO().bind()
-        if (!canCreate) {
-            return true
-        }
-
         return when (request) {
             is BeginCreatePublicKeyCredentialRequest -> !getPasskeysEnabled().toIO().bind()
             is BeginCreatePasswordCredentialRequest -> !getPasswordsEnabled().toIO().bind() ||

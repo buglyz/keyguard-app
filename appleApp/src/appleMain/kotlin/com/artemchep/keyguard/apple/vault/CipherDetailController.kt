@@ -118,7 +118,6 @@ internal class CipherDetailController(
                 contentColor = Color.Unspecified,
                 disabledContentColor = Color.Unspecified,
                 getAccounts = get(),
-                getCanWrite = get(),
                 getCiphers = get(),
                 getCollections = get(),
                 getOrganizations = get(),

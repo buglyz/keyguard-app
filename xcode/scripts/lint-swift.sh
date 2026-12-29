@@ -27,7 +27,6 @@ macosApp/macosApp \
 integration/iosNativeE2eTest/Host \
 integration/iosNativeE2eTest/SSHReceiver \
 integration/iosNativeE2eTest/Tests \
-xcode/BillingTests \
 xcode/PrivacyTests"
 
 if [ "${1:-}" = "--fix" ]; then

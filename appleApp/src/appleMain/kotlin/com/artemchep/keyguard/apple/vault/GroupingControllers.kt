@@ -181,7 +181,6 @@ internal class OrganizationsController(
                     getOrganizations = get(),
                     getCollections = get(),
                     getCiphers = get(),
-                    getCanWrite = get(),
                     vaultRouteFactory = get(),
                     collectionsRouteFactory = get(),
                 )
@@ -241,7 +240,6 @@ internal class CollectionsController(
                     getOrganizations = get(),
                     getCollections = get(),
                     getCiphers = get(),
-                    getCanWrite = get(),
                     vaultRouteFactory = get(),
                 )
         }
@@ -371,7 +369,6 @@ internal class FoldersController(
                     getFolders = get(),
                     getCiphers = get(),
                     getProfiles = get(),
-                    getCanWrite = get(),
                     addFolder = get(),
                     resolveFolderHierarchyMode = get(),
                     mergeFolderById = get(),

@@ -75,14 +75,12 @@ internal fun List<DSecret>.storedPasskeyCredentials(): List<DSecret.Login.Fido2C
         .toList()
 
 /**
- * Whether a new passkey may be stored in this item: an editable login, in a vault the user
- * [can write][canWrite] to, and in none of the read-only [collections]. It does not check
- * whether the item is trashed or archived: callers exclude those first.
+ * Whether a new passkey may be stored in this item: an editable login, and in none of
+ * the read-only [collections]. It does not check whether the item is trashed or archived:
+ * callers exclude those first.
  */
 internal fun DSecret.canStorePasskey(
-    canWrite: Boolean,
     collections: List<DCollection>,
 ): Boolean = type == DSecret.Type.Login &&
     service.canEdit() &&
-    canWrite &&
     collections.none { it.accountId == accountId && it.id in collectionIds && it.readOnly }

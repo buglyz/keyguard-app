@@ -1,6 +1,5 @@
 package com.artemchep.keyguard.platform.util
 
-import com.artemchep.keyguard.common.service.flavor.FlavorConfig
 import com.artemchep.keyguard.platform.Platform
 
 fun Platform.hasAutofill(): Boolean = when (this) {
@@ -24,16 +23,6 @@ fun Platform.hasWatch(): Boolean =
 
 fun Platform.hasBrowser(): Boolean =
     !hasWatch()
-
-fun Platform.hasSubscription(config: FlavorConfig): Boolean =
-    !config.isFreeAsBeer && (this is Platform.Mobile.Android || this is Platform.Mobile.Ios)
-
-/** Premium is sold on the website instead of a store. */
-fun Platform.hasWebPurchase(config: FlavorConfig): Boolean = when (this) {
-    is Platform.Mobile.Android -> config.isFreeAsBeer && !isWatch
-    is Platform.Desktop -> this !is Platform.Apple && !config.isFreeAsBeer
-    else -> false
-}
 
 fun Platform.hasDynamicShortcuts(): Boolean =
     this is Platform.Mobile.Android

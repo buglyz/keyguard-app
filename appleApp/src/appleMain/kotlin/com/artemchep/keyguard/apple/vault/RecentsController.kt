@@ -85,7 +85,6 @@ internal class RecentsController(private val ctx: CoreContext) {
                 highlightBackgroundColor = Color.Transparent,
                 highlightContentColor = Color.Transparent,
                 getAccounts = get(),
-                getCanWrite = get(),
                 getCiphers = get(),
                 getProfiles = get(),
                 getFolders = get(),

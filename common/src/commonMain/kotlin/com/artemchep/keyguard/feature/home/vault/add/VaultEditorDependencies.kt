@@ -28,7 +28,6 @@ import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
 import com.artemchep.keyguard.common.usecase.GetAutofillDefaultMatchDetection
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetFolders
@@ -65,7 +64,6 @@ class VaultEditorDependencies(
     val getProfiles: GetProfiles,
     val getOrganizations: GetOrganizations,
     val getCollections: GetCollections,
-    val getCanWrite: GetCanWrite,
     val getFolders: GetFolders,
     val getCiphers: GetCiphers,
     val iconVault: VaultDatabaseManager,
@@ -100,7 +98,6 @@ fun org.koin.core.scope.Scope.vaultEditorDependencies() = VaultEditorDependencie
     getProfiles = get(),
     getOrganizations = get(),
     getCollections = get(),
-    getCanWrite = get(),
     getFolders = get(),
     getCiphers = get(),
     iconVault = get(),

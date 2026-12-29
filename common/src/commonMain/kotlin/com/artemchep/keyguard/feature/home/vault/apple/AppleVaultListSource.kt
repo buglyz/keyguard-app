@@ -20,7 +20,6 @@ import com.artemchep.keyguard.common.usecase.CopyText
 import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetConcealFields
@@ -190,7 +189,6 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
     val getSuggestions: GetSuggestions<Any?> = sessionKoin.get()
     val getAccounts: GetAccounts = sessionKoin.get()
     val getProfiles: GetProfiles = sessionKoin.get()
-    val getCanWrite: GetCanWrite = sessionKoin.get()
     val getCiphers: GetCiphers = sessionKoin.get()
     val getFolders: GetFolders = sessionKoin.get()
     val getTags: GetTags = sessionKoin.get()
@@ -345,13 +343,11 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
         getConcealFields(),
         getAppIcons(),
         getWebsiteIcons(),
-        getCanWrite(),
-    ) { concealFields, appIcons, websiteIcons, canWrite ->
+    ) { concealFields, appIcons, websiteIcons ->
         AppleVaultConfig(
             concealFields = concealFields,
             appIcons = appIcons,
             websiteIcons = websiteIcons,
-            canWrite = canWrite,
         )
     }.distinctUntilChanged()
     val configSharedFlow = configFlow
@@ -731,7 +727,6 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
         selectionHandle = selectionHandle,
         ciphersFlow = ciphersRawFlow,
         collectionsFlow = getCollections(),
-        canWriteFlow = getCanWrite(),
         confirmationRouteFactory = confirmationRouteFactory,
         toolbox = toolbox,
         appIconsFlow = getAppIcons(),
@@ -765,9 +760,6 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
     val hasAccountsFlow = getAccounts()
         .map { it.isNotEmpty() }
         .distinctUntilChanged()
-    // Native list selection also drives the detail pane. Selecting an item
-    // does not change entitlement or prevent creating another item.
-    val paywallOkFlow = getCanWrite()
     val loadedFlow = internalStateFlow
         .map { true }
         .onStart { emit(false) }
@@ -790,14 +782,12 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
     val headerFlow = combine(
         queryStateFlow,
         hasAccountsFlow,
-        paywallOkFlow,
         showKeyboardSink,
         loadedFlow,
-    ) { query, hasAccounts, paywallOk, showKeyboard, loaded ->
+    ) { query, hasAccounts, showKeyboard, loaded ->
         HeaderCtx(
             query = query,
             hasAccounts = hasAccounts,
-            paywallOk = paywallOk,
             showKeyboard = showKeyboard,
             loaded = loaded,
         )
@@ -807,16 +797,11 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
         .map { (ctx, syncing, cursor) ->
             val hasAccounts = ctx.hasAccounts
             val queryCell = ctx.query.cell
-            // Canonical order: gate on hasAccounts first, then apply the
-            // premium paywall swap.
-            val effectiveCreate = buildVaultEffectiveCreateActions(
+            val effectiveActions = buildVaultEffectiveCreateActions(
                 mode = mode,
                 queryTrimmed = ctx.query.trimmed,
                 hasAccounts = hasAccounts,
-                paywallOk = ctx.paywallOk,
             )
-            val paywalled = effectiveCreate.paywalled
-            val effectiveActions = effectiveCreate.actions
             val suggestion = ctx.query.suggestion
             val suggestionQuery = suggestion
                 ?.let {
@@ -844,7 +829,6 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
                 qualifierSuggestion = suggestion?.text.orEmpty(),
                 qualifierSuggestionQuery = suggestionQuery,
                 showKeyboard = ctx.showKeyboard && hasAccounts,
-                paywalled = paywalled,
                 createActions = buildAppleActionDescriptors(
                     items = effectiveActions,
                     surface = "create",
@@ -904,7 +888,6 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
             mode = mode,
             secret = secret,
             copyActions = copyActions,
-            canWrite = cfg.canWrite,
             cipherSink = cipherSink,
         )
         return when (action) {
@@ -1178,14 +1161,12 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
         override fun createItem(actionId: String) {
             launchCommand {
                 val hasAccounts = hasAccountsFlow.first()
-                val paywallOk = paywallOkFlow.first()
                 val queryTrimmed = queryHandle.querySink.value.text.trim()
                 val effectiveActions = buildVaultEffectiveCreateActions(
                     mode = mode,
                     queryTrimmed = queryTrimmed,
                     hasAccounts = hasAccounts,
-                    paywallOk = paywallOk,
-                ).actions
+                )
                 val target = effectiveActions.firstOrNull { it.id == actionId }
                 val onClick = target?.onClick
                 if (onClick != null) {
@@ -1337,7 +1318,6 @@ private fun createAppleVaultUniverseHandle(
                             mode = mode,
                             secret = secret,
                             copyActions = actions,
-                            canWrite = cfg.canWrite,
                             cipherSink = cipherSink,
                         )
                     },
@@ -1432,7 +1412,6 @@ private data class AppleVaultConfig(
     val concealFields: Boolean,
     val appIcons: Boolean,
     val websiteIcons: Boolean,
-    val canWrite: Boolean,
 )
 
 private data class PipeItems(
@@ -1488,7 +1467,6 @@ private data class HeaderQuery(
 private data class HeaderCtx(
     val query: HeaderQuery,
     val hasAccounts: Boolean,
-    val paywallOk: Boolean,
     val showKeyboard: Boolean,
     val loaded: Boolean,
 )

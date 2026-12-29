@@ -10,22 +10,7 @@ packages:
   KeyguardUI:
     path: ../appleUi
 
-# Explicit shared scheme so the local StoreKit configuration is attached to the run
-# action — lets IAP be exercised without App Store Connect.
 schemes:
-  Keyguard Billing Tests:
-    build:
-      targets:
-        KeyguardBillingHost: all
-        KeyguardBillingTests: [test]
-    test:
-      config: Debug
-      targets:
-        - name: KeyguardBillingTests
-          parallelizable: false
-    run:
-      config: Debug
-      storeKitConfiguration: ../xcode/Keyguard.storekit
   Keyguard:
     build:
       # Publish Kotlin before ProcessXCFramework copies the SwiftPM binary target.
@@ -41,7 +26,6 @@ schemes:
         Keyguard: all
     run:
       config: Debug
-      storeKitConfiguration: ../xcode/Keyguard.storekit
     test:
       config: Debug
     profile:

@@ -101,7 +101,7 @@ class ScanAuthenticatorTest {
 
     @Test
     fun rechecksPasswordVisibilityAndLockBeforeUpdating() = browserTest { scope ->
-        for (cause in listOf("password", "hidden", "locked", "changed", "readOnly")) {
+        for (cause in listOf("password", "hidden", "locked", "changed")) {
             val f = Fixture(scope)
             val item = f.vault.login("ok", name = "Example", reprompt = true)
             val scan = f.start()
@@ -116,8 +116,6 @@ class ScanAuthenticatorTest {
                     val updated = item.copy(login = item.login?.copy(totpUnsupported = "OTHER"))
                     f.vault.ciphers.value = listOf(updated)
                 }
-
-                "readOnly" -> f.vault.canWrite.value = false
             }
             confirm.submit(0, if (cause == "password") "wrong" else "correct")
             scan.await(AuthenticatorStep.FAILED)
@@ -193,7 +191,6 @@ class ScanAuthenticatorTest {
                     getProfiles,
                     getCiphers,
                     getCollections,
-                    getCanWrite,
                     object : CommitImportPlan {
                         override suspend fun destinations(accountIds: Set<String>) = destinations
 

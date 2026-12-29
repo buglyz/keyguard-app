@@ -28,7 +28,6 @@ import com.artemchep.keyguard.feature.home.vault.screen.VaultListRoute
 import com.artemchep.keyguard.feature.home.vault.screen.VaultViewPasswordHistoryRoute
 import com.artemchep.keyguard.feature.sshagent.history.SshAgentHistoryRoute
 import com.artemchep.keyguard.feature.home.vault.screen.VaultViewRoute
-import com.artemchep.keyguard.feature.home.settings.subscriptions.SubscriptionsSettingsRoute
 import com.artemchep.keyguard.feature.home.vault.search.sort.Sort
 import com.artemchep.keyguard.feature.imports.ImportRoute
 import com.artemchep.keyguard.feature.justdeleteme.directory.JustDeleteMeServicesRoute
@@ -156,7 +155,6 @@ fun RouteDescriptor.toRoute(): Route? = when (this) {
     RouteDescriptor.EmailRelayList -> EmailRelayListRoute
     RouteDescriptor.WordlistList -> WordlistListRoute
     RouteDescriptor.Feedback -> FeedbackRoute
-    RouteDescriptor.Subscriptions -> SubscriptionsSettingsRoute
     RouteDescriptor.TwoFaServices -> TwoFaServicesRoute
     RouteDescriptor.PasskeysServices -> PasskeysServicesRoute
     RouteDescriptor.JustGetMyDataServices -> JustGetMyDataServicesRoute

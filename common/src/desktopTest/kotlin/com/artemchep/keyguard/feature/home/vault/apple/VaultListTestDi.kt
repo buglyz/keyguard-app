@@ -49,7 +49,6 @@ import com.artemchep.keyguard.common.usecase.FavouriteCipherById
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
 import com.artemchep.keyguard.common.usecase.GetAutofillDefaultMatchDetection
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCipherOpenedHistory
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
@@ -244,11 +243,6 @@ private fun Module.fixtureReads(flows: VaultListFixtureFlows) {
 
 // Preference reads.
 private fun Module.preferenceReads(flows: VaultListFixtureFlows) {
-    single<GetCanWrite> {
-        object : GetCanWrite {
-            override fun invoke(): Flow<Boolean> = flows.canWrite
-        }
-    }
     single<GetConcealFields> {
         object : GetConcealFields {
             override fun invoke(): Flow<Boolean> = flows.concealFields

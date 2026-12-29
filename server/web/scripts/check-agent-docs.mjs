@@ -50,7 +50,6 @@ for (const path of sources) {
     description: expected.description,
     url: doc.metadata.url,
     platforms,
-    premium: expected.premium ?? false,
     ...(expected.stage ? { stage: expected.stage } : {}),
   }, `${id}: metadata differs from the source`);
   const markdownURL = `${metadata.url}index.md`;

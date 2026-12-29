@@ -74,8 +74,6 @@ it.
 collection separately. The [Peer-to-peer security model](/docs/protocol/security/)
 explains who holds the keys and which edits a device accepts.
 
-The license server never receives vault data. See [License keys](/docs/license-keys/).
-
 ## Vault key in memory
 
 By default, the key that opens the database exists only in memory. Unloading

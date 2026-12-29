@@ -9,11 +9,8 @@ import com.artemchep.keyguard.common.io.measure
 import com.artemchep.keyguard.common.model.AccountId
 import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
 import com.artemchep.keyguard.common.service.logging.LogRepository
-import com.artemchep.keyguard.common.usecase.GetAccounts
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.MarkBackupAsDirty
 import com.artemchep.keyguard.common.usecase.SyncById
-import com.artemchep.keyguard.common.usecase.premium
 import com.artemchep.keyguard.core.store.bitwarden.BitwardenToken
 import com.artemchep.keyguard.feature.auth.companion.CompanionBitwardenPayload
 import kotlin.time.Instant
@@ -21,8 +18,6 @@ import kotlin.uuid.Uuid
 import kotlinx.coroutines.Dispatchers
 
 class ImportCompanionBitwardenAccountImpl(
-    private val getPurchased: GetPurchased,
-    private val getAccounts: GetAccounts,
     private val syncById: SyncById,
     private val logRepository: LogRepository,
     private val db: VaultDatabaseManager,
@@ -67,12 +62,6 @@ class ImportCompanionBitwardenAccountImpl(
 
         AccountId(token.id)
     }
-        .premium(
-            getPurchased = getPurchased,
-            predicate = AddAccountUtils.getPremiumAddAccountPredicateIo(
-                getAccounts = getAccounts,
-            ),
-        )
         .flatTap { accountId ->
             syncById(accountId)
                 .map { Unit }

@@ -25,7 +25,6 @@ import com.artemchep.keyguard.common.service.logging.LogLevel
 import com.artemchep.keyguard.common.service.logging.LogRepository
 import com.artemchep.keyguard.common.service.wordlist.repo.impl.GeneratorWordlistRepositoryImpl
 import com.artemchep.keyguard.common.usecase.GetBreaches
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCipherSnapshots
 import com.artemchep.keyguard.common.usecase.GetPasswordStrength
 import com.artemchep.keyguard.common.usecase.GetWriteAccess
@@ -206,9 +205,6 @@ internal class WatchtowerFileBackedFixture(
             ModifyCipherById(
                 ModifyDatabase(
                     db = manager,
-                    getCanWrite = object : GetCanWrite {
-                        override fun invoke() = flowOf(true)
-                    },
                     getWriteAccess = object : GetWriteAccess {
                         override fun invoke() = flowOf(true)
                     },

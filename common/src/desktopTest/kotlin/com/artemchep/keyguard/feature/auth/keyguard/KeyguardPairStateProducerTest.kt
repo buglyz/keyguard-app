@@ -3,7 +3,6 @@ package com.artemchep.keyguard.feature.auth.keyguard
 import com.artemchep.keyguard.common.model.P2pGroupId
 import com.artemchep.keyguard.common.model.Loadable
 import com.artemchep.keyguard.common.model.getOrNull
-import com.artemchep.keyguard.common.usecase.GetCanAddAccount
 import com.artemchep.keyguard.core.store.bitwarden.P2pNetwork
 import com.artemchep.keyguard.feature.auth.keyguard.pairing.PairingMode
 import com.artemchep.keyguard.feature.auth.keyguard.pairing.PairingStep
@@ -57,25 +56,12 @@ class KeyguardPairStateProducerTest {
         runCurrent()
 
         val state = states.ok()
-        assertFalse(state.premiumRequired)
         assertEquals(TEST_TRANSLATED, state.pairingAsText)
         assertTrue(Res.string.app_link_pairing_as in harness.screen.translated)
         val pairing = harness.launcher.last
         assertEquals(listOf("showCode"), pairing.calls)
         assertEquals(DEVICE_LABEL, pairing.label)
         assertEquals(PairingStep.Starting, state.step)
-    }
-
-    @Test
-    fun `without premium the pairing does not start`() = runTest {
-        val harness = PairHarness(this, canAddAccount = false)
-        val states = harness.states()
-        runCurrent()
-
-        val state = states.ok()
-        assertTrue(state.premiumRequired)
-        assertNull(state.step)
-        assertTrue(harness.launcher.pairings.isEmpty())
     }
 
     @Test
@@ -438,17 +424,12 @@ private class PairHarness(
         ),
     )
 
-    private val getCanAddAccount = object : GetCanAddAccount {
-        override fun invoke() = MutableStateFlow(canAddAccount)
-    }
-
     fun states(): StateFlow<Loadable<KeyguardPairState>?> = screen.create()
         .keyguardPairStateProducer(
             mode = mode,
             pairingLauncher = launcher,
             password = { "password" },
             getIdentity = { identity },
-            getCanPair = getCanAddAccount,
         )
         .stateIn(screen.scope, SharingStarted.Eagerly, null)
 }

@@ -72,7 +72,6 @@ import com.artemchep.keyguard.common.service.tld.TldService
 import com.artemchep.keyguard.common.usecase.AddGeneratorHistory
 import com.artemchep.keyguard.common.usecase.CopyText
 import com.artemchep.keyguard.common.usecase.DateFormatter
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetEmailRelays
 import com.artemchep.keyguard.common.usecase.GetPassword
 import com.artemchep.keyguard.common.usecase.GetPasswordStrength
@@ -289,7 +288,6 @@ fun produceGeneratorState(
         gpgPrivateKeyExport = get(),
         numberFormatter = get(),
         dateFormatter = get(),
-        getCanWrite = get(),
         tldService = get(),
         clipboardService = get(),
         emailRelays = get<EmailRelayRegistry>().values,
@@ -335,7 +333,6 @@ fun produceGeneratorState(
     gpgPrivateKeyExport: GpgKeyPrivateExport,
     numberFormatter: NumberFormatter,
     dateFormatter: DateFormatter,
-    getCanWrite: GetCanWrite,
     tldService: TldService,
     clipboardService: ClipboardService,
     emailRelays: List<EmailRelay>,
@@ -346,7 +343,6 @@ fun produceGeneratorState(
         args,
         getPassword,
         getPasswordStrength,
-        getCanWrite,
         clipboardService,
         dateFormatter,
     ),
@@ -371,7 +367,6 @@ fun produceGeneratorState(
         gpgPrivateKeyExport = gpgPrivateKeyExport,
         numberFormatter = numberFormatter,
         dateFormatter = dateFormatter,
-        getCanWrite = getCanWrite,
         tldService = tldService,
         clipboardService = clipboardService,
         emailRelays = emailRelays,
@@ -399,7 +394,6 @@ suspend fun RememberStateFlowScope.generatorStateProducer(
     gpgPrivateKeyExport: GpgKeyPrivateExport,
     numberFormatter: NumberFormatter,
     dateFormatter: DateFormatter,
-    getCanWrite: GetCanWrite,
     tldService: TldService,
     clipboardService: ClipboardService,
     emailRelays: List<EmailRelay>,
@@ -2250,14 +2244,13 @@ suspend fun RememberStateFlowScope.generatorStateProducer(
         .launchIn(screenScope)
 
     val passwordFlow = combine(
-        getCanWrite(),
         (getProfiles?.invoke()?.map { it.isNotEmpty() } ?: flowOf(false)),
         passwordTextFlow
             .mapNotNull { event ->
                 event.data
                     .getOrNull()
             },
-    ) { canWrite, hasAccounts, (passwordResult, type) ->
+    ) { hasAccounts, (passwordResult, type) ->
         passwordResult.fold(
             ifLeft = { e ->
                 GeneratorState.Value(
@@ -2288,7 +2281,7 @@ suspend fun RememberStateFlowScope.generatorStateProducer(
                                 type = CopyText.Type.PASSWORD,
                             )
                             section {
-                                if (canWrite && hasAccounts && type.username) {
+                                if (hasAccounts && type.username) {
                                     this += FlatItemAction(
                                         id = "generator.value.createItemWithUsername",
                                         leading = icon(Icons.Outlined.Add),
@@ -2296,7 +2289,7 @@ suspend fun RememberStateFlowScope.generatorStateProducer(
                                         onClick = ::createLoginWithUsername.partially1(password),
                                     )
                                 }
-                                if (canWrite && hasAccounts && type.password) {
+                                if (hasAccounts && type.password) {
                                     this += FlatItemAction(
                                         id = "generator.value.createItemWithPassword",
                                         leading = icon(Icons.Outlined.Add),
@@ -2343,7 +2336,7 @@ suspend fun RememberStateFlowScope.generatorStateProducer(
                                 copyItemFactory = copyItemFactory,
                             )
                             section {
-                                if (canWrite && hasAccounts && type.sshKey) {
+                                if (hasAccounts && type.sshKey) {
                                     this += FlatItemAction(
                                         id = "generator.value.createItemWithSshKey",
                                         leading = icon(Icons.Outlined.Add),
@@ -2377,7 +2370,7 @@ suspend fun RememberStateFlowScope.generatorStateProducer(
                                 copyItemFactory = copyItemFactory,
                             )
                             section {
-                                if (canWrite && hasAccounts && type.gpgKey) {
+                                if (hasAccounts && type.gpgKey) {
                                     this += FlatItemAction(
                                         id = "generator.value.createItemWithGpgKey",
                                         leading = icon(Icons.Outlined.Add),

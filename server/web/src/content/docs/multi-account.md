@@ -5,8 +5,7 @@ section: accounts
 type: concept
 order: 80
 platforms: all
-premium: true
-related: [peer-to-peer/vaults, bitwarden/self-hosted, keepass, sync-and-conflicts, premium]
+related: [peer-to-peer/vaults, bitwarden/self-hosted, keepass, sync-and-conflicts]
 ---
 
 Keyguard shows items from [private and shared vaults](/docs/peer-to-peer/vaults/),

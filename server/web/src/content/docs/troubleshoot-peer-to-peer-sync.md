@@ -25,9 +25,6 @@ a separate code to sync app settings.
 | The vault owner ([Invite a person](/docs/peer-to-peer/shared-collections/#invite-a-person)) | **Accept an invitation** | 1 hour |
 | A member who selects **Help someone recover** ([Recover a shared vault](/docs/peer-to-peer/recover-from-a-lost-device/#recover-a-shared-vault)) | **Use a recovery code** | 3 minutes |
 
-- If Keyguard asks for [Premium](/docs/premium/#features), check the account
-  limit on the joining device. For a device addition or invitation through
-  Keyguard's relay, also check the purchase on both devices.
 - If the code expires or password confirmation times out, select **New code**
   on the device that showed it.
 - If the six digits differ, select **No**. Check who showed the code

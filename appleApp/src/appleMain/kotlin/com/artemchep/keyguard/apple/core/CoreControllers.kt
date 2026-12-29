@@ -6,7 +6,6 @@ import com.artemchep.keyguard.apple.auth.AuthController
 import com.artemchep.keyguard.apple.auth.AuthPromptHost
 import com.artemchep.keyguard.apple.auth.MessagesController
 import com.artemchep.keyguard.apple.authrequest.AuthRequestsController
-import com.artemchep.keyguard.apple.billing.SubscriptionsController
 import com.artemchep.keyguard.apple.cli.CliAgentController
 import com.artemchep.keyguard.apple.dialog.DialogController
 import com.artemchep.keyguard.apple.directory.ServiceDirectoryController
@@ -253,16 +252,12 @@ internal class CoreControllers(runtime: KeyguardRuntime, initialScenePhase: Keyg
         )
     }
 
-    val subscriptionsController by lazy { SubscriptionsController(context) }
-
     val changePasswordController by lazy { ChangePasswordController(context) }
 
     val changeKdfController by lazy { ChangeKdfController(context) }
 
     val debugSettingsController by lazy {
         DebugSettingsController(
-            getDebugPremium = context.koin.get(),
-            putDebugPremium = context.koin.get(),
             scope = context.scope,
         )
     }

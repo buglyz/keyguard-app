@@ -15,8 +15,6 @@ import com.artemchep.keyguard.common.service.http.configureKeyguardHttpClient
 import com.artemchep.keyguard.common.service.http.proxy.KeyguardNetworkProxyJvm
 import com.artemchep.keyguard.common.service.http.proxy.NetworkProxyState
 import com.artemchep.keyguard.common.service.keyvalue.KeyValueStoreFactory
-import com.artemchep.keyguard.common.service.licensekey.EcdsaP256LicenseSignatureVerifier
-import com.artemchep.keyguard.common.service.licensekey.LicenseSignatureVerifier
 import com.artemchep.keyguard.common.service.logging.LogRepository
 import com.artemchep.keyguard.common.service.session.NetworkProxySessionAccess
 import com.artemchep.keyguard.common.service.sshagent.SshAgentApprovalWindowMemory
@@ -102,9 +100,6 @@ class GlobalModuleJvm {
                 scope = get<CoroutineScope>(qualifier = named<ApplicationCoroutineScope>()),
                 getGpgAgentApprovalCachePolicy = get<GetGpgAgentApprovalCachePolicy>(),
             )
-        }
-        single<LicenseSignatureVerifier> {
-            EcdsaP256LicenseSignatureVerifier()
         }
         single<Base64Service> {
             Base64ServiceJvm()

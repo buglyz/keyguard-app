@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import com.artemchep.keyguard.common.model.Loadable
 import com.artemchep.keyguard.common.usecase.ConfirmAccessByPasswordUseCase
 import com.artemchep.keyguard.common.usecase.GetAppLinkThisDevice
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.feature.auth.keyguard.KeyguardPairState
 import com.artemchep.keyguard.feature.auth.keyguard.KeyguardPairingIdentity
 import com.artemchep.keyguard.feature.auth.keyguard.keyguardAuthorityPasswordPrompt
@@ -25,7 +24,6 @@ fun produceAppLinkPairScreenState(
 ): Loadable<KeyguardPairState> = with(currentKoinScope()) {
     val coordinator = get<KeyguardEnrollmentCoordinator>()
     val getAppLinkThisDevice = get<GetAppLinkThisDevice>()
-    val getPurchased = get<GetPurchased>()
     val confirmationRouteFactory = get<ConfirmationRouteFactory>()
     val confirmAccessByPassword = get<ConfirmAccessByPasswordUseCase>()
     produceScreenState(
@@ -35,7 +33,6 @@ fun produceAppLinkPairScreenState(
             mode,
             coordinator,
             getAppLinkThisDevice,
-            getPurchased,
             confirmationRouteFactory,
             confirmAccessByPassword,
         ),
@@ -44,7 +41,6 @@ fun produceAppLinkPairScreenState(
             mode = mode,
             coordinator = coordinator,
             getAppLinkThisDevice = getAppLinkThisDevice,
-            getPurchased = getPurchased,
             confirmationRouteFactory = confirmationRouteFactory,
             confirmAccessByPassword = confirmAccessByPassword,
         )
@@ -55,19 +51,16 @@ fun produceAppLinkPairScreenState(
  * Pairs this app with the app on another device, as this device of the linked devices
  * screen: a linked app admits the other one, see
  * [KeyguardEnrollmentCoordinator.pairApp]. This device shows or scans a code, as the
- * [mode] says. Linking needs a purchase or a self-hosted relay, and each pairing the master password.
+ * [mode] says. Each pairing asks for the master password.
  */
-// The dependencies of the screen.
 @Suppress("LongParameterList")
 fun RememberStateFlowScope.appLinkPairStateProducer(
     mode: PairingMode,
     coordinator: KeyguardEnrollmentCoordinator,
     getAppLinkThisDevice: GetAppLinkThisDevice,
-    getPurchased: GetPurchased,
     confirmationRouteFactory: ConfirmationRouteFactory,
     confirmAccessByPassword: ConfirmAccessByPasswordUseCase,
 ): Flow<Loadable<KeyguardPairState>> {
-    // Both who this device pairs as and whether it may pair read this device.
     val thisDeviceFlow = getAppLinkThisDevice()
         .shareInScreenScope()
     return keyguardPairStateProducer(
@@ -82,9 +75,6 @@ fun RememberStateFlowScope.appLinkPairStateProducer(
                         network = device.network,
                     )
                 }
-        },
-        getCanPair = {
-            appLinkCanLinkFlow(getPurchased, thisDeviceFlow)
         },
     )
 }

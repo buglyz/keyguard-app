@@ -9,7 +9,6 @@ import com.artemchep.keyguard.common.model.GetPasswordResult
 import com.artemchep.keyguard.common.model.MatchDetection
 import com.artemchep.keyguard.common.model.getOrNull
 import com.artemchep.keyguard.common.service.backup.FixedDateFormatter
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetGeneratorHistory
 import com.artemchep.keyguard.common.usecase.GetUrlBlocks
@@ -245,9 +244,6 @@ private class SelectableLists(private val testScope: TestScope) {
 
     suspend fun passwordHistory(size: Int) = scope("vault_password_history")
         .vaultViewPasswordHistoryScreenStateProducer(
-            getCanWrite = object : GetCanWrite {
-                override fun invoke() = flowOf(true)
-            },
             getAccounts = unusedService(),
             getCiphers = object : GetCiphers {
                 override fun invoke() = flowOf(listOf(cipher(size)))

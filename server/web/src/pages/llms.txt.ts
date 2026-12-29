@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
     `> ${SITE.description}`,
     '',
     'These documentation pages describe setup, feature availability, limitations, and troubleshooting.',
-    'Each Markdown page includes its canonical website URL, supported platforms, Premium requirement, and release stage when applicable.',
+    'Each Markdown page includes its canonical website URL, supported platforms, and release stage when applicable.',
     '',
     ...sections.map((section) => `${section}\n`),
   ].join('\n');

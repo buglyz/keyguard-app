@@ -19,8 +19,6 @@ import com.artemchep.keyguard.android.credentialexchange.CredentialExchangeImpor
 import com.artemchep.keyguard.android.downloader.journal.DownloadRepositoryImpl
 import com.artemchep.keyguard.android.downloader.journal.database.DownloadDatabaseManager
 import com.artemchep.keyguard.android.notiifcation.NotificationRepositoryAndroid
-import com.artemchep.keyguard.billing.googlePlayPurchased
-import com.artemchep.keyguard.billing.hasGooglePlayServices
 import com.artemchep.keyguard.common.PlatformTemporaryArtifactRootRegistry
 import com.artemchep.keyguard.common.TemporaryArtifactRoot
 import com.artemchep.keyguard.common.io.ioUnit
@@ -63,7 +61,6 @@ import com.artemchep.keyguard.common.service.keychain.KeychainRepository
 import com.artemchep.keyguard.common.service.keychain.impl.KeychainRepositoryNoOp
 import com.artemchep.keyguard.common.service.keyvalue.KeyValueStore
 import com.artemchep.keyguard.common.service.keyvalue.KeyValueStoreFactory
-import com.artemchep.keyguard.common.service.licensekey.LicenseClaimSource
 import com.artemchep.keyguard.common.service.logging.PlatformLogSinkRegistry
 import com.artemchep.keyguard.common.service.notification.NotificationRepository
 import com.artemchep.keyguard.common.service.permission.PermissionService
@@ -71,15 +68,12 @@ import com.artemchep.keyguard.common.service.power.PowerService
 import com.artemchep.keyguard.common.service.review.ReviewService
 import com.artemchep.keyguard.common.service.sshagent.SshAgentStatusService
 import com.artemchep.keyguard.common.service.sshagent.impl.SshAgentStatusServiceStatelessProxy
-import com.artemchep.keyguard.common.service.subscription.SubscriptionService
 import com.artemchep.keyguard.common.service.text.TextService
 import com.artemchep.keyguard.common.usecase.BiometricStatusUseCase
 import com.artemchep.keyguard.common.usecase.CleanUpAttachment
 import com.artemchep.keyguard.common.usecase.ClearData
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.common.usecase.YubiKeyUnlockAvailability
 import com.artemchep.keyguard.common.usecase.impl.CleanUpAttachmentImpl
-import com.artemchep.keyguard.common.usecase.impl.GetPurchasedImpl
 import com.artemchep.keyguard.common.worker.WorkerRegistry
 import com.artemchep.keyguard.copy.AndroidLinkInfoExtractorRegistry
 import com.artemchep.keyguard.copy.AutofillServiceAndroid
@@ -99,7 +93,6 @@ import com.artemchep.keyguard.copy.ReviewServiceAndroid
 import com.artemchep.keyguard.copy.SharedPreferencesStoreFactory
 import com.artemchep.keyguard.copy.SharedPreferencesStoreFactoryV1
 import com.artemchep.keyguard.copy.SharedPreferencesStoreFactoryV2
-import com.artemchep.keyguard.copy.SubscriptionServiceAndroid
 import com.artemchep.keyguard.copy.TextServiceAndroid
 import com.artemchep.keyguard.core.session.usecase.BiometricKeyRepositoryAndroid
 import com.artemchep.keyguard.core.session.usecase.BiometricStatusUseCaseImpl
@@ -247,19 +240,6 @@ class PlatformApplicationModule {
         single<OfflineAttachmentDirProvider> {
             OfflineAttachmentDirProviderAndroid(
                 context = get(),
-            )
-        }
-        single<GetPurchased> {
-            GetPurchasedImpl(
-                config = get(),
-                storePurchased = get<SubscriptionService>().googlePlayPurchased(
-                    hasGooglePlayServices = get<Context>().hasGooglePlayServices(),
-                ),
-                getLicensePremium = get(),
-                getDebugPremium = get(),
-                getCachePremium = get(),
-                putCachePremium = get(),
-                windowCoroutineScope = get(),
             )
         }
 
@@ -431,19 +411,6 @@ class PlatformApplicationModule {
         factory<AutofillUrlBlockCheck>()
         single<AutofillIndexRepository>()
         single<AutofillIndex>()
-        single<SubscriptionServiceAndroid> {
-            SubscriptionServiceAndroid(
-                context = get(),
-                billingManager = get(),
-                cryptoGenerator = get(),
-            )
-        }
-        factory<SubscriptionService> {
-            get<SubscriptionServiceAndroid>()
-        }
-        factory<LicenseClaimSource> {
-            get<SubscriptionServiceAndroid>()
-        }
         single<ClearData> {
             ClearDataAndroid(get())
         }

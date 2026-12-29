@@ -1,20 +1,16 @@
 package com.artemchep.keyguard.provider.nativeaccount.pairing
 
 import app.cash.sqldelight.TransactionCallbacks
-import com.artemchep.keyguard.common.exception.PremiumException
 import com.artemchep.keyguard.common.exception.Readable
 import com.artemchep.keyguard.common.io.bind
 import com.artemchep.keyguard.common.io.runCatchingNonFatal
 import com.artemchep.keyguard.common.io.runCatchingUnlessCancelled
 import com.artemchep.keyguard.common.model.DAppLinkThisDevice
-import com.artemchep.keyguard.common.model.isActive
 import com.artemchep.keyguard.common.service.crypto.CipherEncryptor
 import com.artemchep.keyguard.common.service.crypto.CryptoGenerator
 import com.artemchep.keyguard.common.service.database.vault.VaultDatabaseManager
 import com.artemchep.keyguard.common.service.staging.StagingSpoolFactory
-import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppLinkThisDevice
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.core.store.bitwarden.NativeAccountToken
 import com.artemchep.keyguard.core.store.bitwarden.P2pNetwork
 import com.artemchep.keyguard.crypto.PrivateTemporaryDirProvider
@@ -30,9 +26,7 @@ import com.artemchep.keyguard.feature.nativeaccount.pair.Handshakes
 import com.artemchep.keyguard.feature.nativeaccount.pair.PairingFailure
 import com.artemchep.keyguard.feature.nativeaccount.pair.PairingPurpose
 import com.artemchep.keyguard.feature.p2psync.enroll.EnrollmentTimings
-import com.artemchep.keyguard.provider.bitwarden.usecase.internal.AddAccountUtils
 import com.artemchep.keyguard.provider.keyguard.KeyguardPasswordPrompt
-import com.artemchep.keyguard.provider.keyguard.canPairThroughRelay
 import com.artemchep.keyguard.provider.keyguard.enroll.EnrollmentStep
 import com.artemchep.keyguard.provider.keyguard.enroll.KeyguardPairingError
 import com.artemchep.keyguard.provider.keyguard.transport.KeyguardTransportFactory
@@ -201,9 +195,6 @@ class NativeAccountPairings(
     timings: NativePairingTimings = NativePairingTimings(),
     /** Tells a pairing, in the transaction that takes a removal, which devices the account keeps. */
     sessions: NativeSessions,
-    /** Checks hosted pairing on both devices and, with [getAccounts], the account limit on the joining device. */
-    getPurchased: GetPurchased,
-    getAccounts: GetAccounts,
     /** This device's name and relay settings, including its local access token. */
     getAppLinkThisDevice: GetAppLinkThisDevice,
     temporaryDir: PrivateTemporaryDirProvider = PrivateTemporaryDirProvider.Default,
@@ -223,8 +214,6 @@ class NativeAccountPairings(
         cleanup = cleanup,
         timings = timings,
         sessions = sessions,
-        getPurchased = getPurchased,
-        getAccounts = getAccounts,
         getAppLinkThisDevice = getAppLinkThisDevice,
         staging = DefaultStagingSpoolFactory(directoryProvider = temporaryDir),
     )
@@ -303,8 +292,6 @@ internal class NativePairingParts(
     val cleanup: NativeAccountCleanup,
     val timings: NativePairingTimings,
     val sessions: NativeSessions,
-    private val getPurchased: GetPurchased,
-    private val getAccounts: GetAccounts,
     private val getAppLinkThisDevice: GetAppLinkThisDevice,
     val staging: StagingSpoolFactory = DefaultStagingSpoolFactory(),
 ) {
@@ -342,26 +329,11 @@ internal class NativePairingParts(
         transaction: TransactionCallbacks,
     ): NativeAccountStore = NativeAccountStore(database, token, primitives, shared = snapshotsIn(transaction))
 
-    /** Joining checks the account limit once, even for recovery. Only hosted pairing needs a purchase. */
     suspend fun pairingRefusal(
         purpose: PairingPurpose,
         relayUrl: String?,
         checkAccountLimit: Boolean = false,
-    ): EnrollmentStep.Failed? {
-        val recovery = purpose == PairingPurpose.Recover
-        if (recovery && !checkAccountLimit) return null
-        val premium = getPurchased().first()
-        return when {
-            checkAccountLimit && !premium.isActive &&
-                AddAccountUtils.getPremiumAddAccountPredicateIo(getAccounts).bind() ->
-                EnrollmentStep.Failed(KeyguardPairingError.FAILED, PremiumException())
-
-            !recovery && !canPairThroughRelay(premium, relayUrl) ->
-                failedStep(KeyguardPairingError.RELAY_PREMIUM_REQUIRED)
-
-            else -> null
-        }
-    }
+    ): EnrollmentStep.Failed? = null
 
     /**
      * Opens a connection of the pairing's own, joins the room of the code with the secret

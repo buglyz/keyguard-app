@@ -1,6 +1,5 @@
 package com.artemchep.keyguard.provider.bitwarden.usecase
 
-import com.artemchep.keyguard.common.exception.PremiumException
 import com.artemchep.keyguard.common.model.DSecret
 import com.artemchep.keyguard.common.model.create.CipherVersion
 import com.artemchep.keyguard.common.model.create.CreateRequest
@@ -403,17 +402,6 @@ class AddCipherStagedAttachmentTest {
             val attachment = fixture.rows().single().data_.attachments.single()
             assertEquals(staged.file, (attachment as BitwardenCipher.Attachment.Local).pendingUpload)
             fixture.assertSavedFiles(setOf(staged.file.path), cipherCount = 1)
-        }
-    }
-
-    @Test
-    fun `a staged file is deleted when the vault refuses the write`() = runTest {
-        AddCipherFixture(canWrite = false).use { fixture ->
-            val staged = fixture.staged("attachment-1")
-
-            assertFailsWith<PremiumException> { fixture.create(request(staged)) }
-
-            fixture.assertDiscarded(setOf(staged.file.path))
         }
     }
 

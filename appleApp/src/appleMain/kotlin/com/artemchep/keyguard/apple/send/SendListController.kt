@@ -64,7 +64,6 @@ internal class SendListController(
                         mode = AppMode.Main,
                         clearVaultSession = get(),
                         getAccounts = get(),
-                        getCanWrite = get(),
                         getSends = get(),
                         getProfiles = get(),
                         getAppIcons = get(),

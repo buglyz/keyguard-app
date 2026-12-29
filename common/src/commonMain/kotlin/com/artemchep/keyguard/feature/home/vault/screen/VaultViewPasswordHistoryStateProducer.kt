@@ -13,7 +13,6 @@ import com.artemchep.keyguard.common.usecase.CipherRemovePasswordHistoryById
 import com.artemchep.keyguard.common.usecase.CopyText
 import com.artemchep.keyguard.common.usecase.DateFormatter
 import com.artemchep.keyguard.common.usecase.GetAccounts
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.feature.confirmation.ConfirmationRouteFactory
 import com.artemchep.keyguard.feature.confirmation.createConfirmationDialogIntent
@@ -52,7 +51,6 @@ fun vaultViewPasswordHistoryScreenState(
     itemId: String,
 ) = with(currentKoinScope()) {
     vaultViewPasswordHistoryScreenState(
-        getCanWrite = get(),
         getAccounts = get(),
         getCiphers = get(),
         cipherRemovePasswordHistory = get(),
@@ -66,7 +64,6 @@ fun vaultViewPasswordHistoryScreenState(
 
 @Composable
 fun vaultViewPasswordHistoryScreenState(
-    getCanWrite: GetCanWrite,
     getAccounts: GetAccounts,
     getCiphers: GetCiphers,
     cipherRemovePasswordHistory: CipherRemovePasswordHistory,
@@ -89,7 +86,6 @@ fun vaultViewPasswordHistoryScreenState(
     ),
 ) {
     vaultViewPasswordHistoryScreenStateProducer(
-        getCanWrite = getCanWrite,
         getAccounts = getAccounts,
         getCiphers = getCiphers,
         cipherRemovePasswordHistory = cipherRemovePasswordHistory,
@@ -102,7 +98,6 @@ fun vaultViewPasswordHistoryScreenState(
 }
 
 suspend fun RememberStateFlowScope.vaultViewPasswordHistoryScreenStateProducer(
-    getCanWrite: GetCanWrite,
     getAccounts: GetAccounts,
     getCiphers: GetCiphers,
     cipherRemovePasswordHistory: CipherRemovePasswordHistory,
@@ -207,7 +202,6 @@ suspend fun RememberStateFlowScope.vaultViewPasswordHistoryScreenStateProducer(
             },
         )
     }
-        .combine(getCanWrite()) { selection, _ -> selection }
 
     val itemsFlow = itemsRawFlow
         .map { passwordHistory ->

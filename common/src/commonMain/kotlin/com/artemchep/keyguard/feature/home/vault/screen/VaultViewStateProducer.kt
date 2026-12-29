@@ -177,7 +177,6 @@ import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.feature.auth.nativeaccount.review.NativeReviewRoute
 import com.artemchep.keyguard.feature.home.settings.accounts.model.AccountType
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCheckPinPasswords
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
@@ -391,7 +390,6 @@ fun vaultViewScreenState(
 ) = with(currentKoinScope()) {
     vaultViewScreenState(
         getAccounts = get(),
-        getCanWrite = get(),
         getCiphers = get(),
         getCollections = get(),
         getOrganizations = get(),
@@ -499,7 +497,6 @@ fun vaultViewScreenState(
     contentColor: Color,
     disabledContentColor: Color,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getCiphers: GetCiphers,
     getCollections: GetCollections,
     getOrganizations: GetOrganizations,
@@ -614,7 +611,6 @@ fun vaultViewScreenState(
         contentColor = contentColor,
         disabledContentColor = disabledContentColor,
         getAccounts = getAccounts,
-        getCanWrite = getCanWrite,
         getCiphers = getCiphers,
         getCollections = getCollections,
         getOrganizations = getOrganizations,
@@ -708,7 +704,6 @@ suspend fun RememberStateFlowScope.vaultViewScreenStateProducer(
     contentColor: Color,
     disabledContentColor: Color,
     getAccounts: GetAccounts,
-    getCanWrite: GetCanWrite,
     getCiphers: GetCiphers,
     getCollections: GetCollections,
     getOrganizations: GetOrganizations,
@@ -911,8 +906,7 @@ suspend fun RememberStateFlowScope.vaultViewScreenStateProducer(
         secretFlow,
         collectionsFlow,
         getUrlOverrides(),
-        getCanWrite(),
-    ) { cipher, collections, urlOverrides, hasWriteAccess ->
+    ) { cipher, collections, urlOverrides ->
         cipher
             ?: return@combine null
         val now = Clock.System.now()
@@ -921,8 +915,8 @@ suspend fun RememberStateFlowScope.vaultViewScreenStateProducer(
         val belongsToReadOnlyCollection by lazy {
             collections.any { it.readOnly }
         }
-        val canEdit = hasWriteAccess && cipher.canEdit() && !belongsToReadOnlyCollection
-        val canDelete = hasWriteAccess && cipher.canDelete() && !belongsToReadOnlyCollection
+        val canEdit = cipher.canEdit() && !belongsToReadOnlyCollection
+        val canDelete = cipher.canDelete() && !belongsToReadOnlyCollection
 
         val hasCanNotSeePassword =
             collections.all { it.hidePasswords } && collections.isNotEmpty()
@@ -1382,7 +1376,6 @@ suspend fun RememberStateFlowScope.vaultViewScreenStateProducer(
         getConcealFields(),
         getAppIcons(),
         getWebsiteIcons(),
-        getCanWrite(),
         getMarkdown(),
         environmentMountsFlow,
         environmentCollectionsFlow,
@@ -1399,12 +1392,11 @@ suspend fun RememberStateFlowScope.vaultViewScreenStateProducer(
         val concealFields = array[6] as Boolean
         val appIcons = array[7] as Boolean
         val websiteIcons = array[8] as Boolean
-        val canAddSecret = array[9] as Boolean
-        val markdown = array[10] as Boolean
-        val mountsSection = array[11] as EnvironmentMountsSection
-        val allCollections = array[12] as List<DCollection>
-        val gpgKeyserverState = array[13] as DGpgKeyserverState?
-        val checkPinPasswords = array[14] as Boolean
+        val markdown = array[9] as Boolean
+        val mountsSection = array[10] as EnvironmentMountsSection
+        val allCollections = array[11] as List<DCollection>
+        val gpgKeyserverState = array[12] as DGpgKeyserverState?
+        val checkPinPasswords = array[13] as Boolean
 
         val content = when {
             accountOrNull == null || secretOrNull == null -> VaultViewState.Content.NotFound
@@ -1418,8 +1410,8 @@ suspend fun RememberStateFlowScope.vaultViewScreenStateProducer(
                 val hasCanNotWriteCiphers = collections.any { it.readOnly }
                 val hasCanNotSeePassword =
                     collections.all { it.hidePasswords } && collections.isNotEmpty()
-                val canEdit = canAddSecret && secretOrNull.canEdit() && !hasCanNotWriteCiphers
-                val canDelete = canAddSecret && secretOrNull.canDelete() && !hasCanNotWriteCiphers
+                val canEdit = secretOrNull.canEdit() && !hasCanNotWriteCiphers
+                val canDelete = secretOrNull.canDelete() && !hasCanNotWriteCiphers
 
                 val cipherUris = secretSauceOrNull
                     .cipherUrisIo.attempt().bind().getOrNull().orEmpty()
@@ -1609,11 +1601,11 @@ suspend fun RememberStateFlowScope.vaultViewScreenStateProducer(
                         cipherSendAction(
                             confirmationRouteFactory = confirmationRouteFactory,
                             ciphers = listOf(secretOrNull),
-                        ).takeIf { canAddSecret }?.verify(verify),
+                        ).verify(verify),
                         cipherCopyToAction(
                             copyCipherById = copyCipherById,
                             ciphers = listOf(secretOrNull),
-                        ).takeIf { canAddSecret },
+                        ),
                         cipherMoveToFolderAction(
                             moveCipherToFolderById = moveCipherToFolderById,
                             accountId = AccountId(accountId),

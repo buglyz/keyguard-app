@@ -20,13 +20,11 @@ import com.artemchep.keyguard.common.service.history.HistoryRetentionWorker
 import com.artemchep.keyguard.common.service.gpgkeyserver.GpgKeyserverRefreshWorker
 import com.artemchep.keyguard.common.service.icon.AccountIconServers
 import com.artemchep.keyguard.common.service.keyvalue.VaultSettingsKeyValueStore
-import com.artemchep.keyguard.common.service.licensekey.impl.LicenseSyncer
 import com.artemchep.keyguard.common.service.pendinghistory.PendingUsageHistoryFlushRunner
 import com.artemchep.keyguard.common.service.sshagent.SshAgentPublicKeySyncer
 import com.artemchep.keyguard.common.service.sshagent.bookmarks.SshBookmarksSource
 import com.artemchep.keyguard.common.service.urlblock.UrlBlockExposedSyncer
 import com.artemchep.keyguard.common.usecase.AddCipherUsedAutofillHistory
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetFolders
 import com.artemchep.keyguard.common.usecase.GetNetworkProxy
@@ -40,7 +38,6 @@ import com.artemchep.keyguard.common.usecase.AddUrlBlock
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAutofillCopyTotp
 import com.artemchep.keyguard.common.usecase.GetCiphers
-import com.artemchep.keyguard.common.usecase.GetLicensePremium
 import com.artemchep.keyguard.common.usecase.GetProfiles
 import com.artemchep.keyguard.common.usecase.GetTotpCode
 import com.artemchep.keyguard.provider.keyguard.applink.AppLinkWorker
@@ -62,7 +59,6 @@ class AppWorkerSessionDependencies(
     val gpgKeyserverRefreshWorker: GpgKeyserverRefreshWorker,
     val historyRetentionWorker: HistoryRetentionWorker,
     val editorDraftStore: EditorDraftStore,
-    val licenseSyncer: LicenseSyncer,
     val appLinkWorker: AppLinkWorker,
     val offlineAttachmentReconciler: OfflineAttachmentReconciler,
     val nativeLinkWorker: NativeLinkWorker,
@@ -92,10 +88,6 @@ class WatchtowerSessionWorkers(
         launchClient(scope)
         launchNotifications(scope)
     }
-}
-
-fun interface VaultLicenseSessionAccess {
-    operator fun invoke(session: MasterSession.Key): GetLicensePremium?
 }
 
 fun interface NetworkProxySessionAccess {
@@ -180,7 +172,6 @@ class BrowserExtensionSessionDependencies(
     /** Adds the blocked URI of "Never save on this site". */
     val addUrlBlock: AddUrlBlock,
     // Passkeys.
-    val getCanWrite: GetCanWrite,
     val getCollections: GetCollections,
     /** Names the folder of each item that `suggest` lists. */
     val getFolders: GetFolders,

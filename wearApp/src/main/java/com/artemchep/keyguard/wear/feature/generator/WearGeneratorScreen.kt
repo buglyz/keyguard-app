@@ -46,7 +46,6 @@ import com.artemchep.keyguard.common.usecase.KeyPairExport
 import com.artemchep.keyguard.common.usecase.KeyPrivateExport
 import com.artemchep.keyguard.common.usecase.KeyPublicExport
 import com.artemchep.keyguard.common.usecase.NumberFormatter
-import com.artemchep.keyguard.common.usecase.impl.GetCanWriteStub
 import com.artemchep.keyguard.feature.generator.GeneratorRoute
 import com.artemchep.keyguard.feature.generator.GeneratorState
 import com.artemchep.keyguard.feature.generator.colorizePasswordOrEmpty
@@ -402,7 +401,6 @@ private fun wearGeneratorScreenState(
         gpgPrivateKeyExport = get<GpgKeyPrivateExport>(),
         numberFormatter = get<NumberFormatter>(),
         dateFormatter = get<DateFormatter>(),
-        getCanWrite = GetCanWriteStub(),
         tldService = get<TldService>(),
         clipboardService = get<ClipboardService>(),
         emailRelays = emptyList<EmailRelay>(),

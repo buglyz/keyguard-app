@@ -7,7 +7,6 @@ import com.artemchep.keyguard.common.model.DProfile
 import com.artemchep.keyguard.common.model.DSecret
 import com.artemchep.keyguard.common.usecase.GetAccounts
 import com.artemchep.keyguard.common.usecase.GetAppIcons
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetConcealFields
@@ -41,7 +40,6 @@ class VaultSessionInputsTest {
         assertEquals(1, sources.profiles.collectionStarts)
         assertEquals(1, sources.organizations.collectionStarts)
         assertEquals(1, sources.accounts.collectionStarts)
-        assertEquals(1, sources.canWrite.collectionStarts)
         assertEquals(1, sources.concealFields.collectionStarts)
         assertEquals(1, sources.appIcons.collectionStarts)
         assertEquals(1, sources.websiteIcons.collectionStarts)
@@ -62,25 +60,6 @@ class VaultSessionInputsTest {
         runCurrent()
 
         assertEquals(listOf(true), inputs.concealFields.replayCache)
-
-        inputs.close()
-    }
-
-    @Test
-    fun `write capability remains unknown until repository permission emits`() = runTest {
-        val sources = Sources()
-        val inputs = createInputs(sources)
-        runCurrent()
-
-        assertEquals(WriteCapability.Unknown, inputs.canWrite.value)
-
-        sources.canWrite.emit(true)
-        runCurrent()
-        assertEquals(WriteCapability.Allowed, inputs.canWrite.value)
-
-        sources.canWrite.emit(false)
-        runCurrent()
-        assertEquals(WriteCapability.Denied, inputs.canWrite.value)
 
         inputs.close()
     }
@@ -173,9 +152,6 @@ class VaultSessionInputsTest {
         getAccounts = object : GetAccounts {
             override fun invoke(): Flow<List<DAccount>> = sources.accounts.invoke()
         },
-        getCanWrite = object : GetCanWrite {
-            override fun invoke(): Flow<Boolean> = sources.canWrite.invoke()
-        },
         getConcealFields = object : GetConcealFields {
             override fun invoke(): Flow<Boolean> = sources.concealFields.invoke()
         },
@@ -193,7 +169,6 @@ class VaultSessionInputsTest {
         val organizations = RecordingSource<List<DOrganization>>()
         val collections = RecordingSource<List<DCollection>>()
         val accounts = RecordingSource<List<DAccount>>()
-        val canWrite = RecordingSource<Boolean>()
         val concealFields = RecordingSource<Boolean>()
         val appIcons = RecordingSource<Boolean>()
         val websiteIcons = RecordingSource<Boolean>()

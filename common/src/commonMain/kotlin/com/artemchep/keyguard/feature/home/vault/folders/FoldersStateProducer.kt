@@ -18,7 +18,6 @@ import com.artemchep.keyguard.common.model.DSecret
 import com.artemchep.keyguard.common.model.Loadable
 import com.artemchep.keyguard.common.usecase.AddFolder
 import com.artemchep.keyguard.common.usecase.AddFolderRequest
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetFolders
 import com.artemchep.keyguard.common.usecase.GetProfiles
@@ -79,7 +78,6 @@ fun foldersScreenState(
         getFolders = get(),
         getCiphers = get(),
         getProfiles = get(),
-        getCanWrite = get(),
         addFolder = get(),
         resolveFolderHierarchyMode = get(),
         mergeFolderById = get(),
@@ -98,7 +96,6 @@ fun foldersScreenState(
     getFolders: GetFolders,
     getCiphers: GetCiphers,
     getProfiles: GetProfiles,
-    getCanWrite: GetCanWrite,
     addFolder: AddFolder,
     resolveFolderHierarchyMode: ResolveFolderHierarchyMode,
     mergeFolderById: MergeFolderById,
@@ -114,7 +111,6 @@ fun foldersScreenState(
         getFolders,
         getCiphers,
         getProfiles,
-        getCanWrite,
         addFolder,
         resolveFolderHierarchyMode,
         mergeFolderById,
@@ -129,7 +125,6 @@ fun foldersScreenState(
         getFolders = getFolders,
         getCiphers = getCiphers,
         getProfiles = getProfiles,
-        getCanWrite = getCanWrite,
         addFolder = addFolder,
         resolveFolderHierarchyMode = resolveFolderHierarchyMode,
         mergeFolderById = mergeFolderById,
@@ -147,7 +142,6 @@ suspend fun RememberStateFlowScope.foldersScreenStateProducer(
     getFolders: GetFolders,
     getCiphers: GetCiphers,
     getProfiles: GetProfiles,
-    getCanWrite: GetCanWrite,
     addFolder: AddFolder,
     resolveFolderHierarchyMode: ResolveFolderHierarchyMode,
     mergeFolderById: MergeFolderById,
@@ -486,8 +480,7 @@ suspend fun RememberStateFlowScope.foldersScreenStateProducer(
     val selectionFlow = combine(
         nodesWithCiphersFlow,
         selectedNodesWithCiphersFlow,
-        getCanWrite(),
-    ) { treeWithCiphers, selectedNodes, canWrite ->
+    ) { treeWithCiphers, selectedNodes ->
         if (selectedNodes.isEmpty()) {
             return@combine null
         }
@@ -503,8 +496,8 @@ suspend fun RememberStateFlowScope.foldersScreenStateProducer(
             .flatMap { it.node.descendantFolders }
             .any { !it.service.canDelete() }
 
-        val canEdit = canWrite && !hasCanNotEditFolders
-        val canDelete = canWrite && !hasCanNotDeleteFolders
+        val canEdit = !hasCanNotEditFolders
+        val canDelete = !hasCanNotDeleteFolders
 
         val actions = buildContextItems {
             section {
@@ -618,16 +611,15 @@ suspend fun RememberStateFlowScope.foldersScreenStateProducer(
     val contentFlow = combine(
         nodesWithCiphersFlow,
         selectedNodesWithCiphersFlow,
-        getCanWrite(),
-    ) { treeWithCiphers, selectedNodes, canWrite ->
+    ) { treeWithCiphers, selectedNodes ->
         val selecting = selectedNodes.isNotEmpty()
         val items = treeWithCiphers.items
             .map { nodeWithCiphers ->
                 val node = nodeWithCiphers.node
                 val selected = node.key in selectedNodes
 
-                val canEdit = canWrite && node.descendantFolders.all { it.service.canEdit() }
-                val canDelete = canWrite && node.descendantFolders.all { it.service.canDelete() }
+                val canEdit = node.descendantFolders.all { it.service.canEdit() }
+                val canDelete = node.descendantFolders.all { it.service.canDelete() }
 
                 val actions = buildContextItems {
                     section {

@@ -53,7 +53,6 @@ import com.artemchep.keyguard.common.usecase.GetAutofillRespectAutofillOff
 import com.artemchep.keyguard.common.usecase.GetAutofillSaveRequest
 import com.artemchep.keyguard.common.usecase.GetAutofillSaveUri
 import com.artemchep.keyguard.common.usecase.GetAutotypeSpeed
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCheckPasskeys
 import com.artemchep.keyguard.common.usecase.GetCheckPinPasswords
 import com.artemchep.keyguard.common.usecase.GetCheckPwnedServices
@@ -111,7 +110,6 @@ import com.artemchep.keyguard.common.usecase.GetPasskeys
 import com.artemchep.keyguard.common.usecase.GetPassphrase
 import com.artemchep.keyguard.common.usecase.GetPersistedNavItemsConfig
 import com.artemchep.keyguard.common.usecase.GetPinCode
-import com.artemchep.keyguard.common.usecase.GetProducts
 import com.artemchep.keyguard.common.usecase.GetScreenState
 import com.artemchep.keyguard.common.usecase.GetSshAgent
 import com.artemchep.keyguard.common.usecase.GetSshAgentApprovalCachePolicy
@@ -122,7 +120,6 @@ import com.artemchep.keyguard.common.usecase.GetSshAgentBookmarksConfig
 import com.artemchep.keyguard.common.usecase.GetSshAgentDisplayKeyNames
 import com.artemchep.keyguard.common.usecase.GetSshAgentFilter
 import com.artemchep.keyguard.common.usecase.GetSshAgentStatus
-import com.artemchep.keyguard.common.usecase.GetSubscriptions
 import com.artemchep.keyguard.common.usecase.GetTheme
 import com.artemchep.keyguard.common.usecase.GetThemeExpressive
 import com.artemchep.keyguard.common.usecase.GetThemeUseAmoledDark
@@ -238,7 +235,6 @@ import com.artemchep.keyguard.common.usecase.impl.GetAutofillRespectAutofillOffI
 import com.artemchep.keyguard.common.usecase.impl.GetAutofillSaveRequestImpl
 import com.artemchep.keyguard.common.usecase.impl.GetAutofillSaveUriImpl
 import com.artemchep.keyguard.common.usecase.impl.GetAutotypeSpeedImpl
-import com.artemchep.keyguard.common.usecase.impl.GetCanWriteImpl
 import com.artemchep.keyguard.common.usecase.impl.GetCheckPasskeysImpl
 import com.artemchep.keyguard.common.usecase.impl.GetCheckPinPasswordsImpl
 import com.artemchep.keyguard.common.usecase.impl.GetCheckPwnedServicesImpl
@@ -295,7 +291,6 @@ import com.artemchep.keyguard.common.usecase.impl.GetPasskeyRelayServerImpl
 import com.artemchep.keyguard.common.usecase.impl.GetPasskeysImpl
 import com.artemchep.keyguard.common.usecase.impl.GetPersistedNavItemsConfigImpl
 import com.artemchep.keyguard.common.usecase.impl.GetPinCodeImpl
-import com.artemchep.keyguard.common.usecase.impl.GetProductsImpl
 import com.artemchep.keyguard.common.usecase.impl.GetScreenStateImpl
 import com.artemchep.keyguard.common.usecase.impl.GetSshAgentApprovalCachePolicyImpl
 import com.artemchep.keyguard.common.usecase.impl.GetSshAgentApprovalTimeoutImpl
@@ -306,7 +301,6 @@ import com.artemchep.keyguard.common.usecase.impl.GetSshAgentDisplayKeyNamesImpl
 import com.artemchep.keyguard.common.usecase.impl.GetSshAgentFilterImpl
 import com.artemchep.keyguard.common.usecase.impl.GetSshAgentImpl
 import com.artemchep.keyguard.common.usecase.impl.GetSshAgentStatusImpl
-import com.artemchep.keyguard.common.usecase.impl.GetSubscriptionsImpl
 import com.artemchep.keyguard.common.usecase.impl.GetThemeExpressiveImpl
 import com.artemchep.keyguard.common.usecase.impl.GetThemeImpl
 import com.artemchep.keyguard.common.usecase.impl.GetThemeUseAmoledDarkImpl
@@ -647,12 +641,6 @@ internal class ApplicationSettingsModule {
         single<GetThemeExpressiveImpl>() bind GetThemeExpressive::class
 
         single<GetColorsImpl>() bind GetColors::class
-
-        single<GetSubscriptionsImpl>() bind GetSubscriptions::class
-
-        single<GetProductsImpl>() bind GetProducts::class
-
-        single<GetCanWriteImpl>() bind GetCanWrite::class
 
         single<PutConcealFieldsImpl>() bind PutConcealFields::class
 

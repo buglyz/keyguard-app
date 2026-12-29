@@ -159,8 +159,6 @@ class KeyguardSettingsCore internal constructor(
         onChange: (DebugSettingsSnapshot) -> Unit,
     ): KeyguardCancellable = debugSettingsController.observe(onChange)
 
-    fun setDebugPremium(enabled: Boolean) = debugSettingsController.setPremiumOverride(enabled)
-
     // Appearance settings. Option ids are variant names ("system" for the default, locale tag for
     // locales). Keep-screen-on is applied by iOS; Android app icons are intentionally not surfaced.
 

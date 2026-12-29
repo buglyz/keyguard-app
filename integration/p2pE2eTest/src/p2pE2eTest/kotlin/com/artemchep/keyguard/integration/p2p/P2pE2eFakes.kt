@@ -8,13 +8,11 @@ import com.artemchep.keyguard.common.io.IO
 import com.artemchep.keyguard.common.io.bind
 import com.artemchep.keyguard.common.io.ioEffect
 import com.artemchep.keyguard.common.model.MasterKey
-import com.artemchep.keyguard.common.model.Premium
 import com.artemchep.keyguard.common.service.connectivity.ConnectivityService
 import com.artemchep.keyguard.common.service.database.DatabaseSqlHelper
 import com.artemchep.keyguard.common.service.database.DatabaseSqlManager
 import com.artemchep.keyguard.common.service.logging.LogLevel
 import com.artemchep.keyguard.common.service.logging.LogRepository
-import com.artemchep.keyguard.common.usecase.GetPurchased
 import com.artemchep.keyguard.data.Database
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -56,11 +54,6 @@ internal object OnlineConnectivityService : ConnectivityService {
     override val availableFlow: Flow<Unit> = flowOf(Unit)
 
     override fun isInternetAvailable(): Boolean = true
-}
-
-/** Linking apps needs Premium. */
-internal object PurchasedPremium : GetPurchased {
-    override fun invoke(): Flow<Premium> = flowOf(Premium.PURCHASED)
 }
 
 /** Keeps the helper of the database it creates, so the driver can be closed. */

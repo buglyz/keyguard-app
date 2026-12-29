@@ -631,7 +631,7 @@ internal class BrowserVaultOperations(
 
     /** Whether the user may edit the login, as for storing a passkey in it. */
     private suspend fun BrowserExtensionSessionDependencies.canEdit(cipher: DSecret): Boolean =
-        cipher.canStorePasskey(getCanWrite().first(), getCollections().first())
+        cipher.canStorePasskey(getCollections().first())
 
     /** The login of the [handle], as it is now. */
     private suspend fun BrowserExtensionSessionDependencies.login(handle: BrowserItemHandle): DSecret? =

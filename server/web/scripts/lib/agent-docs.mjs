@@ -38,7 +38,7 @@ export function readDoc(path) {
   const canonical = elements(tree, (node) => node.tagName === 'link' && node.properties.rel?.includes('canonical'))[0];
   const description = elements(tree, (node) => node.tagName === 'meta' && node.properties.name === 'description')[0];
   if (!availability || !title || !canonical || !description) throw new Error(`Incomplete documentation metadata: ${path}`);
-  const { dataPlatforms, dataPremium, dataStage } = availability.properties;
+  const { dataPlatforms, dataStage } = availability.properties;
   return {
     path,
     tree,
@@ -48,7 +48,6 @@ export function readDoc(path) {
       description: description.properties.content,
       url: canonical.properties.href,
       platforms: JSON.parse(dataPlatforms),
-      premium: dataPremium === 'true',
       ...(dataStage ? { stage: dataStage } : {}),
     },
   };

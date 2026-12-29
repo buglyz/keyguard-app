@@ -9,7 +9,6 @@ import com.artemchep.keyguard.common.model.DOrganization
 import com.artemchep.keyguard.common.model.DSecret
 import com.artemchep.keyguard.common.model.Loadable
 import com.artemchep.keyguard.common.model.getShapeState
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetOrganizations
@@ -55,7 +54,6 @@ fun collectionsScreenState(
         getOrganizations = get(),
         getCollections = get(),
         getCiphers = get(),
-        getCanWrite = get(),
         vaultRouteFactory = get(),
     )
 }
@@ -66,7 +64,6 @@ fun collectionsScreenState(
     getOrganizations: GetOrganizations,
     getCollections: GetCollections,
     getCiphers: GetCiphers,
-    getCanWrite: GetCanWrite,
     vaultRouteFactory: VaultRouteFactory,
 ): CollectionsState = produceScreenState(
     key = "collections",
@@ -76,7 +73,6 @@ fun collectionsScreenState(
         getCollections,
         getOrganizations,
         getCiphers,
-        getCanWrite,
     ),
 ) {
     collectionsScreenStateProducer(
@@ -84,7 +80,6 @@ fun collectionsScreenState(
         getOrganizations = getOrganizations,
         getCollections = getCollections,
         getCiphers = getCiphers,
-        getCanWrite = getCanWrite,
         vaultRouteFactory = vaultRouteFactory,
     )
 }
@@ -94,7 +89,6 @@ suspend fun RememberStateFlowScope.collectionsScreenStateProducer(
     getOrganizations: GetOrganizations,
     getCollections: GetCollections,
     getCiphers: GetCiphers,
-    getCanWrite: GetCanWrite,
     vaultRouteFactory: VaultRouteFactory,
 ): Flow<CollectionsState> {
     fun checkAccountId(accountId: String) = accountId == args.accountId.id
@@ -215,8 +209,7 @@ suspend fun RememberStateFlowScope.collectionsScreenStateProducer(
             }
             .distinctUntilChanged(),
         selectedCollectionsWithCiphersFlow,
-        getCanWrite(),
-    ) { collectionIds, selectedCollections, canWrite ->
+    ) { collectionIds, selectedCollections ->
         if (selectedCollections.isEmpty()) {
             return@combine null
         }
@@ -276,8 +269,7 @@ suspend fun RememberStateFlowScope.collectionsScreenStateProducer(
     val contentFlow = combine(
         collectionsWithCiphersFolder,
         selectedCollectionsWithCiphersFlow,
-        getCanWrite(),
-    ) { collectionsWithCiphers, selectedCollectionIds, canWrite ->
+    ) { collectionsWithCiphers, selectedCollectionIds ->
         val selecting = selectedCollectionIds.isNotEmpty()
         val decorator = if (args.organizationId != null) {
             // We already know the organization, no need to add it

@@ -18,10 +18,8 @@ import com.artemchep.keyguard.common.model.fold
 import com.artemchep.keyguard.feature.auth.keyguard.pairing.PairingDoneActions
 import com.artemchep.keyguard.feature.auth.keyguard.pairing.PairingStepContent
 import com.artemchep.keyguard.feature.navigation.NavigationIcon
-import com.artemchep.keyguard.ui.FlatSimpleNote
 import com.artemchep.keyguard.ui.MediumEmphasisAlpha
 import com.artemchep.keyguard.ui.ScaffoldColumn
-import com.artemchep.keyguard.ui.SimpleNote
 import com.artemchep.keyguard.ui.skeleton.SkeletonText
 import com.artemchep.keyguard.ui.theme.Dimens
 import com.artemchep.keyguard.ui.theme.combineAlpha
@@ -40,7 +38,6 @@ import com.artemchep.keyguard.ui.toolbar.util.ToolbarBehavior
 internal fun KeyguardPairContent(
     loadableState: Loadable<KeyguardPairState>,
     title: String,
-    premiumNote: String,
     addAnotherTitle: String,
     onDone: () -> Unit,
 ) {
@@ -76,14 +73,6 @@ internal fun KeyguardPairContent(
             ifOk = { state ->
                 PairingStepContent(
                     step = state.step,
-                    idle = {
-                        if (state.premiumRequired) {
-                            FlatSimpleNote(
-                                type = SimpleNote.Type.WARNING,
-                                text = premiumNote,
-                            )
-                        }
-                    },
                     doneActions = {
                         PairingDoneActions(
                             secondaryTitle = addAnotherTitle,

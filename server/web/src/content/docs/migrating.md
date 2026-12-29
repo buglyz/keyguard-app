@@ -16,7 +16,6 @@ file into one of your accounts.
 - An account to import into. See [Private and shared vaults](/docs/peer-to-peer/vaults/),
   [Connect to a Bitwarden server](/docs/bitwarden/self-hosted/) or
   [KeePass databases](/docs/keepass/).
-- Saving the items follows the [Premium](/docs/premium/) rules.
 
 ## Export from your old password manager
 

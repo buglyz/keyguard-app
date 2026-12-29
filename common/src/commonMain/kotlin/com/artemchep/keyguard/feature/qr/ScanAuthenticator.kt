@@ -15,7 +15,6 @@ import com.artemchep.keyguard.common.usecase.ChangeCipherTotpById
 import com.artemchep.keyguard.common.usecase.CommitImportPlan
 import com.artemchep.keyguard.common.usecase.CommitImportPlanRequest
 import com.artemchep.keyguard.common.usecase.ConfirmAccessByPasswordUseCase
-import com.artemchep.keyguard.common.usecase.GetCanWrite
 import com.artemchep.keyguard.common.usecase.GetCiphers
 import com.artemchep.keyguard.common.usecase.GetCollections
 import com.artemchep.keyguard.common.usecase.GetProfiles
@@ -45,7 +44,7 @@ fun Scope.scanAuthenticator(
     session = get(),
     migration = get(),
     verify = get(),
-    vault = AuthenticatorVault(get(), get(), get(), get(), get(), get()),
+    vault = AuthenticatorVault(get(), get(), get(), get(), get()),
 )
 
 enum class AuthenticatorStep { LOADING, KEYS, TARGET, CONFIRM, SAVED, FAILED }
@@ -178,12 +177,10 @@ internal class AuthenticatorVault(
     private val getProfiles: GetProfiles,
     private val getCiphers: GetCiphers,
     private val getCollections: GetCollections,
-    private val canWrite: GetCanWrite,
     private val commit: CommitImportPlan,
     private val write: ChangeCipherTotpById,
 ) {
     suspend fun targets(key: ScannedKey): List<AuthenticatorTarget> = withContext(Dispatchers.Default) {
-        check(canWrite().first())
         val accounts = getProfiles().first().filterNot { it.hidden }.associate {
             it.accountId to listOf(it.displayName, it.email, it.accountHost).filter(String::isNotBlank).distinct()
                 .joinToString(" · ")

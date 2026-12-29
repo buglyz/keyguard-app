@@ -5,7 +5,6 @@ import com.artemchep.keyguard.apple.add.KeyguardAddItemCore
 import com.artemchep.keyguard.apple.agent.KeyguardAgentsCore
 import com.artemchep.keyguard.apple.applink.KeyguardAppLinkCore
 import com.artemchep.keyguard.apple.auth.KeyguardAuthCore
-import com.artemchep.keyguard.apple.billing.KeyguardBillingCore
 import com.artemchep.keyguard.apple.core.CoreControllers
 import com.artemchep.keyguard.apple.core.KeyguardAppCore
 import com.artemchep.keyguard.apple.core.KeyguardNavigationCore
@@ -69,7 +68,6 @@ class KeyguardCore(runtime: KeyguardRuntime, initialScenePhase: KeyguardScenePha
     val autofill = KeyguardAutofillCore(controllers)
     val agents = KeyguardAgentsCore(controllers)
     val settings = KeyguardSettingsCore(controllers)
-    val billing = KeyguardBillingCore(controllers)
     val navigation = KeyguardNavigationCore(controllers)
     val dialogs = KeyguardDialogsCore(controllers)
 }
