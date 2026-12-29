@@ -400,17 +400,26 @@ jobs:
         with:
           cache-group: android
           cache-write-only: ${{ inputs.cache-write-only || false }}
+      - name: "Prepare env"
+        id: prepare-env
+        run: |
+          if [ -n "$VARS_GOOGLE_SERVICES" ]; then
+            echo "${VARS_GOOGLE_SERVICES}" | base64 -d | zcat > androidApp/google-services.json
+            echo "${VARS_GOOGLE_SERVICES}" | base64 -d | zcat > wearApp/google-services.json
+            echo "has_google_services=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_google_services=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Missing GOOGLE_SERVICES repository variable; skipping Android unit tests."
+          fi
+        env:
+          VARS_GOOGLE_SERVICES: ${{ vars.GOOGLE_SERVICES }}
       - name: "Setup Rust toolchain"
+        if: steps.prepare-env.outputs.has_google_services == 'true'
         uses: ./.github/actions/setup_rust
         with:
           targets: "aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android"
-      - name: "Prepare env"
-        run: |
-          echo "${VARS_GOOGLE_SERVICES}" | base64 -d | zcat > androidApp/google-services.json
-          echo "${VARS_GOOGLE_SERVICES}" | base64 -d | zcat > wearApp/google-services.json
-        env:
-          VARS_GOOGLE_SERVICES: ${{ vars.GOOGLE_SERVICES }}
       - name: "Run Android unit tests"
+        if: steps.prepare-env.outputs.has_google_services == 'true'
         run: >-
           ./gradlew --continue
           :androidApp:checkBouncyCastleProductionDependencies

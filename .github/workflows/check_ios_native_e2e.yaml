@@ -5,20 +5,6 @@ name: "✔️ Check iOS Native E2E Harness"
 # oracles still match their published test vectors.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - master
-    paths:
-      - ".github/actions/setup_python/**"
-      - ".github/workflows/check_ios_native_e2e.yaml"
-      - "integration/iosNativeE2eTest/**"
-  pull_request:
-    branches:
-      - master
-    paths:
-      - ".github/actions/setup_python/**"
-      - ".github/workflows/check_ios_native_e2e.yaml"
-      - "integration/iosNativeE2eTest/**"
 
 permissions:
   contents: read

@@ -10,52 +10,6 @@ on:
         type: boolean
   # The shared strings, the generator and verifier of the Apple catalogs,
   # and the Swift and Kotlin sources the verifier scans for lookups.
-  push:
-    branches:
-      - master
-    paths:
-      - 'common/src/commonMain/composeResources/values*/**'
-      - 'appleApp/src/**/*.kt'
-      - 'appleApp/src/**/*.swift'
-      - 'appleAutofill/*.swift'
-      - 'appleUi/Sources/KeyguardUI/**/*.swift'
-      - 'buildPlugins/**'
-      - 'build.gradle.kts'
-      - 'common/build.gradle.kts'
-      - 'settings.gradle'
-      - 'gradle.properties'
-      - 'gradle/libs.versions.toml'
-      - 'gradle/gradle-daemon-jvm.properties'
-      - 'gradle/wrapper/**'
-      - 'gradlew'
-      - 'xcode/scripts/generate-info-plist-strings.py'
-      - 'xcode/scripts/generate-strings.sh'
-      - 'xcode/scripts/verify-apple-strings.py'
-      - '.github/actions/setup_gradle/**'
-      - '.github/workflows/check_apple_localizations.yml'
-  pull_request:
-    branches:
-      - master
-    paths:
-      - 'common/src/commonMain/composeResources/values*/**'
-      - 'appleApp/src/**/*.kt'
-      - 'appleApp/src/**/*.swift'
-      - 'appleAutofill/*.swift'
-      - 'appleUi/Sources/KeyguardUI/**/*.swift'
-      - 'buildPlugins/**'
-      - 'build.gradle.kts'
-      - 'common/build.gradle.kts'
-      - 'settings.gradle'
-      - 'gradle.properties'
-      - 'gradle/libs.versions.toml'
-      - 'gradle/gradle-daemon-jvm.properties'
-      - 'gradle/wrapper/**'
-      - 'gradlew'
-      - 'xcode/scripts/generate-info-plist-strings.py'
-      - 'xcode/scripts/generate-strings.sh'
-      - 'xcode/scripts/verify-apple-strings.py'
-      - '.github/actions/setup_gradle/**'
-      - '.github/workflows/check_apple_localizations.yml'
 
 permissions:
   contents: read

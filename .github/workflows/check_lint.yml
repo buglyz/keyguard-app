@@ -105,22 +105,35 @@ jobs:
           cache-group: android
           cache-write-only: ${{ inputs.cache-write-only || false }}
       - name: "Prepare env"
+        id: prepare-env
         run: |
-          echo ${VARS_GOOGLE_SERVICES} | base64 -d | zcat >> androidApp/google-services.json
-          echo ${VARS_GOOGLE_SERVICES} | base64 -d | zcat >> wearApp/google-services.json
+          if [ -n "$VARS_GOOGLE_SERVICES" ]; then
+            echo "${VARS_GOOGLE_SERVICES}" | base64 -d | zcat > androidApp/google-services.json
+            echo "${VARS_GOOGLE_SERVICES}" | base64 -d | zcat > wearApp/google-services.json
+            echo "has_google_services=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_google_services=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Missing GOOGLE_SERVICES repository variable; skipping Android lint and wearApp Google Services tasks."
+          fi
           echo "" >> gradle.properties
         env:
           VARS_GOOGLE_SERVICES: ${{ vars.GOOGLE_SERVICES }}
       - name: "Check generated Apple configuration and Rust versions"
         run: ./gradlew --no-parallel --max-workers=2 checkAppVersions
       - name: "Check Android lint"
+        if: steps.prepare-env.outputs.has_google_services == 'true'
         run: ./gradlew --continue --no-parallel --max-workers=2 lint
       - name: "Check Detekt"
         if: ${{ !cancelled() }}
         run: ./gradlew --continue --no-parallel --max-workers=2 detekt
       - name: "Check custom Detekt rules"
         if: ${{ !cancelled() }}
-        run: ./gradlew --continue --no-parallel --max-workers=1 detektCustomRules
+        run: |
+          if [ "${{ steps.prepare-env.outputs.has_google_services }}" = "true" ]; then
+            ./gradlew --continue --no-parallel --max-workers=1 detektCustomRules
+          else
+            ./gradlew --continue --no-parallel --max-workers=1 detektCustomRules -x :wearApp:detektCustomRules -x :androidApp:detektCustomRules
+          fi
       - name: "Create lint summary"
         if: always()
         shell: bash

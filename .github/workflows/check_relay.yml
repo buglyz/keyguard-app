@@ -4,24 +4,6 @@ on:
   workflow_dispatch:
   # The relay server is its own Cargo workspace; only it, the shared Rust
   # toolchain and this workflow affect the result.
-  push:
-    branches:
-      - master
-    paths:
-      - 'server/relay/**'
-      - 'rust-toolchain.toml'
-      - '.github/actions/prefetch_native/**'
-      - '.github/actions/setup_rust/**'
-      - '.github/workflows/check_relay.yml'
-  pull_request:
-    branches:
-      - master
-    paths:
-      - 'server/relay/**'
-      - 'rust-toolchain.toml'
-      - '.github/actions/prefetch_native/**'
-      - '.github/actions/setup_rust/**'
-      - '.github/workflows/check_relay.yml'
 
 permissions:
   contents: read

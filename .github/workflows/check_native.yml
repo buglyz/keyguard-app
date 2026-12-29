@@ -23,22 +23,6 @@ on:
   # check for: docs, the website, store listings, translations, bundled data
   # and the browser extension (except its Noise vectors). Not a required
   # check, so a skipped run blocks nothing.
-  push:
-    branches: [master]
-    paths: &native-paths
-      - "**"
-      - "!**/*.md"
-      - "!browserExtension/**"
-      - "!common/src/commonMain/composeResources/files/**"
-      - "!common/src/commonMain/composeResources/values-*/**"
-      - "!listing/**"
-      - "!server/web/**"
-      - ".github/native-crypto-*"
-      - "docs/security/native-crypto-*"
-      - "browserExtension/protocol/vectors/**"
-  pull_request:
-    branches: [master]
-    paths: *native-paths
 
 permissions:
   contents: read

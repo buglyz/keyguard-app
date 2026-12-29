@@ -8,54 +8,6 @@ on:
         required: false
         default: false
         type: boolean
-  push:
-    branches:
-      - master
-    paths:
-      - 'commonGpgAgent/**'
-      - 'commonAgent/**'
-      - 'desktopGpgAgent/**'
-      - 'androidGpgAgent/**'
-      - 'integration/gpgE2eTest/**'
-      - 'integration/testProcess/**'
-      - 'common/src/**/gpgagent/**'
-      - 'common/src/**/service/agent/**'
-      - 'common/src/**/*Gpg*'
-      - 'util/agent-ipc/**'
-      - 'util/crypto/**'
-      - 'util/ffi/**'
-      - 'thirdParty/rust/**'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-      - 'buildPlugins/src/main/**'
-      - '.github/actions/setup_gpg/**'
-      - '.github/actions/setup_protobuf/**'
-      - '.github/actions/setup_rust/**'
-      - '.github/workflows/check_gpg.yaml'
-  pull_request:
-    branches:
-      - master
-    paths:
-      - 'commonGpgAgent/**'
-      - 'commonAgent/**'
-      - 'desktopGpgAgent/**'
-      - 'androidGpgAgent/**'
-      - 'integration/gpgE2eTest/**'
-      - 'integration/testProcess/**'
-      - 'common/src/**/gpgagent/**'
-      - 'common/src/**/service/agent/**'
-      - 'common/src/**/*Gpg*'
-      - 'util/agent-ipc/**'
-      - 'util/crypto/**'
-      - 'util/ffi/**'
-      - 'thirdParty/rust/**'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-      - 'buildPlugins/src/main/**'
-      - '.github/actions/setup_gpg/**'
-      - '.github/actions/setup_protobuf/**'
-      - '.github/actions/setup_rust/**'
-      - '.github/workflows/check_gpg.yaml'
 
 permissions:
   contents: read

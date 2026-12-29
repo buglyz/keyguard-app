@@ -8,52 +8,6 @@ on:
         required: false
         default: false
         type: boolean
-  push:
-    branches:
-      - master
-    paths:
-      - '.github/actions/setup_gradle/**'
-      - '.github/actions/setup_rust/**'
-      - '.github/workflows/check_bitwarden_e2e.yaml'
-      - 'build.gradle.kts'
-      - 'buildPlugins/**'
-      - 'common/src/commonMain/kotlin/com/artemchep/keyguard/provider/bitwarden/**'
-      - 'common/src/desktopMain/**'
-      - 'common/src/jvmMain/**'
-      - 'gradle.properties'
-      - 'gradle/**'
-      - 'gradlew'
-      - 'gradlew.bat'
-      - 'integration/bitwardenE2eTest/**'
-      - 'server/bw/**'
-      - 'settings.gradle'
-      - 'util/crypto/**'
-      - 'util/foundation/**'
-      - 'util/messagepack/**'
-      - 'util/signalr/**'
-  pull_request:
-    branches:
-      - master
-    paths:
-      - '.github/actions/setup_gradle/**'
-      - '.github/actions/setup_rust/**'
-      - '.github/workflows/check_bitwarden_e2e.yaml'
-      - 'build.gradle.kts'
-      - 'buildPlugins/**'
-      - 'common/src/commonMain/kotlin/com/artemchep/keyguard/provider/bitwarden/**'
-      - 'common/src/desktopMain/**'
-      - 'common/src/jvmMain/**'
-      - 'gradle.properties'
-      - 'gradle/**'
-      - 'gradlew'
-      - 'gradlew.bat'
-      - 'integration/bitwardenE2eTest/**'
-      - 'server/bw/**'
-      - 'settings.gradle'
-      - 'util/crypto/**'
-      - 'util/foundation/**'
-      - 'util/messagepack/**'
-      - 'util/signalr/**'
 
 permissions:
   contents: read

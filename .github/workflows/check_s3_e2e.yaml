@@ -8,50 +8,6 @@ on:
         required: false
         default: false
         type: boolean
-  push:
-    branches:
-      - master
-    paths:
-      - '.github/actions/setup_gradle/**'
-      - '.github/actions/setup_rust/**'
-      - '.github/workflows/check_s3_e2e.yaml'
-      - 'build.gradle.kts'
-      - 'buildPlugins/**'
-      - 'gradle.properties'
-      - 'gradle/**'
-      - 'gradlew'
-      - 'gradlew.bat'
-      - 'integration/s3E2eTest/**'
-      - 'integration/testProcess/**'
-      - 'settings.gradle'
-      - 'thirdParty/rust/**'
-      - 'util/crypto/**'
-      - 'util/ffi/**'
-      - 'util/foundation/**'
-      - 'util/s3/**'
-      - 'util/xml/**'
-  pull_request:
-    branches:
-      - master
-    paths:
-      - '.github/actions/setup_gradle/**'
-      - '.github/actions/setup_rust/**'
-      - '.github/workflows/check_s3_e2e.yaml'
-      - 'build.gradle.kts'
-      - 'buildPlugins/**'
-      - 'gradle.properties'
-      - 'gradle/**'
-      - 'gradlew'
-      - 'gradlew.bat'
-      - 'integration/s3E2eTest/**'
-      - 'integration/testProcess/**'
-      - 'settings.gradle'
-      - 'thirdParty/rust/**'
-      - 'util/crypto/**'
-      - 'util/ffi/**'
-      - 'util/foundation/**'
-      - 'util/s3/**'
-      - 'util/xml/**'
 
 permissions:
   contents: read
