@@ -34,10 +34,62 @@ jobs:
         with:
           profile: android
       - name: "Prepare env"
+        id: prepare-env
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PROPS_B64: ${{ secrets.KEYSTORE_PROPS_B64 }}
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES }}
         run: |
-          echo ${{ secrets.KEYSTORE_B64 }} | base64 -d | zcat >> androidApp/keyguard-release.keystore
-          echo ${{ secrets.KEYSTORE_PROPS_B64 }} | base64 -d | zcat >> androidApp/keyguard-release.properties
-          echo ${{ secrets.GOOGLE_SERVICES }} | base64 -d | zcat >> androidApp/google-services.json
+          set -euo pipefail
+          if [ -n "${KEYSTORE_B64}" ] && [ -n "${KEYSTORE_PROPS_B64}" ]; then
+            echo "${KEYSTORE_B64}" | base64 -d | zcat > androidApp/keyguard-release.keystore
+            echo "${KEYSTORE_PROPS_B64}" | base64 -d | zcat > androidApp/keyguard-release.properties
+            echo "::notice::Signing the APK with the release keystore from the repository secrets."
+          else
+            # No release keystore configured. Fall back to the QA keystore that
+            # ships with the repository, so the APK is still signed and installable.
+            cp androidApp/keyguard-qa.keystore androidApp/keyguard-release.keystore
+            cp androidApp/keyguard-qa.properties androidApp/keyguard-release.properties
+            echo "::notice::KEYSTORE_B64 / KEYSTORE_PROPS_B64 are not set; signing the APK with the bundled QA keystore."
+          fi
+          if [ -n "${GOOGLE_SERVICES}" ]; then
+            echo "${GOOGLE_SERVICES}" | base64 -d | zcat > androidApp/google-services.json
+          else
+            # The Google Services plugin fails the build without this file, and
+            # the none flavor has no Firebase code, so a placeholder is enough.
+            cat > androidApp/google-services.json <<'JSON'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "keyguard-local",
+              "storage_bucket": "keyguard-local.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                  "android_client_info": {
+                    "package_name": "com.artemchep.keyguard"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [
+                  {
+                    "current_key": "AIzaSyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ],
+                "services": {
+                  "appinvite_service": {
+                    "other_platform_oauth_client": []
+                  }
+                }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          JSON
+            echo "::notice::GOOGLE_SERVICES is not set; using a placeholder google-services.json."
+          fi
           {
             echo ""
             echo "versionRef=$(git rev-parse --short HEAD)"
@@ -51,6 +103,7 @@ jobs:
           ./gradlew
           :androidApp:assembleNoneRelease
           -Pkeyguard.nativeCargo.cargoOffline=true
+          -x uploadCrashlyticsMappingFileNoneRelease
       - name: "Verify native bundle"
         run: >-
           python scripts/verify_native_bundle.py android
