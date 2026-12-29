@@ -1,0 +1,160 @@
+name: "New MSI & Portable ZIP"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-app:
+    name: Build Windows MSI & Portable (${{ matrix.msix_arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            msix_arch: x64
+            native_arch: x86_64
+            rust_target: x86_64-pc-windows-msvc
+            msi_artifact: app-windows-msi-x64
+          - runner: windows-11-arm
+            msix_arch: arm64
+            native_arch: aarch64
+            rust_target: aarch64-pc-windows-msvc
+            msi_artifact: app-windows-msi-arm64
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Google Drive sign-in. Without these, the app hides Google Drive.
+      ORG_GRADLE_PROJECT_googleDriveDesktopClientId: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
+      ORG_GRADLE_PROJECT_googleDriveDesktopClientSecret: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
+      # Google's file picker, which opens databases that Keyguard did not create.
+      ORG_GRADLE_PROJECT_googleDrivePickerApiKey: ${{ secrets.GOOGLE_DRIVE_PICKER_API_KEY }}
+      ORG_GRADLE_PROJECT_googleDrivePickerAppId: ${{ secrets.GOOGLE_DRIVE_PICKER_APP_ID }}
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          lfs: true
+          submodules: recursive
+          persist-credentials: false
+      - name: "Test Windows package layout"
+        run: >-
+          python -m unittest
+          scripts.test_verify_native_bundle.WindowsRuntimeTest
+          scripts.test_run_native_package_smoke.WindowsLauncherTest
+      - name: "Read app version"
+        id: app-version
+        shell: pwsh
+        run: |
+          $line = Select-String -Path 'gradle/libs.versions.toml' -Pattern '^appVersionName\s*=\s*"([^"]+)"' | Select-Object -First 1
+          if (-not $line) {
+            throw "Could not find appVersionName in gradle/libs.versions.toml"
+          }
+          $version = $line.Matches[0].Groups[1].Value
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Resolved appVersionName=$version"
+      - name: "Setup Gradle (x64)"
+        if: matrix.msix_arch == 'x64'
+        uses: ./.github/actions/setup_gradle
+        with:
+          cache: write
+          cache-group: desktop
+          java-version: |
+            11
+            21
+      - name: "Setup Gradle (ARM64)"
+        if: matrix.msix_arch == 'arm64'
+        uses: ./.github/actions/setup_gradle
+        with:
+          cache: write
+          cache-group: desktop
+          java-version: "21"
+      - name: "Setup Rust toolchain"
+        uses: ./.github/actions/setup_rust
+        with:
+          targets: ${{ matrix.rust_target }}
+      - uses: ./.github/actions/prefetch_native
+        with:
+          profile: desktop
+      - uses: ./.github/actions/setup_protobuf
+      - uses: ./.github/actions/build_desktop_licenses
+      - name: "Setup build env"
+        shell: pwsh
+        run: |
+          Add-Content gradle.properties ""
+          Add-Content gradle.properties "versionRef=$(git rev-parse --short HEAD)"
+          Add-Content gradle.properties "buildkonfig.flavor=release"
+      - name: "Build release app image and portable ZIP"
+        run: >-
+          ./gradlew
+          :desktopApp:packageReleasePortableZip
+          "-Pkeyguard.nativeCargo.cargoOffline=true"
+      - name: "Verify portable ZIP"
+        run: >-
+          python scripts/verify_native_bundle.py portable
+          desktopApp/build/compose/binaries/main-release/portable
+          --arch ${{ matrix.native_arch }}
+      - name: "Build MSI (x64)"
+        if: matrix.msix_arch == 'x64'
+        run: >-
+          ./gradlew
+          :desktopApp:packageReleaseMsi
+          -x :desktopApp:createReleaseDistributable
+          "-Pkeyguard.nativeCargo.cargoOffline=true"
+      - name: "Setup WiX (ARM64)"
+        if: matrix.msix_arch == 'arm64'
+        id: wix
+        uses: ./.github/actions/setup_wix
+      - name: "Test ARM64 MSI packager"
+        if: matrix.msix_arch == 'arm64'
+        shell: pwsh
+        env:
+          WIX_DIRECTORY: ${{ steps.wix.outputs.path }}
+        run: >-
+          ./scripts/test_package_windows_arm64_msi.ps1
+          -WixDirectory $env:WIX_DIRECTORY
+          -WorkingDirectory (Join-Path $env:RUNNER_TEMP 'msi-fixtures')
+      - name: "Build MSI (ARM64)"
+        if: matrix.msix_arch == 'arm64'
+        shell: pwsh
+        env:
+          MSI_VERSION: ${{ steps.app-version.outputs.version }}
+          WIX_DIRECTORY: ${{ steps.wix.outputs.path }}
+        run: >-
+          ./scripts/package_windows_arm64_msi.ps1
+          -AppImage desktopApp/build/compose/binaries/main-release/app/Keyguard
+          -Version $env:MSI_VERSION
+          -WixDirectory $env:WIX_DIRECTORY
+          -OutputDirectory desktopApp/build/compose/binaries/main-release/msi
+      - name: "Check and extract final MSI"
+        shell: pwsh
+        env:
+          MSI_VERSION: ${{ steps.app-version.outputs.version }}
+        run: >-
+          ./scripts/verify_windows_msi.ps1
+          -Directory desktopApp/build/compose/binaries/main-release/msi
+          -Version $env:MSI_VERSION
+          -Architecture ${{ matrix.native_arch }}
+          -ExtractDirectory (Join-Path $env:RUNNER_TEMP 'keyguard-msi')
+      - name: "Verify final MSI native bundle"
+        shell: pwsh
+        run: >-
+          python scripts/verify_native_bundle.py desktop
+          (Join-Path $env:RUNNER_TEMP "keyguard-msi")
+          --platform windows --arch ${{ matrix.native_arch }}
+      - name: "Upload portable ZIP"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: app-windows-portable-${{ matrix.msix_arch }}
+          path: desktopApp/build/compose/binaries/main-release/portable/*.zip
+          if-no-files-found: error
+          retention-days: 7
+      - name: "Upload .msi"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.msi_artifact }}
+          path: desktopApp/build/compose/binaries/main-release/msi/*.msi
+          if-no-files-found: error
+          retention-days: 7
