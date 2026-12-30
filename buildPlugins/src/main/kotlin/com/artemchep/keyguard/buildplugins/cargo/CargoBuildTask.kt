@@ -12,7 +12,6 @@ import org.gradle.api.provider.ProviderFactory
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Internal
-import org.gradle.api.tasks.LocalState
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
@@ -42,8 +41,9 @@ abstract class CargoBuildTask : DefaultTask() {
     abstract val linkerExecutable: RegularFileProperty
 
     // Cargo mutates ephemeral metadata inside this directory while Gradle snapshots task state.
-    // Track the declared final artifact instead of the entire shared build tree.
-    @get:LocalState
+    // Use Internal (not LocalState) so multiple crates can share one CARGO_TARGET_DIR without
+    // Gradle reporting implicit output-directory dependencies; outputBinary tracks each artifact.
+    @get:Internal
     abstract val cargoTargetDir: DirectoryProperty
 
     @get:OutputFile
