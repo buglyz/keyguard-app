@@ -233,10 +233,25 @@ open class RustMultiplatformLibraryPlugin : Plugin<Project> {
         val androidAbi: String,
     )
 
-    private fun androidNativeTargets(): List<AndroidNativeTarget> = listOf(
-        AndroidNativeTarget("aarch64-linux-android", "arm64-v8a"),
-        AndroidNativeTarget("armv7-linux-androideabi", "armeabi-v7a"),
-        AndroidNativeTarget("i686-linux-android", "x86"),
-        AndroidNativeTarget("x86_64-linux-android", "x86_64"),
-    )
+    private fun Project.androidNativeTargets(): List<AndroidNativeTarget> {
+        val targets = listOf(
+            AndroidNativeTarget("aarch64-linux-android", "arm64-v8a"),
+            AndroidNativeTarget("armv7-linux-androideabi", "armeabi-v7a"),
+            AndroidNativeTarget("i686-linux-android", "x86"),
+            AndroidNativeTarget("x86_64-linux-android", "x86_64"),
+        )
+        // A build may restrict the packaged ABIs, e.g. for a single-device personal
+        // build. Every supported ABI is built when the property is not set.
+        val requested = providers.gradleProperty("keyguard.android.abis")
+            .orNull
+            ?.split(',')
+            ?.map(String::trim)
+            ?.filter(String::isNotEmpty)
+            ?: return targets
+        val selected = targets.filter { target -> target.androidAbi in requested }
+        require(selected.isNotEmpty()) {
+            "Gradle property 'keyguard.android.abis' does not name a supported Android ABI: $requested"
+        }
+        return selected
+    }
 }
