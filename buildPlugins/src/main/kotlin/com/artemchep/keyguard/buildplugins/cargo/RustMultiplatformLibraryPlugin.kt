@@ -89,11 +89,12 @@ open class RustMultiplatformLibraryPlugin : Plugin<Project> {
 
         return targets.map { target ->
             val suffix = target.androidAbi.toTaskSuffix()
-            val cargoTargetDirectory = layout.buildDirectory
-                .dir(
-                    "native-${name.replace('_', '-')}-cargo-target/" +
-                        "android/${target.rustTarget}",
-                )
+            val cargoTargetDirectory = sharedCargoTargetDir(platform = "android")
+                ?: layout.buildDirectory
+                    .dir(
+                        "native-${name.replace('_', '-')}-cargo-target/" +
+                            "android/${target.rustTarget}",
+                    )
             val cargoOutputBinary = cargoTargetDirectory.map { directory ->
                 directory.file(
                     "${target.rustTarget}/release/lib$nativeLibraryName.so",

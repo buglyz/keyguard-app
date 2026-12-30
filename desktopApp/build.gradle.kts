@@ -263,10 +263,16 @@ compose.desktop {
 
         buildTypes {
             release {
+                val desktopProguardEnabled = providers.gradleProperty("keyguard.desktop.proguardEnabled")
+                    .map(String::toBooleanStrict)
+                    .orElse(true)
+                val desktopProguardOptimize = providers.gradleProperty("keyguard.desktop.proguardOptimize")
+                    .map(String::toBooleanStrict)
+                    .orElse(true)
                 proguard {
-                    isEnabled = true
+                    isEnabled = desktopProguardEnabled.get()
                     obfuscate = true
-                    optimize = true
+                    optimize = desktopProguardOptimize.get()
                     configurationFiles.from(
                         project.file("../common/proguard-rules.pro"),
                         project.file("proguard-rules.pro"),

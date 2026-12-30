@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Speed up release Rust compilation (matches util/fido2 and util/yubikey).
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
       # Google Drive sign-in of the none flavor; without it, Google Drive is hidden.
       ORG_GRADLE_PROJECT_googleDriveAndroidClientId: ${{ secrets.GOOGLE_DRIVE_ANDROID_CLIENT_ID }}
       # Google's file picker, which opens databases that Keyguard did not create.
@@ -44,6 +47,8 @@ jobs:
         uses: ./.github/actions/setup_rust
         with:
           targets: "aarch64-linux-android"
+          components: ""
+          cache-key: "release-fast"
       - uses: ./.github/actions/prefetch_native
         with:
           profile: android
@@ -115,6 +120,7 @@ jobs:
           ./gradlew
           :androidApp:assembleNoneRelease
           -Pkeyguard.nativeCargo.cargoOffline=true
+          -Pkeyguard.nativeCargo.sharedTargetDir=true
           -Pkeyguard.android.abis=arm64-v8a
           -x uploadCrashlyticsMappingFileNoneRelease
           -x lintVitalAnalyzeRelease

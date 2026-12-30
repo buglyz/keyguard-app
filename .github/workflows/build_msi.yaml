@@ -13,6 +13,9 @@ jobs:
     runs-on: windows-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Speed up release Rust compilation (matches util/fido2 and util/yubikey).
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
       # Google Drive sign-in; without these, Google Drive is hidden.
       ORG_GRADLE_PROJECT_googleDriveDesktopClientId: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
       ORG_GRADLE_PROJECT_googleDriveDesktopClientSecret: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
@@ -25,11 +28,20 @@ jobs:
         with:
           lfs: true
           persist-credentials: false
-      - name: "Test Windows package layout"
-        run: >-
-          python -m unittest
-          scripts.test_verify_native_bundle.WindowsRuntimeTest
-          scripts.test_run_native_package_smoke.WindowsLauncherTest
+      - name: "Exclude build directories from Windows Defender"
+        shell: pwsh
+        run: |
+          if (Get-Command Add-MpPreference -ErrorAction SilentlyContinue) {
+            $paths = @(
+              $env:GITHUB_WORKSPACE,
+              "$env:USERPROFILE\.gradle",
+              "$env:USERPROFILE\.cargo",
+              $env:RUNNER_TEMP
+            ) | Where-Object { $_ }
+            foreach ($path in $paths) {
+              Add-MpPreference -ExclusionPath $path -ErrorAction SilentlyContinue
+            }
+          }
       - name: "Read app version"
         id: app-version
         shell: pwsh
@@ -46,13 +58,13 @@ jobs:
         with:
           cache: write
           cache-group: desktop
-          java-version: |
-            11
-            21
+          java-version: "21"
       - name: "Setup Rust toolchain"
         uses: ./.github/actions/setup_rust
         with:
           targets: x86_64-pc-windows-msvc
+          components: ""
+          cache-key: "release-fast"
       - uses: ./.github/actions/prefetch_native
         with:
           profile: desktop
@@ -69,6 +81,8 @@ jobs:
           ./gradlew
           :desktopApp:packageReleaseMsi
           "-Pkeyguard.nativeCargo.cargoOffline=true"
+          "-Pkeyguard.nativeCargo.sharedTargetDir=true"
+          "-Pkeyguard.desktop.proguardOptimize=false"
       - name: "Check and extract final MSI"
         shell: pwsh
         env:

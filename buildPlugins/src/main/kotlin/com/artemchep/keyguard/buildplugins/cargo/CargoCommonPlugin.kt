@@ -4,6 +4,8 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.attributes.LibraryElements
 import org.gradle.api.attributes.Usage
+import org.gradle.api.file.Directory
+import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.create
 import org.gradle.kotlin.dsl.register
@@ -68,18 +70,29 @@ class CargoTasks internal constructor(
     val compile: TaskProvider<SignAndCopyBinaryTask>,
 )
 
+internal fun Project.sharedCargoTargetDir(platform: String): Provider<Directory>? {
+    val enabled = providers.gradleProperty("keyguard.nativeCargo.sharedTargetDir")
+        .map(String::toBooleanStrict)
+        .orElse(false)
+        .get()
+    if (!enabled) return null
+    val workspace = if (path == ":util:crypto") "crypto" else "workspace"
+    return rootProject.layout.buildDirectory.dir("shared-cargo-target/$workspace-$platform")
+}
+
 internal fun Project.registerCargoTasks(
     extension: CargoCommonExtension,
     compileTaskName: String,
     cargoTaskName: String,
 ): CargoTasks {
-    val cargoTargetDir = layout.buildDirectory.dir("cargo-target")
+    val cargoTargetDir = sharedCargoTargetDir(platform = "desktop")
+        ?: layout.buildDirectory.dir("cargo-target")
     val bundledAppResourcesDir = layout.buildDirectory.dir("bundled-app-resources")
-    val cargoOutputBinary = layout.buildDirectory.file(
+    val cargoOutputBinary = cargoTargetDir.zip(
         extension.rustTarget.zip(extension.cargoBinaryName) { rustTarget, binaryName ->
-            "cargo-target/$rustTarget/release/$binaryName"
+            "$rustTarget/release/$binaryName"
         },
-    )
+    ) { dir, relativePath -> dir.file(relativePath) }
 
     val cargoBuild = tasks.register<CargoBuildTask>(cargoTaskName) {
         sourceDir.set(extension.sourceDir)

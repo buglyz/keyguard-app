@@ -67,19 +67,16 @@ jobs:
 
   build-apk:
     name: "Android APK"
-    needs: [prepare]
     uses: ./.github/workflows/build_apk.yaml
     secrets: inherit
 
   build-msi:
     name: "Windows MSI"
-    needs: [prepare]
     uses: ./.github/workflows/build_msi.yaml
     secrets: inherit
 
   build-apple:
     name: "macOS DMG"
-    needs: [prepare]
     uses: ./.github/workflows/build_apple.yaml
     secrets: inherit
 

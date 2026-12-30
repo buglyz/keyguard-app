@@ -61,6 +61,7 @@ runs:
           target
           util/crypto/rust/target
           server/relay/target
+          build/shared-cargo-target
           **/build/cargo-target
           **/build/cargo-target-*
           **/build/native-*-cargo-target
@@ -76,7 +77,7 @@ runs:
         # older than the freshly checked out sources, so Cargo would treat every crate
         # as dirty. Make the restored outputs newer than the sources instead.
         # Avoid bash globstar because macOS ships Bash 3.2.
-        for dir in target util/crypto/rust/target server/relay/target; do
+        for dir in target util/crypto/rust/target server/relay/target build/shared-cargo-target; do
           if [ -d "$dir" ]; then
             find "$dir" -exec touch -c {} +
           fi
