@@ -75,10 +75,16 @@ runs:
         # The restored artifacts carry the timestamps they were saved with, which are
         # older than the freshly checked out sources, so Cargo would treat every crate
         # as dirty. Make the restored outputs newer than the sources instead.
-        shopt -s globstar nullglob
-        for dir in target util/crypto/rust/target server/relay/target \
-          **/build/cargo-target **/build/cargo-target-* **/build/native-*-cargo-target; do
+        # Avoid bash globstar because macOS ships Bash 3.2.
+        for dir in target util/crypto/rust/target server/relay/target; do
           if [ -d "$dir" ]; then
             find "$dir" -exec touch -c {} +
           fi
         done
+        while IFS= read -r dir; do
+          find "$dir" -exec touch -c {} +
+        done < <(
+          find . -path './.git' -prune -o \
+            -type d \( -name 'cargo-target' -o -name 'cargo-target-*' -o -name 'native-*-cargo-target' \) \
+            -path '*/build/*' -prune -print
+        )

@@ -1,0 +1,152 @@
+name: "Build Apple (macOS DMG)"
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos-dmg:
+    name: "Build macOS DMG (Apple Silicon)"
+    runs-on: macos-15
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Google Drive sign-in; without these, Google Drive is hidden.
+      ORG_GRADLE_PROJECT_googleDriveDesktopClientId: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
+      ORG_GRADLE_PROJECT_googleDriveDesktopClientSecret: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
+      # Google's file picker, which opens databases that Keyguard did not create.
+      ORG_GRADLE_PROJECT_googleDrivePickerApiKey: ${{ secrets.GOOGLE_DRIVE_PICKER_API_KEY }}
+      ORG_GRADLE_PROJECT_googleDrivePickerAppId: ${{ secrets.GOOGLE_DRIVE_PICKER_APP_ID }}
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: "Read app version"
+        id: app-version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -nE 's/^appVersionName[[:space:]]*=[[:space:]]*"([^"]+)"[[:space:]]*$/\1/p' gradle/libs.versions.toml | head -n 1)"
+          if [[ -z "$version" ]]; then
+            echo "Could not find appVersionName in gradle/libs.versions.toml" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Resolved appVersionName=$version"
+      - uses: ./.github/actions/setup_gradle
+        with:
+          cache: write
+          cache-group: desktop
+      - uses: ./.github/actions/setup_python
+      - name: "Setup Rust toolchain"
+        uses: ./.github/actions/setup_rust
+        with:
+          targets: aarch64-apple-darwin
+      - uses: ./.github/actions/prefetch_native
+        with:
+          profile: desktop
+      - uses: ./.github/actions/setup_protobuf
+      - uses: ./.github/actions/build_desktop_licenses
+      - name: "Setup build env"
+        id: signing
+        shell: bash
+        env:
+          CERT_B64: ${{ secrets.CERT_B64 }}
+          CERT_PASSWD: ${{ secrets.CERT_PASSWD }}
+          CERT_IDENTITY: ${{ secrets.CERT_IDENTITY }}
+        run: |
+          set -euo pipefail
+          {
+            echo ""
+            echo "versionRef=$(git rev-parse --short HEAD)"
+            echo "buildkonfig.flavor=release"
+          } >> gradle.properties
+          if [[ -n "$CERT_B64" && -n "$CERT_PASSWD" && -n "$CERT_IDENTITY" ]]; then
+            echo "$CERT_B64" | base64 -d | zcat > desktopApp/macos-dev.cer
+            echo "cert_identity=$CERT_IDENTITY" >> gradle.properties
+            echo "has_cert=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Signing macOS app with Developer ID certificate from repository secrets."
+          else
+            echo "has_cert=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CERT_B64 / CERT_PASSWD / CERT_IDENTITY are not set; building ad-hoc signed macOS DMG."
+          fi
+      - name: "Import signing certificate"
+        if: steps.signing.outputs.has_cert == 'true'
+        uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c
+        with:
+          p12-filepath: desktopApp/macos-dev.cer
+          p12-password: ${{ secrets.CERT_PASSWD }}
+      - name: "Build release app image"
+        run: >-
+          ./gradlew
+          :desktopApp:createReleaseDistributable
+          -Pkeyguard.safariExtension=false
+          -Pkeyguard.nativeCargo.cargoOffline=true
+      - name: "Ad-hoc sign app image"
+        if: steps.signing.outputs.has_cert != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          codesign --force --timestamp=none --options runtime \
+            --entitlements desktopApp/default.entitlements \
+            --sign - \
+            desktopApp/build/compose/binaries/main-release/app/Keyguard.app
+      - name: "Verify native code signing"
+        shell: bash
+        run: |
+          set -euo pipefail
+          codesign --verify --strict --verbose=2 \
+            desktopApp/build/compose/binaries/main-release/app/Keyguard.app
+      - name: "Build DMG"
+        run: >-
+          ./gradlew
+          :desktopApp:packageReleaseDmg
+          -x :desktopApp:createReleaseDistributable
+          -Pkeyguard.safariExtension=false
+          -Pkeyguard.nativeCargo.cargoOffline=true
+      - name: "Verify final DMG native bundle"
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          dmgs=(desktopApp/build/compose/binaries/main-release/dmg/*.dmg)
+          test "${#dmgs[@]}" -eq 1
+
+          mount_point="$RUNNER_TEMP/keyguard-dmg-arm64"
+          mkdir -p "$mount_point"
+          mounted=false
+          cleanup() {
+            if $mounted; then
+              hdiutil detach "$mount_point"
+            fi
+          }
+          trap cleanup EXIT
+
+          hdiutil attach "${dmgs[0]}" -nobrowse -readonly -mountpoint "$mount_point"
+          mounted=true
+          apps=("$mount_point"/*.app)
+          test "${#apps[@]}" -eq 1
+          python3 scripts/verify_native_bundle.py desktop "$mount_point" \
+            --platform macos --arch aarch64
+      - name: "Prepare release DMG"
+        shell: bash
+        env:
+          APP_VERSION: ${{ steps.app-version.outputs.version }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          dmgs=(desktopApp/build/compose/binaries/main-release/dmg/*.dmg)
+          test "${#dmgs[@]}" -eq 1
+          mkdir -p dist-dmg
+          cp "${dmgs[0]}" "dist-dmg/Keyguard-${APP_VERSION}-macos-arm64.dmg"
+      - name: "Upload DMG"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: app-macos-dmg-arm64
+          path: dist-dmg/*.dmg
+          if-no-files-found: error
+          retention-days: 7

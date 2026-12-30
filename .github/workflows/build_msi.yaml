@@ -1,0 +1,102 @@
+name: "Build MSI"
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-msi:
+    name: "Build Windows MSI (x64)"
+    runs-on: windows-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Google Drive sign-in; without these, Google Drive is hidden.
+      ORG_GRADLE_PROJECT_googleDriveDesktopClientId: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
+      ORG_GRADLE_PROJECT_googleDriveDesktopClientSecret: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
+      # Google's file picker, which opens databases that Keyguard did not create.
+      ORG_GRADLE_PROJECT_googleDrivePickerApiKey: ${{ secrets.GOOGLE_DRIVE_PICKER_API_KEY }}
+      ORG_GRADLE_PROJECT_googleDrivePickerAppId: ${{ secrets.GOOGLE_DRIVE_PICKER_APP_ID }}
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: "Test Windows package layout"
+        run: >-
+          python -m unittest
+          scripts.test_verify_native_bundle.WindowsRuntimeTest
+          scripts.test_run_native_package_smoke.WindowsLauncherTest
+      - name: "Read app version"
+        id: app-version
+        shell: pwsh
+        run: |
+          $line = Select-String -Path 'gradle/libs.versions.toml' -Pattern '^appVersionName\s*=\s*"([^"]+)"' | Select-Object -First 1
+          if (-not $line) {
+            throw "Could not find appVersionName in gradle/libs.versions.toml"
+          }
+          $version = $line.Matches[0].Groups[1].Value
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Resolved appVersionName=$version"
+      - name: "Setup Gradle"
+        uses: ./.github/actions/setup_gradle
+        with:
+          cache: write
+          cache-group: desktop
+          java-version: |
+            11
+            21
+      - name: "Setup Rust toolchain"
+        uses: ./.github/actions/setup_rust
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: ./.github/actions/prefetch_native
+        with:
+          profile: desktop
+      - uses: ./.github/actions/setup_protobuf
+      - uses: ./.github/actions/build_desktop_licenses
+      - name: "Setup build env"
+        shell: pwsh
+        run: |
+          Add-Content gradle.properties ""
+          Add-Content gradle.properties "versionRef=$(git rev-parse --short HEAD)"
+          Add-Content gradle.properties "buildkonfig.flavor=release"
+      - name: "Build MSI (x64)"
+        run: >-
+          ./gradlew
+          :desktopApp:packageReleaseMsi
+          "-Pkeyguard.nativeCargo.cargoOffline=true"
+      - name: "Check and extract final MSI"
+        shell: pwsh
+        env:
+          MSI_VERSION: ${{ steps.app-version.outputs.version }}
+        run: >-
+          ./scripts/verify_windows_msi.ps1
+          -Directory desktopApp/build/compose/binaries/main-release/msi
+          -Version $env:MSI_VERSION
+          -Architecture x86_64
+          -ExtractDirectory (Join-Path $env:RUNNER_TEMP 'keyguard-msi')
+      - name: "Verify final MSI native bundle"
+        shell: pwsh
+        run: >-
+          python scripts/verify_native_bundle.py desktop
+          (Join-Path $env:RUNNER_TEMP "keyguard-msi")
+          --platform windows --arch x86_64
+      - name: "Prepare release MSI"
+        shell: pwsh
+        env:
+          MSI_VERSION: ${{ steps.app-version.outputs.version }}
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-msi | Out-Null
+          Copy-Item -LiteralPath "desktopApp/build/compose/binaries/main-release/msi/Keyguard-$env:MSI_VERSION.msi" `
+            -Destination "dist-msi/Keyguard-$env:MSI_VERSION-windows-x64.msi"
+      - name: "Upload MSI"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: app-windows-msi-x64
+          path: dist-msi/*.msi
+          if-no-files-found: error
+          retention-days: 7
