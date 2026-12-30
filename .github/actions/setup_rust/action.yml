@@ -63,7 +63,22 @@ runs:
           server/relay/target
           **/build/cargo-target
           **/build/cargo-target-*
+          **/build/native-*-cargo-target
           !**/incremental
         key: rust-target-${{ runner.os }}-${{ runner.arch }}-${{ inputs.toolchain }}-${{ steps.cargo-cache-key.outputs.targets }}-${{ inputs.cache-key }}-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
         restore-keys: |
           rust-target-${{ runner.os }}-${{ runner.arch }}-${{ inputs.toolchain }}-${{ steps.cargo-cache-key.outputs.targets }}-${{ inputs.cache-key }}-
+    - name: "Refresh restored Cargo output timestamps"
+      if: inputs.cache-build == 'true' && inputs.cache-key != ''
+      shell: bash
+      run: |
+        # The restored artifacts carry the timestamps they were saved with, which are
+        # older than the freshly checked out sources, so Cargo would treat every crate
+        # as dirty. Make the restored outputs newer than the sources instead.
+        shopt -s globstar nullglob
+        for dir in target util/crypto/rust/target server/relay/target \
+          **/build/cargo-target **/build/cargo-target-* **/build/native-*-cargo-target; do
+          if [ -d "$dir" ]; then
+            find "$dir" -exec touch -c {} +
+          fi
+        done
