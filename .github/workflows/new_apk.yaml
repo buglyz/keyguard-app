@@ -75,7 +75,7 @@ jobs:
                 "oauth_client": [],
                 "api_key": [
                   {
-                    "current_key": "AIzaSyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                    "current_key": "local-placeholder-not-a-real-api-key"
                   }
                 ],
                 "services": {
